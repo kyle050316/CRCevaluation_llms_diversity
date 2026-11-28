@@ -39,7 +39,7 @@ data/          generated items, type mappings, features and analysis outputs (JS
   pooled/        pooled Qwen + GPT-5.4 semantic mapping
   diversity_probe/  small OpenAI probe of which settings give the most diverse ideas
 figures/       all figures (figures/old_without_replacement: superseded evaluation, kept for the record)
-docs/          method notes (multilist_method.md: the K-list estimator)
+docs/          method notes: multilist_method.md (K-list estimator), extrapolation_target.md (D(tB) as a target parameter)
 REPORT_list_design.md   detailed write-up of the list-design and Z experiments (in Chinese)
 requirements.txt        exact package versions (Python 3.11, uv)
 ```
