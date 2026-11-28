@@ -69,6 +69,7 @@ All GPU work runs one job at a time (MLX on Apple silicon, memory capped).
 | Covariates Z | `score_logprob.py`, `score_logprob_own.py`, `modes.py`, `mc_pref.py`, `verbal_prob.py` |
 | Estimators | `estimate.py`, `pair_estimate.py`, `summarize.py` |
 | Total N from whole pools | `estimate_total.py`, `plot_total.py` |
+| GPT extrapolation check | `diagnose_gpt_extrap.py` |
 | Diagnostics | `diagnose_multilist.py`, `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
 | Figures | `plot_*.py` |
 
@@ -121,7 +122,10 @@ All numbers are the median estimate / truth over 50 sub-runs.
      - At t = 4, KnowSum has a slightly better median but a much wider spread on head-heavy pools.
      - At t = 11, KnowSum's default horizon, S-DRK is stable but low (0.56–0.95). KnowSum is closer in median
        (0.71–1.12) but its 10th percentile can be negative.
-6. **Total N from whole pools** (`scripts/estimate_total.py`, `figures/total_N_growth.png`, report section 8).
+6. **GPT-6.2-sol extrapolation check** (`scripts/diagnose_gpt_extrap.py`, `figures/gpt_extrap.png`): same picture as
+   Qwen. D(2B) is about 1 for every method. At t = 4 and 11, the 10-list estimate is lower but tighter, and KnowSum's
+   spread grows with the budget. The 200-call pool truncates the tail at p = 1/200, which favours Chao-type methods.
+7. **Total N from whole pools** (`scripts/estimate_total.py`, `figures/total_N_growth.png`, report section 8).
    - The K-list lower bound is still rising at the full pool size: it grows 30–60% from half the pool to all of it.
      So only lower bounds on N can be reported. Examples at dist < 0.08:
      - Qwen3-4B default: N ≥ 265 on Q1 and N ≥ 1,699 on Q2;
