@@ -4,9 +4,10 @@ How many distinct semantic ideas can a language model produce for an open-ended 
 models overlap? This repository applies capture–recapture (CRC) to that question. Each model call is a "capture"
 occasion, and each semantic idea type is a "unit".
 
-**Status (2026-11-28):** pilot stage. List designs and covariates (Z) have been tested on Qwen3-4B, with one
-validation on GPT-6.2-sol. The open question is which estimand CRC can defend. See
-[Results so far](#results-so-far) and [Next steps](#next-steps).
+**Status (2026-11-28):** pilot stage.
+- List designs and covariates (Z) have been tested on Qwen3-4B, with one validation on GPT-6.2-sol.
+- A K-list extension, following Dulce Rubio & Kennedy, has been tested on Qwen3-4B.
+- See [Results so far](#results-so-far) and [Next steps](#next-steps).
 
 ## Estimator
 
@@ -38,6 +39,7 @@ data/          generated items, type mappings, features and analysis outputs (JS
   pooled/        pooled Qwen + GPT-5.4 semantic mapping
   diversity_probe/  small OpenAI probe of which settings give the most diverse ideas
 figures/       all figures (figures/old_without_replacement: superseded evaluation, kept for the record)
+docs/          method notes (multilist_method.md: the K-list estimator)
 REPORT_list_design.md   detailed write-up of the list-design and Z experiments (in Chinese)
 requirements.txt        exact package versions (Python 3.11, uv)
 ```
@@ -66,7 +68,7 @@ All GPU work runs one job at a time (MLX on Apple silicon, memory capped).
 | Judge-based mapping (early pilot) | `semantic.py`, `apply_adjudication.py`, `audit_sample.py`, `audit_score.py`, `debug_judge.py` |
 | Covariates Z | `score_logprob.py`, `score_logprob_own.py`, `modes.py`, `mc_pref.py`, `verbal_prob.py` |
 | Estimators | `estimate.py`, `pair_estimate.py`, `summarize.py` |
-| Diagnostics | `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
+| Diagnostics | `diagnose_multilist.py`, `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
 | Figures | `plot_*.py` |
 
 Each script's docstring states what it reads and writes.
@@ -103,16 +105,24 @@ All numbers are the median estimate / truth over 50 sub-runs.
    - Cross-fitting the softmax changes almost nothing.
    - See `scripts/diagnose_crossfit.py` and section 4.1 of the report.
 4. **GPT-6.2-sol ($2.55) agrees with Qwen.** See `figures/gpt_mech.png`.
+5. **Multiple lists help.** Method: [docs/multilist_method.md](docs/multilist_method.md); code:
+   `scripts/diagnose_multilist.py`; figures: `figures/multilist_{N,D}_thr{08,12}.png`.
+   - Setup: the same B calls are split into K exchangeable lists. Following Dulce Rubio & Kennedy (2024), two lists
+     are assumed independent only among the types that the other lists missed. Without X, this is Chao's estimator,
+     and K = 2 is the two-list estimator above.
+   - **For N:** with 10 lists, the estimate is 0.1–0.2 of N_ref higher than Chapman at every budget. It is still a
+     lower bound, as theory predicts: the expected-count version matches the median. The J = 3 version is close to 1
+     at B ≥ 800, but it is unstable at small budgets and can overshoot.
+   - **For D(tB), the expected number of distinct ideas in tB calls:** with 10 lists, D(2B) is 0.99–1.07 of the truth
+     from B = 100 on, and D(4B) is 0.89–1.01. With two lists, D(2B) is only 0.82–0.97.
 
 ## Next steps
 
-Under discussion, no new experiments yet:
-
-- Redefine the estimand so that CRC can defend it, for example the expected number of distinct ideas at a reference
-  budget, or bounds on N.
-- Use K > 2 exchangeable lists with the identification of Dulce Rubio & Kennedy (2024), "Population size estimation
-  with many lists and heterogeneity". Two lists only need to be conditionally independent among the units that the
-  other lists missed.
+- Make D(tB) with K ≥ 10 lists and t ≤ 2–4 the primary target. Define the two-model overlap at a common reference
+  budget.
+- For N, report the K-list J = 2 lower bound together with a sensitivity range over δ, the log odds ratio among the
+  types the other lists miss. How to calibrate δ is still open.
+- Check the same estimators on the GPT-6.2-sol data (20 ideas per call).
 
 ## Reproducing
 
