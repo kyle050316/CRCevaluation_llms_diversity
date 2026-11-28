@@ -1,0 +1,177 @@
+{
+ "question": "q1",
+ "types_total": 12,
+ "spearman_feature_vs_count": {
+  "familiarity": 0.13241022442571243,
+  "specialization": NaN,
+  "combination": 0.5611425419454066,
+  "specificity": 0.5693040864574422
+ },
+ "R2_logcount_on_Z": 0.31995078002126953,
+ "top10_share": 0.99875,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 7,
+   "n10": 3,
+   "n01": 1,
+   "n11": 3,
+   "chapman": 7.75,
+   "knowsum_k8": 1.8370808112214387,
+   "knowsum_k6": 7.948327491968948,
+   "knowsum_k10": -56.84260783995332,
+   "f1_f2_f3": [
+    2,
+    2,
+    1
+   ],
+   "crc_nosplit": 8.006557584317818,
+   "crc_nosplit_capped": 8.006557584317818,
+   "nosplit_min_pi": 0.8600664387613058,
+   "nosplit_max_w": 1.1627008739467044,
+   "nosplit_frac_pi_gt1": 0.0,
+   "crc_panel": 10.274400640569116,
+   "crc_panel_capped": 10.274400640569116,
+   "panel_diag": [
+    {
+     "panel_n11": 1,
+     "min_pi": 0.5258223138315414,
+     "max_w": 1.9017831189270749,
+     "logloss_Z": 1.1113040838791897,
+     "logloss_intercept": 1.031795049354299
+    },
+    {
+     "panel_n11": 1,
+     "min_pi": 0.46852885722075915,
+     "max_w": 2.1343402537291847,
+     "logloss_Z": 1.1424823172567184,
+     "logloss_intercept": 1.075054064669263
+    }
+   ],
+   "panel_chapman": 8.0,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 5.820817953946007,
+    "LR": -0.00019140597822941757,
+    "p": 1.0,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.75
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true,
+    "crc_nosplit": true,
+    "crc_panel": true
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 7,
+   "n10": 3,
+   "n01": 0,
+   "n11": 4,
+   "chapman": 7.0,
+   "knowsum_k8": -44.83381364077936,
+   "knowsum_k6": -3.7811641823228186,
+   "knowsum_k10": -137.40275743280998,
+   "f1_f2_f3": [
+    1,
+    1,
+    1
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 8.367749690450886,
+    "LR": -0.0006858425046258115,
+    "p": 1.0,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.6666666666666666
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 11,
+   "n10": 2,
+   "n01": 3,
+   "n11": 6,
+   "chapman": 11.857142857142858,
+   "knowsum_k8": -29.219200715084902,
+   "knowsum_k6": 9.36095962826005,
+   "knowsum_k10": -134.31830141357528,
+   "f1_f2_f3": [
+    4,
+    1,
+    0
+   ],
+   "crc_nosplit": 12.015889173739884,
+   "crc_nosplit_capped": 12.015889173739884,
+   "nosplit_min_pi": 0.8871105579965589,
+   "nosplit_max_w": 1.1272552118626447,
+   "nosplit_frac_pi_gt1": 0.0,
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true,
+    "crc_nosplit": false
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 12,
+   "n10": 2,
+   "n01": 2,
+   "n11": 8,
+   "chapman": 12.444444444444445,
+   "knowsum_k8": 50.88427757747067,
+   "knowsum_k6": 12.58402166225154,
+   "knowsum_k10": 195.73289141614575,
+   "f1_f2_f3": [
+    3,
+    2,
+    0
+   ],
+   "crc_nosplit": 12.553246321591265,
+   "crc_nosplit_capped": 12.553246321591265,
+   "nosplit_min_pi": 0.9237150932255904,
+   "nosplit_max_w": 1.0825848871950599,
+   "nosplit_frac_pi_gt1": 0.0,
+   "crc_panel": 9.874831445675351,
+   "crc_panel_capped": 9.874831445675351,
+   "panel_diag": [
+    {
+     "panel_n11": 8,
+     "min_pi": 0.9263128619097719,
+     "max_w": 1.0795488663930541,
+     "logloss_Z": 0.8744733786450837,
+     "logloss_intercept": 0.8459281246453402
+    },
+    {
+     "panel_n11": 5,
+     "min_pi": 0.9632862168247972,
+     "max_w": 1.0381130577121922,
+     "logloss_Z": 1.046142865314759,
+     "logloss_intercept": 1.0115518775613177
+    }
+   ],
+   "panel_chapman": 9.777777777777779,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 14.79924019096725,
+    "LR": 2.7686162400199468,
+    "p": 0.09612923002122398,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.6666666666666666
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false,
+    "crc_nosplit": false,
+    "crc_panel": true
+   }
+  }
+ ]
+}

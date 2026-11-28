@@ -1,0 +1,21 @@
+[18:12:06] START scripts/semantic.py cluster --q q1 --think 0
+[18:19:29] DONE rc=0 scripts/semantic.py cluster --q q1 --think 0
+[18:19:29] START scripts/semantic.py cluster --q q2 --think 0
+[18:28:37] DONE rc=0 scripts/semantic.py cluster --q q2 --think 0
+[18:28:37] START scripts/semantic.py recheck --q q1
+[18:28:42] DONE rc=0 scripts/semantic.py recheck --q q1
+[18:28:42] START scripts/semantic.py recheck --q q2
+[18:28:45] DONE rc=0 scripts/semantic.py recheck --q q2
+[18:28:45] START scripts/semantic.py features --q q1
+[18:28:50] DONE rc=0 scripts/semantic.py features --q q1
+[18:28:50] START scripts/semantic.py features --q q2
+[18:28:53] DONE rc=0 scripts/semantic.py features --q q2
+[18:28:53] START scripts/estimate.py --q q1
+[18:28:57] DONE rc=0 scripts/estimate.py --q q1
+[18:28:57] START scripts/estimate.py --q q1 --types _recheck
+[18:28:57] DONE rc=0 scripts/estimate.py --q q1 --types _recheck
+[18:28:57] START scripts/estimate.py --q q2
+[18:28:58] DONE rc=0 scripts/estimate.py --q q2
+[18:28:58] START scripts/estimate.py --q q2 --types _recheck
+[18:28:58] DONE rc=0 scripts/estimate.py --q q2 --types _recheck
+PIPELINE_COMPLETE

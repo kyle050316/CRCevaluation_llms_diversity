@@ -1,0 +1,941 @@
+resume: 0 done, 4000 to go, attempt 0
+32/4000 calls, 6s
+64/4000 calls, 11s
+96/4000 calls, 17s
+128/4000 calls, 23s
+160/4000 calls, 29s
+192/4000 calls, 35s
+224/4000 calls, 40s
+256/4000 calls, 46s
+288/4000 calls, 52s
+320/4000 calls, 57s
+352/4000 calls, 63s
+384/4000 calls, 68s
+416/4000 calls, 74s
+448/4000 calls, 80s
+480/4000 calls, 85s
+512/4000 calls, 91s
+544/4000 calls, 96s
+576/4000 calls, 102s
+608/4000 calls, 108s
+640/4000 calls, 113s
+672/4000 calls, 119s
+704/4000 calls, 124s
+736/4000 calls, 130s
+768/4000 calls, 135s
+800/4000 calls, 141s
+832/4000 calls, 147s
+864/4000 calls, 152s
+896/4000 calls, 158s
+928/4000 calls, 163s
+960/4000 calls, 169s
+992/4000 calls, 175s
+1024/4000 calls, 180s
+1056/4000 calls, 186s
+1088/4000 calls, 191s
+1120/4000 calls, 197s
+1152/4000 calls, 202s
+1184/4000 calls, 208s
+1216/4000 calls, 214s
+1248/4000 calls, 219s
+1280/4000 calls, 225s
+1312/4000 calls, 231s
+1344/4000 calls, 236s
+1376/4000 calls, 242s
+1408/4000 calls, 247s
+1440/4000 calls, 253s
+1472/4000 calls, 258s
+1504/4000 calls, 264s
+1536/4000 calls, 270s
+1568/4000 calls, 275s
+1600/4000 calls, 281s
+1632/4000 calls, 287s
+1664/4000 calls, 292s
+1696/4000 calls, 298s
+1728/4000 calls, 304s
+1760/4000 calls, 310s
+1792/4000 calls, 316s
+1824/4000 calls, 321s
+1856/4000 calls, 327s
+1888/4000 calls, 333s
+1920/4000 calls, 338s
+1952/4000 calls, 344s
+1984/4000 calls, 350s
+2016/4000 calls, 356s
+2048/4000 calls, 361s
+2080/4000 calls, 367s
+2112/4000 calls, 373s
+2144/4000 calls, 378s
+2176/4000 calls, 384s
+2208/4000 calls, 390s
+2240/4000 calls, 395s
+2272/4000 calls, 401s
+2304/4000 calls, 407s
+2336/4000 calls, 412s
+2368/4000 calls, 418s
+2400/4000 calls, 424s
+2432/4000 calls, 430s
+2464/4000 calls, 435s
+2496/4000 calls, 441s
+2528/4000 calls, 447s
+2560/4000 calls, 453s
+2592/4000 calls, 458s
+2624/4000 calls, 464s
+2656/4000 calls, 470s
+2688/4000 calls, 476s
+2720/4000 calls, 481s
+2752/4000 calls, 487s
+2784/4000 calls, 493s
+2816/4000 calls, 498s
+2848/4000 calls, 504s
+2880/4000 calls, 510s
+2912/4000 calls, 515s
+2944/4000 calls, 521s
+2976/4000 calls, 527s
+3008/4000 calls, 533s
+3040/4000 calls, 539s
+3072/4000 calls, 545s
+3104/4000 calls, 550s
+3136/4000 calls, 556s
+3168/4000 calls, 562s
+3200/4000 calls, 567s
+3232/4000 calls, 573s
+3264/4000 calls, 579s
+3296/4000 calls, 585s
+3328/4000 calls, 590s
+3360/4000 calls, 596s
+3392/4000 calls, 602s
+3424/4000 calls, 607s
+3456/4000 calls, 613s
+3488/4000 calls, 619s
+3520/4000 calls, 625s
+3552/4000 calls, 630s
+3584/4000 calls, 636s
+3616/4000 calls, 642s
+3648/4000 calls, 647s
+3680/4000 calls, 653s
+3712/4000 calls, 659s
+3744/4000 calls, 664s
+3776/4000 calls, 670s
+3808/4000 calls, 676s
+3840/4000 calls, 682s
+3872/4000 calls, 687s
+3904/4000 calls, 693s
+3936/4000 calls, 699s
+3968/4000 calls, 705s
+4000/4000 calls, 710s
+total_time_s 710
+resume: 0 done, 4000 to go, attempt 0
+32/4000 calls, 6s
+64/4000 calls, 11s
+96/4000 calls, 16s
+128/4000 calls, 22s
+160/4000 calls, 27s
+192/4000 calls, 33s
+224/4000 calls, 38s
+256/4000 calls, 44s
+288/4000 calls, 49s
+320/4000 calls, 55s
+352/4000 calls, 60s
+384/4000 calls, 66s
+416/4000 calls, 71s
+448/4000 calls, 77s
+480/4000 calls, 83s
+512/4000 calls, 88s
+544/4000 calls, 94s
+576/4000 calls, 99s
+608/4000 calls, 105s
+640/4000 calls, 111s
+672/4000 calls, 117s
+704/4000 calls, 123s
+736/4000 calls, 128s
+768/4000 calls, 134s
+800/4000 calls, 139s
+832/4000 calls, 145s
+864/4000 calls, 150s
+896/4000 calls, 156s
+928/4000 calls, 162s
+960/4000 calls, 168s
+992/4000 calls, 174s
+1024/4000 calls, 180s
+1056/4000 calls, 185s
+1088/4000 calls, 191s
+1120/4000 calls, 197s
+1152/4000 calls, 202s
+1184/4000 calls, 208s
+1216/4000 calls, 214s
+1248/4000 calls, 219s
+1280/4000 calls, 225s
+1312/4000 calls, 230s
+1344/4000 calls, 236s
+1376/4000 calls, 241s
+1408/4000 calls, 247s
+1440/4000 calls, 252s
+1472/4000 calls, 258s
+1504/4000 calls, 264s
+1536/4000 calls, 269s
+1568/4000 calls, 275s
+1600/4000 calls, 281s
+1632/4000 calls, 286s
+1664/4000 calls, 292s
+1696/4000 calls, 298s
+1728/4000 calls, 303s
+1760/4000 calls, 309s
+1792/4000 calls, 314s
+1824/4000 calls, 320s
+1856/4000 calls, 326s
+1888/4000 calls, 331s
+1920/4000 calls, 337s
+1952/4000 calls, 343s
+1984/4000 calls, 348s
+2016/4000 calls, 353s
+2048/4000 calls, 359s
+2080/4000 calls, 364s
+2112/4000 calls, 370s
+2144/4000 calls, 375s
+2176/4000 calls, 381s
+2208/4000 calls, 387s
+2240/4000 calls, 392s
+2272/4000 calls, 397s
+2304/4000 calls, 403s
+2336/4000 calls, 409s
+2368/4000 calls, 415s
+2400/4000 calls, 420s
+2432/4000 calls, 426s
+2464/4000 calls, 431s
+2496/4000 calls, 437s
+2528/4000 calls, 442s
+2560/4000 calls, 448s
+2592/4000 calls, 453s
+2624/4000 calls, 459s
+2656/4000 calls, 465s
+2688/4000 calls, 471s
+2720/4000 calls, 476s
+2752/4000 calls, 482s
+2784/4000 calls, 487s
+2816/4000 calls, 493s
+2848/4000 calls, 498s
+2880/4000 calls, 504s
+2912/4000 calls, 510s
+2944/4000 calls, 515s
+2976/4000 calls, 521s
+3008/4000 calls, 526s
+3040/4000 calls, 532s
+3072/4000 calls, 537s
+3104/4000 calls, 543s
+3136/4000 calls, 549s
+3168/4000 calls, 555s
+3200/4000 calls, 560s
+3232/4000 calls, 566s
+3264/4000 calls, 571s
+3296/4000 calls, 577s
+3328/4000 calls, 583s
+3360/4000 calls, 588s
+3392/4000 calls, 594s
+3424/4000 calls, 599s
+3456/4000 calls, 605s
+3488/4000 calls, 610s
+3520/4000 calls, 616s
+3552/4000 calls, 621s
+3584/4000 calls, 627s
+3616/4000 calls, 632s
+3648/4000 calls, 638s
+3680/4000 calls, 643s
+3712/4000 calls, 649s
+3744/4000 calls, 654s
+3776/4000 calls, 660s
+3808/4000 calls, 666s
+3840/4000 calls, 671s
+3872/4000 calls, 677s
+3904/4000 calls, 682s
+3936/4000 calls, 688s
+3968/4000 calls, 693s
+4000/4000 calls, 699s
+total_time_s 699
+q1 16000 items; {('qwen3-4b', 1): 8000, ('qwen3-4b-dom', 1): 4000, ('qwen3-4b-per', 1): 4000} missing slots: 0 calls with extra items: 0
+16000 items, 7055 distinct texts to canonicalize, 4653 cached
+resume: 0 done, 4000 to go, attempt 0, rng_seed 5505
+32/4000 calls, 6s, gen 455 tok/s
+64/4000 calls, 11s, gen 561 tok/s
+96/4000 calls, 16s, gen 575 tok/s
+128/4000 calls, 21s, gen 553 tok/s
+160/4000 calls, 26s, gen 494 tok/s
+192/4000 calls, 32s, gen 530 tok/s
+224/4000 calls, 37s, gen 516 tok/s
+256/4000 calls, 42s, gen 579 tok/s
+288/4000 calls, 47s, gen 582 tok/s
+320/4000 calls, 52s, gen 577 tok/s
+352/4000 calls, 57s, gen 573 tok/s
+384/4000 calls, 61s, gen 571 tok/s
+416/4000 calls, 66s, gen 555 tok/s
+448/4000 calls, 71s, gen 570 tok/s
+480/4000 calls, 76s, gen 568 tok/s
+512/4000 calls, 81s, gen 590 tok/s
+544/4000 calls, 85s, gen 581 tok/s
+576/4000 calls, 91s, gen 486 tok/s
+608/4000 calls, 96s, gen 571 tok/s
+640/4000 calls, 101s, gen 560 tok/s
+672/4000 calls, 106s, gen 544 tok/s
+704/4000 calls, 110s, gen 563 tok/s
+736/4000 calls, 115s, gen 552 tok/s
+768/4000 calls, 120s, gen 563 tok/s
+800/4000 calls, 125s, gen 547 tok/s
+832/4000 calls, 130s, gen 562 tok/s
+864/4000 calls, 135s, gen 531 tok/s
+896/4000 calls, 139s, gen 611 tok/s
+928/4000 calls, 144s, gen 569 tok/s
+960/4000 calls, 149s, gen 598 tok/s
+992/4000 calls, 154s, gen 565 tok/s
+1024/4000 calls, 159s, gen 544 tok/s
+1056/4000 calls, 163s, gen 563 tok/s
+1088/4000 calls, 168s, gen 563 tok/s
+1120/4000 calls, 174s, gen 495 tok/s
+1152/4000 calls, 179s, gen 547 tok/s
+1184/4000 calls, 184s, gen 495 tok/s
+1216/4000 calls, 189s, gen 576 tok/s
+1248/4000 calls, 194s, gen 544 tok/s
+1280/4000 calls, 199s, gen 531 tok/s
+1312/4000 calls, 204s, gen 593 tok/s
+1344/4000 calls, 208s, gen 598 tok/s
+1376/4000 calls, 213s, gen 557 tok/s
+1408/4000 calls, 218s, gen 551 tok/s
+1440/4000 calls, 223s, gen 546 tok/s
+1472/4000 calls, 228s, gen 587 tok/s
+1504/4000 calls, 233s, gen 504 tok/s
+1536/4000 calls, 238s, gen 583 tok/s
+1568/4000 calls, 243s, gen 570 tok/s
+1600/4000 calls, 248s, gen 581 tok/s
+1632/4000 calls, 253s, gen 552 tok/s
+1664/4000 calls, 258s, gen 549 tok/s
+1696/4000 calls, 263s, gen 602 tok/s
+1728/4000 calls, 268s, gen 530 tok/s
+1760/4000 calls, 273s, gen 573 tok/s
+1792/4000 calls, 278s, gen 573 tok/s
+1824/4000 calls, 283s, gen 497 tok/s
+1856/4000 calls, 289s, gen 511 tok/s
+1888/4000 calls, 293s, gen 573 tok/s
+1920/4000 calls, 298s, gen 518 tok/s
+1952/4000 calls, 303s, gen 564 tok/s
+1984/4000 calls, 308s, gen 578 tok/s
+2016/4000 calls, 313s, gen 579 tok/s
+2048/4000 calls, 317s, gen 561 tok/s
+2080/4000 calls, 322s, gen 540 tok/s
+2112/4000 calls, 327s, gen 531 tok/s
+2144/4000 calls, 332s, gen 587 tok/s
+2176/4000 calls, 337s, gen 551 tok/s
+2208/4000 calls, 342s, gen 531 tok/s
+2240/4000 calls, 347s, gen 571 tok/s
+2272/4000 calls, 352s, gen 584 tok/s
+2304/4000 calls, 357s, gen 538 tok/s
+2336/4000 calls, 362s, gen 536 tok/s
+2368/4000 calls, 367s, gen 560 tok/s
+2400/4000 calls, 372s, gen 556 tok/s
+2432/4000 calls, 376s, gen 578 tok/s
+2464/4000 calls, 381s, gen 595 tok/s
+2496/4000 calls, 386s, gen 531 tok/s
+2528/4000 calls, 391s, gen 582 tok/s
+2560/4000 calls, 396s, gen 548 tok/s
+2592/4000 calls, 401s, gen 553 tok/s
+2624/4000 calls, 406s, gen 566 tok/s
+2656/4000 calls, 411s, gen 516 tok/s
+2688/4000 calls, 416s, gen 604 tok/s
+2720/4000 calls, 420s, gen 606 tok/s
+2752/4000 calls, 425s, gen 541 tok/s
+2784/4000 calls, 430s, gen 540 tok/s
+2816/4000 calls, 435s, gen 544 tok/s
+2848/4000 calls, 440s, gen 577 tok/s
+2880/4000 calls, 445s, gen 575 tok/s
+2912/4000 calls, 449s, gen 550 tok/s
+2944/4000 calls, 454s, gen 580 tok/s
+2976/4000 calls, 459s, gen 545 tok/s
+3008/4000 calls, 464s, gen 561 tok/s
+3040/4000 calls, 469s, gen 552 tok/s
+3072/4000 calls, 474s, gen 577 tok/s
+3104/4000 calls, 479s, gen 571 tok/s
+3136/4000 calls, 484s, gen 583 tok/s
+3168/4000 calls, 489s, gen 569 tok/s
+3200/4000 calls, 493s, gen 540 tok/s
+3232/4000 calls, 498s, gen 580 tok/s
+3264/4000 calls, 503s, gen 567 tok/s
+3296/4000 calls, 508s, gen 555 tok/s
+3328/4000 calls, 513s, gen 548 tok/s
+3360/4000 calls, 519s, gen 515 tok/s
+3392/4000 calls, 523s, gen 570 tok/s
+3424/4000 calls, 528s, gen 562 tok/s
+3456/4000 calls, 533s, gen 563 tok/s
+3488/4000 calls, 538s, gen 573 tok/s
+3520/4000 calls, 543s, gen 561 tok/s
+3552/4000 calls, 547s, gen 578 tok/s
+3584/4000 calls, 552s, gen 560 tok/s
+3616/4000 calls, 557s, gen 562 tok/s
+3648/4000 calls, 562s, gen 601 tok/s
+3680/4000 calls, 567s, gen 564 tok/s
+3712/4000 calls, 572s, gen 563 tok/s
+3744/4000 calls, 576s, gen 589 tok/s
+3776/4000 calls, 581s, gen 575 tok/s
+3808/4000 calls, 586s, gen 565 tok/s
+3840/4000 calls, 591s, gen 536 tok/s
+3872/4000 calls, 597s, gen 492 tok/s
+3904/4000 calls, 602s, gen 512 tok/s
+3936/4000 calls, 606s, gen 588 tok/s
+3968/4000 calls, 611s, gen 530 tok/s
+4000/4000 calls, 616s, gen 603 tok/s
+prompt_tokens 66 total_time_s 616
+q1 20000 items; {('qwen3-4b', 1): 8000, ('qwen3-4b-dom', 1): 4000, ('qwen3-4b-per', 1): 4000, ('qwen2.5-3b', 1): 4000} missing slots: 0 calls with extra items: 0
+20000 items, 11055 distinct texts to canonicalize, 4653 cached
+canon_items done in 2968s
+emb (20000, 1024)
+q1 dist<0.08: 3275 clusters, singletons 2067, largest 3540
+q1 dist<0.12: 1584 clusters, singletons 823, largest 3582
+q1: reused 8417 of 19998 items from data/qwen_big
+q1 8/11581 1s
+q1 408/11581 24s
+q1 808/11581 47s
+q1 1208/11581 70s
+q1 1608/11581 93s
+q1 2008/11581 117s
+q1 2408/11581 140s
+q1 2808/11581 163s
+q1 3208/11581 186s
+q1 3608/11581 209s
+q1 4008/11581 233s
+q1 4408/11581 256s
+q1 4808/11581 279s
+q1 5208/11581 303s
+q1 5608/11581 326s
+q1 6008/11581 350s
+q1 6408/11581 373s
+q1 6808/11581 397s
+q1 7208/11581 421s
+q1 7608/11581 445s
+q1 8008/11581 471s
+q1 8408/11581 497s
+q1 8808/11581 523s
+q1 9208/11581 549s
+q1 9608/11581 574s
+q1 10008/11581 600s
+q1 10408/11581 626s
+q1 10808/11581 652s
+q1 11208/11581 678s
+q1 done: 19998 items in 705s
+q1 8/19998 1s
+q1 408/19998 26s
+q1 808/19998 52s
+q1 1208/19998 78s
+q1 1608/19998 104s
+q1 2008/19998 130s
+q1 2408/19998 156s
+q1 2808/19998 182s
+q1 3208/19998 210s
+q1 3608/19998 238s
+q1 4008/19998 266s
+q1 4408/19998 294s
+q1 4808/19998 322s
+q1 5208/19998 350s
+q1 5608/19998 378s
+q1 6008/19998 406s
+q1 6408/19998 433s
+q1 6808/19998 461s
+q1 7208/19998 489s
+q1 7608/19998 517s
+q1 8008/19998 545s
+q1 8408/19998 573s
+q1 8808/19998 601s
+q1 9208/19998 629s
+q1 9608/19998 656s
+q1 10008/19998 684s
+q1 10408/19998 712s
+q1 10808/19998 740s
+q1 11208/19998 768s
+q1 11608/19998 796s
+q1 12008/19998 824s
+q1 12408/19998 852s
+q1 12808/19998 880s
+q1 13208/19998 908s
+q1 13608/19998 936s
+q1 14008/19998 964s
+q1 14408/19998 992s
+q1 14808/19998 1020s
+q1 15208/19998 1048s
+q1 15608/19998 1076s
+q1 16008/19998 1104s
+q1 16408/19998 1132s
+q1 16808/19998 1160s
+q1 17208/19998 1188s
+q1 17608/19998 1216s
+q1 18008/19998 1244s
+q1 18408/19998 1272s
+q1 18808/19998 1302s
+q1 19208/19998 1333s
+q1 19608/19998 1363s
+q1 done: 19998 items in 1393s
+resume: 0 done, 4000 to go, attempt 0
+32/4000 calls, 13s
+64/4000 calls, 27s
+96/4000 calls, 41s
+128/4000 calls, 57s
+160/4000 calls, 71s
+192/4000 calls, 86s
+224/4000 calls, 101s
+256/4000 calls, 116s
+288/4000 calls, 130s
+320/4000 calls, 144s
+352/4000 calls, 158s
+384/4000 calls, 172s
+416/4000 calls, 187s
+448/4000 calls, 202s
+480/4000 calls, 216s
+512/4000 calls, 230s
+544/4000 calls, 244s
+576/4000 calls, 257s
+608/4000 calls, 271s
+640/4000 calls, 285s
+672/4000 calls, 299s
+704/4000 calls, 314s
+736/4000 calls, 328s
+768/4000 calls, 342s
+800/4000 calls, 356s
+832/4000 calls, 371s
+864/4000 calls, 385s
+896/4000 calls, 399s
+928/4000 calls, 413s
+960/4000 calls, 427s
+992/4000 calls, 441s
+1024/4000 calls, 455s
+1056/4000 calls, 469s
+1088/4000 calls, 483s
+1120/4000 calls, 497s
+1152/4000 calls, 512s
+1184/4000 calls, 527s
+1216/4000 calls, 541s
+1248/4000 calls, 555s
+1280/4000 calls, 568s
+1312/4000 calls, 581s
+1344/4000 calls, 596s
+1376/4000 calls, 610s
+1408/4000 calls, 624s
+1440/4000 calls, 637s
+1472/4000 calls, 651s
+1504/4000 calls, 664s
+1536/4000 calls, 678s
+1568/4000 calls, 691s
+1600/4000 calls, 704s
+1632/4000 calls, 718s
+1664/4000 calls, 732s
+1696/4000 calls, 745s
+1728/4000 calls, 759s
+1760/4000 calls, 773s
+1792/4000 calls, 786s
+1824/4000 calls, 802s
+1856/4000 calls, 816s
+1888/4000 calls, 830s
+1920/4000 calls, 843s
+1952/4000 calls, 857s
+1984/4000 calls, 870s
+2016/4000 calls, 884s
+2048/4000 calls, 897s
+2080/4000 calls, 911s
+2112/4000 calls, 924s
+2144/4000 calls, 938s
+2176/4000 calls, 951s
+2208/4000 calls, 965s
+2240/4000 calls, 978s
+2272/4000 calls, 993s
+2304/4000 calls, 1007s
+2336/4000 calls, 1020s
+2368/4000 calls, 1034s
+2400/4000 calls, 1047s
+2432/4000 calls, 1060s
+2464/4000 calls, 1074s
+2496/4000 calls, 1087s
+2528/4000 calls, 1100s
+2560/4000 calls, 1113s
+2592/4000 calls, 1127s
+2624/4000 calls, 1140s
+2656/4000 calls, 1154s
+2688/4000 calls, 1168s
+2720/4000 calls, 1181s
+2752/4000 calls, 1194s
+2784/4000 calls, 1208s
+2816/4000 calls, 1222s
+2848/4000 calls, 1236s
+2880/4000 calls, 1250s
+2912/4000 calls, 1263s
+2944/4000 calls, 1277s
+2976/4000 calls, 1291s
+3008/4000 calls, 1305s
+3040/4000 calls, 1319s
+3072/4000 calls, 1333s
+3104/4000 calls, 1347s
+3136/4000 calls, 1361s
+3168/4000 calls, 1375s
+3200/4000 calls, 1388s
+3232/4000 calls, 1402s
+3264/4000 calls, 1416s
+3296/4000 calls, 1431s
+3328/4000 calls, 1445s
+3360/4000 calls, 1459s
+3392/4000 calls, 1472s
+3424/4000 calls, 1487s
+3456/4000 calls, 1500s
+3488/4000 calls, 1514s
+3520/4000 calls, 1528s
+3552/4000 calls, 1542s
+3584/4000 calls, 1556s
+3616/4000 calls, 1570s
+3648/4000 calls, 1584s
+3680/4000 calls, 1598s
+3712/4000 calls, 1612s
+3744/4000 calls, 1626s
+3776/4000 calls, 1639s
+3808/4000 calls, 1652s
+3840/4000 calls, 1665s
+3872/4000 calls, 1679s
+3904/4000 calls, 1693s
+3936/4000 calls, 1707s
+3968/4000 calls, 1721s
+4000/4000 calls, 1734s
+total_time_s 1734
+resume: 0 done, 4000 to go, attempt 0
+32/4000 calls, 14s
+64/4000 calls, 27s
+96/4000 calls, 41s
+128/4000 calls, 55s
+160/4000 calls, 68s
+192/4000 calls, 82s
+224/4000 calls, 96s
+256/4000 calls, 110s
+288/4000 calls, 124s
+320/4000 calls, 137s
+352/4000 calls, 151s
+384/4000 calls, 165s
+416/4000 calls, 178s
+448/4000 calls, 191s
+480/4000 calls, 205s
+512/4000 calls, 218s
+544/4000 calls, 232s
+576/4000 calls, 246s
+608/4000 calls, 260s
+640/4000 calls, 274s
+672/4000 calls, 288s
+704/4000 calls, 301s
+736/4000 calls, 314s
+768/4000 calls, 328s
+800/4000 calls, 343s
+832/4000 calls, 357s
+864/4000 calls, 370s
+896/4000 calls, 384s
+928/4000 calls, 398s
+960/4000 calls, 411s
+992/4000 calls, 425s
+1024/4000 calls, 438s
+1056/4000 calls, 452s
+1088/4000 calls, 465s
+1120/4000 calls, 478s
+1152/4000 calls, 492s
+1184/4000 calls, 505s
+1216/4000 calls, 519s
+1248/4000 calls, 533s
+1280/4000 calls, 547s
+1312/4000 calls, 561s
+1344/4000 calls, 574s
+1376/4000 calls, 588s
+1408/4000 calls, 602s
+1440/4000 calls, 616s
+1472/4000 calls, 629s
+1504/4000 calls, 643s
+1536/4000 calls, 657s
+1568/4000 calls, 671s
+1600/4000 calls, 685s
+1632/4000 calls, 699s
+1664/4000 calls, 713s
+1696/4000 calls, 726s
+1728/4000 calls, 740s
+1760/4000 calls, 754s
+1792/4000 calls, 768s
+1824/4000 calls, 782s
+1856/4000 calls, 795s
+1888/4000 calls, 809s
+1920/4000 calls, 822s
+1952/4000 calls, 836s
+1984/4000 calls, 850s
+2016/4000 calls, 864s
+2048/4000 calls, 877s
+2080/4000 calls, 890s
+2112/4000 calls, 904s
+2144/4000 calls, 917s
+2176/4000 calls, 931s
+2208/4000 calls, 945s
+2240/4000 calls, 959s
+2272/4000 calls, 973s
+2304/4000 calls, 987s
+2336/4000 calls, 1001s
+2368/4000 calls, 1014s
+2400/4000 calls, 1028s
+2432/4000 calls, 1042s
+2464/4000 calls, 1056s
+2496/4000 calls, 1070s
+2528/4000 calls, 1083s
+2560/4000 calls, 1097s
+2592/4000 calls, 1111s
+2624/4000 calls, 1125s
+2656/4000 calls, 1139s
+2688/4000 calls, 1152s
+2720/4000 calls, 1166s
+2752/4000 calls, 1180s
+2784/4000 calls, 1194s
+2816/4000 calls, 1208s
+2848/4000 calls, 1222s
+2880/4000 calls, 1237s
+2912/4000 calls, 1250s
+2944/4000 calls, 1264s
+2976/4000 calls, 1278s
+3008/4000 calls, 1291s
+3040/4000 calls, 1305s
+3072/4000 calls, 1319s
+3104/4000 calls, 1334s
+3136/4000 calls, 1347s
+3168/4000 calls, 1362s
+3200/4000 calls, 1376s
+3232/4000 calls, 1389s
+3264/4000 calls, 1403s
+3296/4000 calls, 1417s
+3328/4000 calls, 1430s
+3360/4000 calls, 1444s
+3392/4000 calls, 1458s
+3424/4000 calls, 1472s
+3456/4000 calls, 1486s
+3488/4000 calls, 1500s
+3520/4000 calls, 1514s
+3552/4000 calls, 1528s
+3584/4000 calls, 1541s
+3616/4000 calls, 1555s
+3648/4000 calls, 1568s
+3680/4000 calls, 1582s
+3712/4000 calls, 1595s
+3744/4000 calls, 1609s
+3776/4000 calls, 1622s
+3808/4000 calls, 1636s
+3840/4000 calls, 1650s
+3872/4000 calls, 1665s
+3904/4000 calls, 1679s
+3936/4000 calls, 1692s
+3968/4000 calls, 1706s
+4000/4000 calls, 1720s
+total_time_s 1720
+resume: 0 done, 4000 to go, attempt 0, rng_seed 5606
+32/4000 calls, 11s, gen 615 tok/s
+64/4000 calls, 21s, gen 623 tok/s
+96/4000 calls, 32s, gen 601 tok/s
+128/4000 calls, 45s, gen 539 tok/s
+160/4000 calls, 55s, gen 606 tok/s
+192/4000 calls, 66s, gen 551 tok/s
+224/4000 calls, 77s, gen 619 tok/s
+256/4000 calls, 88s, gen 602 tok/s
+288/4000 calls, 99s, gen 612 tok/s
+320/4000 calls, 110s, gen 613 tok/s
+352/4000 calls, 120s, gen 613 tok/s
+384/4000 calls, 131s, gen 539 tok/s
+416/4000 calls, 142s, gen 611 tok/s
+448/4000 calls, 153s, gen 551 tok/s
+480/4000 calls, 163s, gen 617 tok/s
+512/4000 calls, 174s, gen 602 tok/s
+544/4000 calls, 185s, gen 580 tok/s
+576/4000 calls, 196s, gen 587 tok/s
+608/4000 calls, 207s, gen 594 tok/s
+640/4000 calls, 217s, gen 595 tok/s
+672/4000 calls, 228s, gen 630 tok/s
+704/4000 calls, 240s, gen 564 tok/s
+736/4000 calls, 252s, gen 566 tok/s
+768/4000 calls, 262s, gen 621 tok/s
+800/4000 calls, 272s, gen 632 tok/s
+832/4000 calls, 283s, gen 624 tok/s
+864/4000 calls, 295s, gen 520 tok/s
+896/4000 calls, 308s, gen 511 tok/s
+928/4000 calls, 319s, gen 597 tok/s
+960/4000 calls, 330s, gen 567 tok/s
+992/4000 calls, 340s, gen 575 tok/s
+1024/4000 calls, 351s, gen 609 tok/s
+1056/4000 calls, 363s, gen 532 tok/s
+1088/4000 calls, 374s, gen 596 tok/s
+1120/4000 calls, 386s, gen 554 tok/s
+1152/4000 calls, 396s, gen 614 tok/s
+1184/4000 calls, 407s, gen 602 tok/s
+1216/4000 calls, 418s, gen 610 tok/s
+1248/4000 calls, 428s, gen 622 tok/s
+1280/4000 calls, 439s, gen 595 tok/s
+1312/4000 calls, 451s, gen 538 tok/s
+1344/4000 calls, 462s, gen 571 tok/s
+1376/4000 calls, 474s, gen 570 tok/s
+1408/4000 calls, 485s, gen 580 tok/s
+1440/4000 calls, 494s, gen 647 tok/s
+1472/4000 calls, 505s, gen 578 tok/s
+1504/4000 calls, 516s, gen 580 tok/s
+1536/4000 calls, 527s, gen 598 tok/s
+1568/4000 calls, 539s, gen 581 tok/s
+1600/4000 calls, 550s, gen 573 tok/s
+1632/4000 calls, 561s, gen 620 tok/s
+1664/4000 calls, 572s, gen 621 tok/s
+1696/4000 calls, 582s, gen 593 tok/s
+1728/4000 calls, 592s, gen 598 tok/s
+1760/4000 calls, 603s, gen 620 tok/s
+1792/4000 calls, 614s, gen 563 tok/s
+1824/4000 calls, 625s, gen 579 tok/s
+1856/4000 calls, 637s, gen 566 tok/s
+1888/4000 calls, 648s, gen 568 tok/s
+1920/4000 calls, 659s, gen 599 tok/s
+1952/4000 calls, 670s, gen 631 tok/s
+1984/4000 calls, 680s, gen 618 tok/s
+2016/4000 calls, 692s, gen 531 tok/s
+2048/4000 calls, 703s, gen 562 tok/s
+2080/4000 calls, 714s, gen 612 tok/s
+2112/4000 calls, 727s, gen 518 tok/s
+2144/4000 calls, 737s, gen 606 tok/s
+2176/4000 calls, 748s, gen 596 tok/s
+2208/4000 calls, 759s, gen 572 tok/s
+2240/4000 calls, 770s, gen 602 tok/s
+2272/4000 calls, 781s, gen 553 tok/s
+2304/4000 calls, 792s, gen 560 tok/s
+2336/4000 calls, 801s, gen 615 tok/s
+2368/4000 calls, 812s, gen 590 tok/s
+2400/4000 calls, 823s, gen 604 tok/s
+2432/4000 calls, 834s, gen 582 tok/s
+2464/4000 calls, 845s, gen 592 tok/s
+2496/4000 calls, 856s, gen 576 tok/s
+2528/4000 calls, 868s, gen 542 tok/s
+2560/4000 calls, 881s, gen 507 tok/s
+2592/4000 calls, 892s, gen 580 tok/s
+2624/4000 calls, 906s, gen 482 tok/s
+2656/4000 calls, 917s, gen 604 tok/s
+2688/4000 calls, 928s, gen 580 tok/s
+2720/4000 calls, 939s, gen 591 tok/s
+2752/4000 calls, 949s, gen 594 tok/s
+2784/4000 calls, 960s, gen 570 tok/s
+2816/4000 calls, 970s, gen 620 tok/s
+2848/4000 calls, 982s, gen 572 tok/s
+2880/4000 calls, 993s, gen 563 tok/s
+2912/4000 calls, 1005s, gen 546 tok/s
+2944/4000 calls, 1015s, gen 592 tok/s
+2976/4000 calls, 1026s, gen 550 tok/s
+3008/4000 calls, 1036s, gen 599 tok/s
+3040/4000 calls, 1047s, gen 611 tok/s
+3072/4000 calls, 1058s, gen 562 tok/s
+3104/4000 calls, 1069s, gen 581 tok/s
+3136/4000 calls, 1080s, gen 591 tok/s
+3168/4000 calls, 1090s, gen 639 tok/s
+3200/4000 calls, 1102s, gen 524 tok/s
+3232/4000 calls, 1112s, gen 618 tok/s
+3264/4000 calls, 1124s, gen 561 tok/s
+3296/4000 calls, 1134s, gen 641 tok/s
+3328/4000 calls, 1145s, gen 595 tok/s
+3360/4000 calls, 1156s, gen 582 tok/s
+3392/4000 calls, 1168s, gen 576 tok/s
+3424/4000 calls, 1179s, gen 612 tok/s
+3456/4000 calls, 1191s, gen 599 tok/s
+3488/4000 calls, 1202s, gen 592 tok/s
+3520/4000 calls, 1212s, gen 616 tok/s
+3552/4000 calls, 1225s, gen 527 tok/s
+3584/4000 calls, 1237s, gen 522 tok/s
+3616/4000 calls, 1247s, gen 587 tok/s
+3648/4000 calls, 1258s, gen 603 tok/s
+3680/4000 calls, 1268s, gen 604 tok/s
+3712/4000 calls, 1278s, gen 622 tok/s
+3744/4000 calls, 1290s, gen 543 tok/s
+3776/4000 calls, 1300s, gen 614 tok/s
+3808/4000 calls, 1313s, gen 495 tok/s
+3840/4000 calls, 1324s, gen 607 tok/s
+3872/4000 calls, 1335s, gen 598 tok/s
+3904/4000 calls, 1346s, gen 578 tok/s
+3936/4000 calls, 1357s, gen 613 tok/s
+3968/4000 calls, 1368s, gen 594 tok/s
+4000/4000 calls, 1379s, gen 575 tok/s
+prompt_tokens 84 total_time_s 1379
+q2 20000 items; {('qwen3-4b', 1): 8000, ('qwen3-4b-dom', 1): 4000, ('qwen3-4b-per', 1): 4000, ('qwen2.5-3b', 1): 4000} missing slots: 0 calls with extra items: 0
+20000 items, 12000 distinct texts to canonicalize, 8000 cached
+canon_items done in 4706s
+emb (20000, 1024)
+q2 dist<0.08: 5120 clusters, singletons 3449, largest 1788
+q2 dist<0.12: 2056 clusters, singletons 996, largest 5313
+q2: reused 8000 of 20000 items from data/qwen_big
+q2 8/12000 1s
+q2 408/12000 31s
+q2 808/12000 65s
+q2 1208/12000 99s
+q2 1608/12000 133s
+q2 2008/12000 168s
+q2 2408/12000 202s
+q2 2808/12000 236s
+q2 3208/12000 271s
+q2 3608/12000 307s
+q2 4008/12000 345s
+q2 4408/12000 382s
+q2 4808/12000 420s
+q2 5208/12000 457s
+q2 5608/12000 494s
+q2 6008/12000 532s
+q2 6408/12000 569s
+q2 6808/12000 606s
+q2 7208/12000 644s
+q2 7608/12000 681s
+q2 8008/12000 718s
+q2 8408/12000 756s
+q2 8808/12000 793s
+q2 9208/12000 831s
+q2 9608/12000 868s
+q2 10008/12000 906s
+q2 10408/12000 945s
+q2 10808/12000 986s
+q2 11208/12000 1026s
+q2 11608/12000 1066s
+q2 done: 20000 items in 1114s
+q2 8/20000 1s
+q2 408/20000 35s
+q2 808/20000 70s
+q2 1208/20000 105s
+q2 1608/20000 140s
+q2 2008/20000 176s
+q2 2408/20000 211s
+q2 2808/20000 247s
+q2 3208/20000 282s
+q2 3608/20000 318s
+q2 4008/20000 353s
+q2 4408/20000 389s
+q2 4808/20000 424s
+q2 5208/20000 460s
+q2 5608/20000 495s
+q2 6008/20000 531s
+q2 6408/20000 566s
+q2 6808/20000 602s
+q2 7208/20000 637s
+q2 7608/20000 673s
+q2 8008/20000 708s
+q2 8408/20000 744s
+q2 8808/20000 779s
+q2 9208/20000 815s
+q2 9608/20000 850s
+q2 10008/20000 886s
+q2 10408/20000 921s
+q2 10808/20000 957s
+q2 11208/20000 992s
+q2 11608/20000 1028s
+q2 12008/20000 1064s
+q2 12408/20000 1099s
+q2 12808/20000 1135s
+q2 13208/20000 1170s
+q2 13608/20000 1206s
+q2 14008/20000 1244s
+q2 14408/20000 1281s
+q2 14808/20000 1318s
+q2 15208/20000 1356s
+q2 15608/20000 1393s
+q2 16008/20000 1430s
+q2 16408/20000 1468s
+q2 16808/20000 1505s
+q2 17208/20000 1542s
+q2 17608/20000 1580s
+q2 18008/20000 1617s
+q2 18408/20000 1655s
+q2 18808/20000 1693s
+q2 19208/20000 1730s
+q2 19608/20000 1768s
+q2 done: 20000 items in 1805s

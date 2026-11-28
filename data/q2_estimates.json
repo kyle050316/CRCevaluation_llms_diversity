@@ -1,0 +1,126 @@
+{
+ "question": "q2",
+ "types_total": 3,
+ "spearman_feature_vs_count": {
+  "familiarity": 0.8660254037844387,
+  "specialization": NaN,
+  "combination": NaN,
+  "specificity": -0.8660254037844387
+ },
+ "R2_logcount_on_Z": 0.4733364189366379,
+ "top10_share": 1.0,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 2,
+   "n10": 1,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 2.0,
+   "knowsum_k8": 7.334926197902666,
+   "knowsum_k6": 6.355260699462225,
+   "knowsum_k10": 8.144567105704683,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 17.863592648555745,
+    "LR": 2.7720420195966575,
+    "p": 0.09592371925307083,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.0
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 2,
+   "n10": 1,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 2.0,
+   "knowsum_k8": 7.334926197902666,
+   "knowsum_k6": 6.355260699462225,
+   "knowsum_k10": 8.144567105704683,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 17.863592648555745,
+    "LR": 2.7720420195966575,
+    "p": 0.09592371925307083,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.0
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 3,
+   "n10": 2,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 3.0,
+   "knowsum_k8": 37.99957536165716,
+   "knowsum_k6": 19.52588310535172,
+   "knowsum_k10": 64.56350800335191,
+   "f1_f2_f3": [
+    1,
+    0,
+    1
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 3.5169608993905306,
+    "LR": -0.00012936403364631607,
+    "p": 1.0,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.5
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 3,
+   "n10": 1,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 3.0,
+   "knowsum_k8": -5.105151425939756,
+   "knowsum_k6": 6.790786769408448,
+   "knowsum_k10": -76.62343161511792,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 11.542759734825973,
+    "LR": 0.0003115076432192044,
+    "p": 0.9859184044043241,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.0
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": true
+   }
+  }
+ ]
+}

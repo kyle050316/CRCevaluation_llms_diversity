@@ -1,0 +1,11 @@
+{
+ "adjudicator": "Claude (this session), from type leaders; blind item-level audit done first",
+ "rule": "Protocol Q2: same core explanatory mechanism and causal relation; same broad topic is not enough; general label vs specific mechanism not automatically equivalent.",
+ "merge_groups": {"2": [3]},
+ "kept_separate_notes": {
+  "0": "M1: statistical/surface pattern reliance vs lacking conceptual or logical reasoning -> fails on abstract/novel problems",
+  "2": "M2: success depends on whether surface form activates matching learned representations/heuristics/templates, not abstract difficulty",
+  "1": "M3: insufficient domain-specific training data",
+  "note": "Judge over-merged across mechanisms (audit: 3/3 cross-model merges wrong); merging cannot split types, see threshold variants for finer granularity"
+ }
+}

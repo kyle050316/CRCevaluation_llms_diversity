@@ -1,0 +1,15 @@
+[06:23:59] GPT run finished
+[09:46:01] GPU free
+[09:46:01] START scripts/gpt_mech_analyze.py prep --mechs default,dom
+[09:46:01] DONE rc=0 scripts/gpt_mech_analyze.py prep --mechs default,dom
+[09:46:01] START scripts/prep_items.py --q q1 --out data/gpt_mech/q1_items_src.jsonl --src gpt-6.2-sol:data/gpt_mech/q1_default_calls.jsonl gpt-6.2-sol-dom:data/gpt_mech/q1_dom_calls.jsonl
+[09:46:01] DONE rc=0 scripts/prep_items.py --q q1 --out data/gpt_mech/q1_items_src.jsonl --src gpt-6.2-sol:data/gpt_mech/q1_default_calls.jsonl gpt-6.2-sol-dom:data/gpt_mech/q1_dom_calls.jsonl
+[09:46:01] START scripts/semantic.py canon_items --q q1 --data data/gpt_mech --src data/gpt_mech/q1_items_src.jsonl
+[10:19:07] DONE rc=0 scripts/semantic.py canon_items --q q1 --data data/gpt_mech --src data/gpt_mech/q1_items_src.jsonl
+[10:19:07] START scripts/semantic.py embed --q q1 --data data/gpt_mech
+[10:19:33] DONE rc=0 scripts/semantic.py embed --q q1 --data data/gpt_mech
+[10:19:33] START scripts/threshold_types.py --q q1 --data data/gpt_mech --dists 0.08,0.12
+[10:20:22] DONE rc=0 scripts/threshold_types.py --q q1 --data data/gpt_mech --dists 0.08,0.12
+[10:20:22] START scripts/gpt_mech_analyze.py analyze
+[10:20:32] DONE rc=0 scripts/gpt_mech_analyze.py analyze
+GPT_PIPELINE_COMPLETE

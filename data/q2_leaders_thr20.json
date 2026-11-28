@@ -1,0 +1,13 @@
+[
+"LLMs succeed on pattern-based problems due to training data exposure but fail on abstract reasoning tasks due to lack of deep logical understanding.",
+"LLMs struggle with semantic ambiguity due to training data limitations, leading to success on clear tasks and failure on context-dependent ones.",
+"LLMs resolve semantic ambiguities based on training data patterns, leading to success on common ambiguities and failure on rare or context-specific ones.",
+"Biased training data distribution causes LLMs to generalize well to common structures but poorly to rare ones.",
+"LLMs overfit to common patterns in training data, leading to success on familiar tasks and failure on abstract logical tasks requiring novel reasoning structures.",
+"LLMs prioritize frequent or semantically similar inputs in attention, leading to errors in tasks requiring subtle contextual distinctions.",
+"LLMs fail to track dependencies in complex nested structures, leading to success in simple tasks and failure in multi-layered reasoning.",
+"Mode collapse in training data causes inconsistent reasoning, leading to correct answers on some tasks and failures on others.",
+"Exposure bias causes LLMs to excel at common training tasks and fail at rare reasoning patterns due to limited training data diversity.",
+"LLMs excel at concrete reasoning due to training on context-rich examples but struggle with abstract reasoning due to limited conceptual representation.",
+"LLMs prioritize common training patterns, solving familiar problems but failing on rare or culturally specific ones due to domain-specific data bias."
+]

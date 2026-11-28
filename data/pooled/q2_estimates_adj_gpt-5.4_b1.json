@@ -1,0 +1,100 @@
+{
+ "question": "q2",
+ "types_total": 4,
+ "spearman_feature_vs_count": {
+  "familiarity": -0.9999999999999999,
+  "specialization": -0.9999999999999999,
+  "combination": NaN,
+  "specificity": NaN
+ },
+ "R2_logcount_on_Z": 1.0,
+ "top10_share": 1.0,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 2,
+   "n10": 0,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 2.0,
+   "knowsum_k8": 2.0,
+   "knowsum_k6": 2.0,
+   "knowsum_k10": 2.0,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 2,
+   "n10": 0,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 2.0,
+   "knowsum_k8": 2.0,
+   "knowsum_k6": 2.0,
+   "knowsum_k10": 2.0,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 2,
+   "n10": 0,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 2.0,
+   "knowsum_k8": 2.0,
+   "knowsum_k6": 2.0,
+   "knowsum_k10": 2.0,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 2,
+   "n10": 0,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 2.0,
+   "knowsum_k8": 2.0,
+   "knowsum_k6": 2.0,
+   "knowsum_k10": 2.0,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  }
+ ],
+ "model": "gpt-5.4",
+ "batch_size": 1
+}

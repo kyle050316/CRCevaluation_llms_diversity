@@ -1,0 +1,6 @@
+[
+"LLMs excel at surface-level pattern recognition but fail at deep conceptual understanding, leading to success on text-based patterns and failure on abstract logical tasks.",
+"LLMs fail on some reasoning problems due to insufficient domain-specific training data, leading to inconsistent performance across problem types.",
+"LLMs succeed on problems matching training formats due to activated heuristics, failing on mismatched formats due to disrupted template retrieval.",
+"LLMs succeed on problems matching learned representations and fail on those requiring unlearned ones due to statistical circuit robustness."
+]

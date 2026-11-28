@@ -1,0 +1,13 @@
+[03:22:34] START scripts/verbal_prob.py --data data/qwen_big --qs q1,q2 --tags _thr12,_thr08
+[03:25:40] DONE rc=0 scripts/verbal_prob.py --data data/qwen_big --qs q1,q2 --tags _thr12,_thr08
+[03:25:40] START scripts/mc_pref.py --data data/qwen_big --qs q1,q2 --tags _thr12,_thr08
+[03:36:36] DONE rc=0 scripts/mc_pref.py --data data/qwen_big --qs q1,q2 --tags _thr12,_thr08
+[03:36:36] START scripts/modes.py gen --data data/qwen_big
+[03:36:56] DONE rc=0 scripts/modes.py gen --data data/qwen_big
+[03:36:56] START scripts/modes.py embed --data data/qwen_big
+[03:37:04] DONE rc=0 scripts/modes.py embed --data data/qwen_big
+[03:37:04] START scripts/diagnose_big.py --data data/qwen_big --jobs 8
+[03:38:00] DONE rc=0 scripts/diagnose_big.py --data data/qwen_big --jobs 8
+[03:38:00] START scripts/plot_big.py --data data/qwen_big
+[03:38:01] DONE rc=0 scripts/plot_big.py --data data/qwen_big
+AFTER_COMPLETE

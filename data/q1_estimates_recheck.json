@@ -1,0 +1,112 @@
+{
+ "question": "q1",
+ "types_total": 10,
+ "spearman_feature_vs_count": {
+  "familiarity": -0.13284223283101432,
+  "specialization": NaN,
+  "combination": 0.3150630189063022,
+  "specificity": 0.3150630189063022
+ },
+ "R2_logcount_on_Z": 0.18747729662752521,
+ "top10_share": 1.0,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 4,
+   "n10": 2,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 4.0,
+   "knowsum_k8": 22.97090379940918,
+   "knowsum_k6": 10.841711913956111,
+   "knowsum_k10": 42.67216588925826,
+   "f1_f2_f3": [
+    1,
+    1,
+    1
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 10.748203957202254,
+    "LR": -0.001440688241188974,
+    "p": 1.0,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.5
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 4,
+   "n10": 2,
+   "n01": 0,
+   "n11": 2,
+   "chapman": 4.0,
+   "knowsum_k8": -0.588922070366646,
+   "knowsum_k6": -11.925051409463178,
+   "knowsum_k10": 63.95102458013696,
+   "f1_f2_f3": [
+    0,
+    2,
+    0
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 9.501872697143842,
+    "LR": -0.0006991096765663982,
+    "p": 1.0,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.5
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 5,
+   "n10": 0,
+   "n01": 1,
+   "n11": 4,
+   "chapman": 5.0,
+   "knowsum_k8": -16.54522904978218,
+   "knowsum_k6": 8.22631283935467,
+   "knowsum_k10": -160.77697362537006,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 6,
+   "n10": 0,
+   "n01": 2,
+   "n11": 4,
+   "chapman": 6.0,
+   "knowsum_k8": -4.693745364345316,
+   "knowsum_k6": 0.6710895080666157,
+   "knowsum_k10": -6.852787785150701,
+   "f1_f2_f3": [
+    1,
+    1,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": true
+   }
+  }
+ ]
+}

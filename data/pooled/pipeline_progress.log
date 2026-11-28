@@ -1,0 +1,101 @@
+[19:14:20] START scripts/prep_items.py --q q1 --out data/pooled/q1_items_src.jsonl --src qwen3-4b:data/q1_r1_calls.jsonl gpt-5.4:data/gpt54/q1_b1_r1_calls.jsonl gpt-5.4:data/gpt54/q1_b5_r1_calls.jsonl gpt-5.4:data/gpt54/q1_b10_r1_calls.jsonl
+[19:14:20] DONE rc=0 scripts/prep_items.py --q q1 --out data/pooled/q1_items_src.jsonl --src qwen3-4b:data/q1_r1_calls.jsonl gpt-5.4:data/gpt54/q1_b1_r1_calls.jsonl gpt-5.4:data/gpt54/q1_b5_r1_calls.jsonl gpt-5.4:data/gpt54/q1_b10_r1_calls.jsonl
+[19:14:20] START scripts/prep_items.py --q q2 --out data/pooled/q2_items_src.jsonl --src qwen3-4b:data/q2_r1_calls.jsonl gpt-5.4:data/gpt54/q2_b1_r1_calls.jsonl
+[19:14:20] DONE rc=0 scripts/prep_items.py --q q2 --out data/pooled/q2_items_src.jsonl --src qwen3-4b:data/q2_r1_calls.jsonl gpt-5.4:data/gpt54/q2_b1_r1_calls.jsonl
+[19:14:20] START scripts/semantic.py canon_items --q q1 --data data/pooled --src data/pooled/q1_items_src.jsonl --cache data/q1_r1_calls.jsonl:data/q1_items.jsonl
+[19:32:31] DONE rc=0 scripts/semantic.py canon_items --q q1 --data data/pooled --src data/pooled/q1_items_src.jsonl --cache data/q1_r1_calls.jsonl:data/q1_items.jsonl
+[19:32:31] START scripts/semantic.py canon_items --q q2 --data data/pooled --src data/pooled/q2_items_src.jsonl --cache data/q2_r1_calls.jsonl:data/q2_items.jsonl
+[19:45:32] DONE rc=0 scripts/semantic.py canon_items --q q2 --data data/pooled --src data/pooled/q2_items_src.jsonl --cache data/q2_r1_calls.jsonl:data/q2_items.jsonl
+[19:45:32] START scripts/semantic.py embed --q q1 --data data/pooled
+[19:46:00] DONE rc=0 scripts/semantic.py embed --q q1 --data data/pooled
+[19:46:00] START scripts/semantic.py embed --q q2 --data data/pooled
+[19:46:20] DONE rc=0 scripts/semantic.py embed --q q2 --data data/pooled
+[19:46:20] START scripts/semantic.py cluster --q q1 --data data/pooled --think 0
+[20:18:23] DONE rc=0 scripts/semantic.py cluster --q q1 --data data/pooled --think 0
+[20:18:23] START scripts/semantic.py cluster --q q2 --data data/pooled --think 0
+[20:37:26] DONE rc=0 scripts/semantic.py cluster --q q2 --data data/pooled --think 0
+[20:37:26] START scripts/semantic.py features --q q1 --data data/pooled
+[20:37:38] DONE rc=0 scripts/semantic.py features --q q1 --data data/pooled
+[20:37:38] START scripts/semantic.py features --q q2 --data data/pooled
+[20:37:41] DONE rc=0 scripts/semantic.py features --q q2 --data data/pooled
+[20:37:41] START scripts/threshold_types.py --q q1 --data data/pooled --dists 0.05,0.08,0.12,0.20
+[20:38:45] DONE rc=0 scripts/threshold_types.py --q q1 --data data/pooled --dists 0.05,0.08,0.12,0.20
+[20:38:45] START scripts/threshold_types.py --q q2 --data data/pooled --dists 0.05,0.08,0.12,0.20
+[20:39:01] DONE rc=0 scripts/threshold_types.py --q q2 --data data/pooled --dists 0.05,0.08,0.12,0.20
+[20:39:01] START scripts/semantic.py features --q q1 --data data/pooled --tag _thr05
+[20:43:08] DONE rc=0 scripts/semantic.py features --q q1 --data data/pooled --tag _thr05
+[20:43:08] START scripts/semantic.py features --q q1 --data data/pooled --tag _thr08
+[20:45:49] DONE rc=0 scripts/semantic.py features --q q1 --data data/pooled --tag _thr08
+[20:45:49] START scripts/semantic.py features --q q1 --data data/pooled --tag _thr12
+[20:47:20] DONE rc=0 scripts/semantic.py features --q q1 --data data/pooled --tag _thr12
+[20:47:20] START scripts/semantic.py features --q q1 --data data/pooled --tag _thr20
+[20:47:51] DONE rc=0 scripts/semantic.py features --q q1 --data data/pooled --tag _thr20
+[20:47:51] START scripts/semantic.py features --q q2 --data data/pooled --tag _thr05
+[20:53:41] DONE rc=0 scripts/semantic.py features --q q2 --data data/pooled --tag _thr05
+[20:53:41] START scripts/semantic.py features --q q2 --data data/pooled --tag _thr08
+[20:56:57] DONE rc=0 scripts/semantic.py features --q q2 --data data/pooled --tag _thr08
+[20:56:57] START scripts/semantic.py features --q q2 --data data/pooled --tag _thr12
+[20:58:07] DONE rc=0 scripts/semantic.py features --q q2 --data data/pooled --tag _thr12
+[20:58:07] START scripts/semantic.py features --q q2 --data data/pooled --tag _thr20
+[20:58:17] DONE rc=0 scripts/semantic.py features --q q2 --data data/pooled --tag _thr20
+[20:58:17] START scripts/estimate.py --data data/pooled --q q1 --types  --model qwen3-4b --b 1
+[20:58:18] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types  --model qwen3-4b --b 1
+[20:58:18] START scripts/estimate.py --data data/pooled --q q1 --types  --model gpt-5.4 --b 1
+[20:58:18] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types  --model gpt-5.4 --b 1
+[20:58:18] START scripts/estimate.py --data data/pooled --q q1 --types  --model gpt-5.4 --b 5
+[20:58:19] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types  --model gpt-5.4 --b 5
+[20:58:19] START scripts/estimate.py --data data/pooled --q q1 --types  --model gpt-5.4 --b 10
+[20:58:20] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types  --model gpt-5.4 --b 10
+[20:58:20] START scripts/estimate.py --data data/pooled --q q2 --types  --model qwen3-4b --b 1
+[20:58:20] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types  --model qwen3-4b --b 1
+[20:58:20] START scripts/estimate.py --data data/pooled --q q2 --types  --model gpt-5.4 --b 1
+[20:58:21] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types  --model gpt-5.4 --b 1
+[20:58:21] START scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model qwen3-4b --b 1
+[20:58:21] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model qwen3-4b --b 1
+[20:58:21] START scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model gpt-5.4 --b 1
+[20:58:22] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model gpt-5.4 --b 1
+[20:58:22] START scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model gpt-5.4 --b 5
+[20:58:23] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model gpt-5.4 --b 5
+[20:58:23] START scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model gpt-5.4 --b 10
+[20:58:23] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr05 --model gpt-5.4 --b 10
+[20:58:23] START scripts/estimate.py --data data/pooled --q q2 --types _thr05 --model qwen3-4b --b 1
+[20:58:24] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr05 --model qwen3-4b --b 1
+[20:58:24] START scripts/estimate.py --data data/pooled --q q2 --types _thr05 --model gpt-5.4 --b 1
+[20:58:25] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr05 --model gpt-5.4 --b 1
+[20:58:25] START scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model qwen3-4b --b 1
+[20:58:25] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model qwen3-4b --b 1
+[20:58:25] START scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model gpt-5.4 --b 1
+[20:58:26] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model gpt-5.4 --b 1
+[20:58:26] START scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model gpt-5.4 --b 5
+[20:58:27] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model gpt-5.4 --b 5
+[20:58:27] START scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model gpt-5.4 --b 10
+[20:58:27] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr08 --model gpt-5.4 --b 10
+[20:58:27] START scripts/estimate.py --data data/pooled --q q2 --types _thr08 --model qwen3-4b --b 1
+[20:58:28] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr08 --model qwen3-4b --b 1
+[20:58:28] START scripts/estimate.py --data data/pooled --q q2 --types _thr08 --model gpt-5.4 --b 1
+[20:58:28] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr08 --model gpt-5.4 --b 1
+[20:58:28] START scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model qwen3-4b --b 1
+[20:58:29] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model qwen3-4b --b 1
+[20:58:29] START scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model gpt-5.4 --b 1
+[20:58:30] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model gpt-5.4 --b 1
+[20:58:30] START scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model gpt-5.4 --b 5
+[20:58:30] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model gpt-5.4 --b 5
+[20:58:30] START scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model gpt-5.4 --b 10
+[20:58:31] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr12 --model gpt-5.4 --b 10
+[20:58:31] START scripts/estimate.py --data data/pooled --q q2 --types _thr12 --model qwen3-4b --b 1
+[20:58:31] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr12 --model qwen3-4b --b 1
+[20:58:31] START scripts/estimate.py --data data/pooled --q q2 --types _thr12 --model gpt-5.4 --b 1
+[20:58:32] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr12 --model gpt-5.4 --b 1
+[20:58:32] START scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model qwen3-4b --b 1
+[20:58:33] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model qwen3-4b --b 1
+[20:58:33] START scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model gpt-5.4 --b 1
+[20:58:33] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model gpt-5.4 --b 1
+[20:58:33] START scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model gpt-5.4 --b 5
+[20:58:34] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model gpt-5.4 --b 5
+[20:58:34] START scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model gpt-5.4 --b 10
+[20:58:35] DONE rc=0 scripts/estimate.py --data data/pooled --q q1 --types _thr20 --model gpt-5.4 --b 10
+[20:58:35] START scripts/estimate.py --data data/pooled --q q2 --types _thr20 --model qwen3-4b --b 1
+[20:58:35] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr20 --model qwen3-4b --b 1
+[20:58:35] START scripts/estimate.py --data data/pooled --q q2 --types _thr20 --model gpt-5.4 --b 1
+[20:58:36] DONE rc=0 scripts/estimate.py --data data/pooled --q q2 --types _thr20 --model gpt-5.4 --b 1
+PIPELINE_COMPLETE

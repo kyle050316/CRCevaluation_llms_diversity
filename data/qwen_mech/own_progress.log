@@ -1,0 +1,7 @@
+[10:20:55] GPU free
+[10:20:55] START scripts/score_logprob_own.py --data data/qwen_mech --qs q1,q2
+[10:41:10] DONE rc=0 scripts/score_logprob_own.py --data data/qwen_mech --qs q1,q2
+OWN_COMPLETE
+[10:41:10] START scripts/score_logprob_own.py --data data/qwen_mech --qs q1 --marginal
+[13:07:26] DONE rc=0 scripts/score_logprob_own.py --data data/qwen_mech --qs q1 --marginal
+MARGINAL_COMPLETE

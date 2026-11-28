@@ -1,0 +1,172 @@
+{
+ "question": "q1",
+ "types_total": 48,
+ "spearman_feature_vs_count": {
+  "familiarity": 0.12238655339374838,
+  "specialization": NaN,
+  "combination": -0.11072586349797779,
+  "specificity": 0.3420123931441961
+ },
+ "R2_logcount_on_Z": 0.2298749821129139,
+ "top10_share": 0.980625,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 14,
+   "n10": 4,
+   "n01": 5,
+   "n11": 5,
+   "chapman": 17.333333333333332,
+   "knowsum_k8": 12.12309969093375,
+   "knowsum_k6": 4.798933821640915,
+   "knowsum_k10": 95.97876514185685,
+   "f1_f2_f3": [
+    5,
+    3,
+    0
+   ],
+   "crc_nosplit": 18.15035193536417,
+   "crc_nosplit_capped": 18.15035193536417,
+   "nosplit_min_pi": 0.7278437524688656,
+   "nosplit_max_w": 1.3739212524775724,
+   "nosplit_frac_pi_gt1": 0.0,
+   "crc_panel": 14.929278854609237,
+   "crc_panel_capped": 14.929278854609237,
+   "panel_diag": [
+    {
+     "panel_n11": 3,
+     "min_pi": 0.883546476759823,
+     "max_w": 1.1318023740723182,
+     "logloss_Z": 1.5689324028435254,
+     "logloss_intercept": 1.6112474155865946
+    },
+    {
+     "panel_n11": 4,
+     "min_pi": 0.6197224765189672,
+     "max_w": 1.6136255144675136,
+     "logloss_Z": 1.3334829675048396,
+     "logloss_intercept": 1.381588023318183
+    }
+   ],
+   "panel_chapman": 14.625,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 11.444474745107012,
+    "LR": 1.7258657535463064,
+    "p": 0.1889397413113353,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.8333333333333334
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true,
+    "crc_nosplit": true,
+    "crc_panel": true
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 16,
+   "n10": 3,
+   "n01": 2,
+   "n11": 11,
+   "chapman": 16.5,
+   "knowsum_k8": -54.62096466159477,
+   "knowsum_k6": 4.112314506810662,
+   "knowsum_k10": -273.45533574179706,
+   "f1_f2_f3": [
+    4,
+    2,
+    0
+   ],
+   "crc_nosplit": 16.6018087830371,
+   "crc_nosplit_capped": 16.6018087830371,
+   "nosplit_min_pi": 0.9483816875358401,
+   "nosplit_max_w": 1.054427782761473,
+   "nosplit_frac_pi_gt1": 0.0,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 2.3026144751679514,
+    "LR": 2.23225196744081,
+    "p": 0.13515672921659,
+    "P(panel2|panel1=11)": 0.9,
+    "P(panel2|panel1=10/01)": 0.5
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true,
+    "crc_nosplit": true
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 18,
+   "n10": 2,
+   "n01": 2,
+   "n11": 14,
+   "chapman": 18.266666666666666,
+   "knowsum_k8": -33.424012425218805,
+   "knowsum_k6": 21.15735105932,
+   "knowsum_k10": -128.9616395458568,
+   "f1_f2_f3": [
+    4,
+    0,
+    1
+   ],
+   "crc_nosplit": 18.28749136046866,
+   "crc_nosplit_capped": 18.28749136046866,
+   "nosplit_min_pi": 0.9807609299352854,
+   "nosplit_max_w": 1.0196164727585386,
+   "nosplit_frac_pi_gt1": 0.0,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 13.307447210171963,
+    "LR": 4.9787545239156215,
+    "p": 0.025660450324002864,
+    "P(panel2|panel1=11)": 0.9166666666666666,
+    "P(panel2|panel1=10/01)": 0.5
+   },
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true,
+    "crc_nosplit": true
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 21,
+   "n10": 3,
+   "n01": 2,
+   "n11": 16,
+   "chapman": 21.352941176470587,
+   "knowsum_k8": -5.845703537704129,
+   "knowsum_k6": 2.131572663882313,
+   "knowsum_k10": -0.2553258409759458,
+   "f1_f2_f3": [
+    3,
+    4,
+    1
+   ],
+   "crc_nosplit": 21.368753807491856,
+   "crc_nosplit_capped": 21.368753807491856,
+   "nosplit_min_pi": 0.9744813963327263,
+   "nosplit_max_w": 1.0261868556581049,
+   "nosplit_frac_pi_gt1": 0.0,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 11.93797454486203,
+    "LR": 2.446037551733559,
+    "p": 0.11782195666460023,
+    "P(panel2|panel1=11)": 0.7857142857142857,
+    "P(panel2|panel1=10/01)": 0.5
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": true,
+    "crc_nosplit": false
+   }
+  }
+ ],
+ "model": "gpt-5.4",
+ "batch_size": 1
+}

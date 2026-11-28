@@ -1,0 +1,35 @@
+[23:57:26] START scripts/gen.py --question q1 --streams C1,C2,C3,C4 --n_per_stream 1600 --seed 4101 --batch 32 --out data/qwen_big/q1_extra_calls.jsonl
+[00:15:49] DONE rc=0 scripts/gen.py --question q1 --streams C1,C2,C3,C4 --n_per_stream 1600 --seed 4101 --batch 32 --out data/qwen_big/q1_extra_calls.jsonl
+[00:15:49] START scripts/gen.py --question q2 --streams C1,C2,C3,C4 --n_per_stream 1600 --seed 4202 --batch 32 --out data/qwen_big/q2_extra_calls.jsonl
+[restart 00:27:52]
+[00:27:52] START scripts/gen.py --question q2 --streams C1,C2,C3,C4 --n_per_stream 1600 --seed 4202 --batch 32 --out data/qwen_big/q2_extra_calls.jsonl
+[01:05:10] DONE rc=0 scripts/gen.py --question q2 --streams C1,C2,C3,C4 --n_per_stream 1600 --seed 4202 --batch 32 --out data/qwen_big/q2_extra_calls.jsonl
+[01:05:10] START scripts/prep_items.py --q q1 --out data/qwen_big/q1_items_src.jsonl --src qwen3-4b:data/q1_r1_calls.jsonl qwen3-4b:data/qwen_big/q1_extra_calls.jsonl
+[01:05:10] DONE rc=0 scripts/prep_items.py --q q1 --out data/qwen_big/q1_items_src.jsonl --src qwen3-4b:data/q1_r1_calls.jsonl qwen3-4b:data/qwen_big/q1_extra_calls.jsonl
+[01:05:10] START scripts/prep_items.py --q q2 --out data/qwen_big/q2_items_src.jsonl --src qwen3-4b:data/q2_r1_calls.jsonl qwen3-4b:data/qwen_big/q2_extra_calls.jsonl
+[01:05:10] DONE rc=0 scripts/prep_items.py --q q2 --out data/qwen_big/q2_items_src.jsonl --src qwen3-4b:data/q2_r1_calls.jsonl qwen3-4b:data/qwen_big/q2_extra_calls.jsonl
+[01:05:10] START scripts/semantic.py canon_items --q q1 --data data/qwen_big --src data/qwen_big/q1_items_src.jsonl --cache data/q1_r1_calls.jsonl:data/q1_items.jsonl
+[01:22:25] DONE rc=0 scripts/semantic.py canon_items --q q1 --data data/qwen_big --src data/qwen_big/q1_items_src.jsonl --cache data/q1_r1_calls.jsonl:data/q1_items.jsonl
+[01:22:25] START scripts/semantic.py canon_items --q q2 --data data/qwen_big --src data/qwen_big/q2_items_src.jsonl --cache data/q2_r1_calls.jsonl:data/q2_items.jsonl
+[02:07:24] DONE rc=0 scripts/semantic.py canon_items --q q2 --data data/qwen_big --src data/qwen_big/q2_items_src.jsonl --cache data/q2_r1_calls.jsonl:data/q2_items.jsonl
+[02:07:24] START scripts/semantic.py embed --q q1 --data data/qwen_big
+[02:08:10] DONE rc=0 scripts/semantic.py embed --q q1 --data data/qwen_big
+[02:08:10] START scripts/semantic.py embed --q q2 --data data/qwen_big
+[02:09:01] DONE rc=0 scripts/semantic.py embed --q q2 --data data/qwen_big
+[02:09:01] START scripts/threshold_types.py --q q1 --data data/qwen_big --dists 0.08,0.12
+[02:10:17] DONE rc=0 scripts/threshold_types.py --q q1 --data data/qwen_big --dists 0.08,0.12
+[02:10:17] START scripts/threshold_types.py --q q2 --data data/qwen_big --dists 0.08,0.12
+[02:11:32] DONE rc=0 scripts/threshold_types.py --q q2 --data data/qwen_big --dists 0.08,0.12
+[02:11:32] START scripts/semantic.py features --q q1 --data data/qwen_big --tag _thr08
+[02:12:28] DONE rc=0 scripts/semantic.py features --q q1 --data data/qwen_big --tag _thr08
+[02:12:28] START scripts/semantic.py features --q q1 --data data/qwen_big --tag _thr12
+[02:12:58] DONE rc=0 scripts/semantic.py features --q q1 --data data/qwen_big --tag _thr12
+[02:12:58] START scripts/semantic.py features --q q2 --data data/qwen_big --tag _thr08
+[02:17:05] DONE rc=0 scripts/semantic.py features --q q2 --data data/qwen_big --tag _thr08
+[02:17:05] START scripts/semantic.py features --q q2 --data data/qwen_big --tag _thr12
+[02:18:27] DONE rc=0 scripts/semantic.py features --q q2 --data data/qwen_big --tag _thr12
+[02:18:27] START scripts/score_logprob.py --data data/qwen_big --mode full
+[03:01:24] DONE rc=0 scripts/score_logprob.py --data data/qwen_big --mode full
+[03:01:24] START scripts/score_logprob.py --data data/qwen_big --mode title
+[03:22:10] DONE rc=0 scripts/score_logprob.py --data data/qwen_big --mode title
+PIPELINE_COMPLETE

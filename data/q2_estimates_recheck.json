@@ -1,0 +1,112 @@
+{
+ "question": "q2",
+ "types_total": 3,
+ "spearman_feature_vs_count": {
+  "familiarity": 0.9999999999999999,
+  "specialization": NaN,
+  "combination": NaN,
+  "specificity": -0.9999999999999999
+ },
+ "R2_logcount_on_Z": 1.0,
+ "top10_share": 1.0,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 1,
+   "n10": 0,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 1.0,
+   "knowsum_k8": 1.0,
+   "knowsum_k6": 1.0,
+   "knowsum_k10": 1.0,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 1,
+   "n10": 0,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 1.0,
+   "knowsum_k8": 1.0,
+   "knowsum_k6": 1.0,
+   "knowsum_k10": 1.0,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": true
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 2,
+   "n10": 1,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 2.0,
+   "knowsum_k8": 7.334926197902666,
+   "knowsum_k6": 6.355260699462225,
+   "knowsum_k10": 8.144567105704683,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 11.809682818729794,
+    "LR": 0.0004804248072007224,
+    "p": 0.9825128916652279,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.0
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 2,
+   "n10": 1,
+   "n01": 0,
+   "n11": 1,
+   "chapman": 2.0,
+   "knowsum_k8": 7.334926197902666,
+   "knowsum_k6": 6.355260699462225,
+   "knowsum_k10": 8.144567105704683,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "cond_indep_test": {
+    "coef_both_in_panel1": 11.809682818729794,
+    "LR": 0.0004804248072007224,
+    "p": 0.9825128916652279,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.0
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  }
+ ]
+}

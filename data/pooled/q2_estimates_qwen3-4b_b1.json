@@ -1,0 +1,113 @@
+{
+ "question": "q2",
+ "types_total": 4,
+ "spearman_feature_vs_count": {
+  "familiarity": 0.7745966692414834,
+  "specialization": 0.0,
+  "combination": -0.2581988897471611,
+  "specificity": -0.7745966692414834
+ },
+ "R2_logcount_on_Z": 1.0,
+ "top10_share": 1.0,
+ "results": [
+  {
+   "B": 200,
+   "valid_items": 200,
+   "two_list": 3,
+   "n10": 0,
+   "n01": 1,
+   "n11": 2,
+   "chapman": 3.0,
+   "knowsum_k8": 8.334926197902666,
+   "knowsum_k6": 7.355260699462225,
+   "knowsum_k10": 9.144567105704683,
+   "f1_f2_f3": [
+    1,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": true,
+    "knowsum_k8": false
+   }
+  },
+  {
+   "B": 400,
+   "valid_items": 400,
+   "two_list": 4,
+   "n10": 1,
+   "n01": 1,
+   "n11": 2,
+   "chapman": 4.333333333333333,
+   "knowsum_k8": 14.669852395805332,
+   "knowsum_k6": 12.71052139892445,
+   "knowsum_k10": 16.289134211409365,
+   "f1_f2_f3": [
+    2,
+    0,
+    0
+   ],
+   "crc_nosplit": 4.5011070369641235,
+   "crc_nosplit_capped": 4.5011070369641235,
+   "nosplit_min_pi": 0.8702067431865169,
+   "nosplit_max_w": 1.14915220759863,
+   "nosplit_frac_pi_gt1": 0.0,
+   "cond_indep_test": {
+    "coef_both_in_panel1": 12.556621170084002,
+    "LR": 0.0003414320545230959,
+    "p": 0.9852576236434911,
+    "P(panel2|panel1=11)": 1.0,
+    "P(panel2|panel1=10/01)": 0.0
+   },
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false,
+    "crc_nosplit": false
+   }
+  },
+  {
+   "B": 800,
+   "valid_items": 800,
+   "two_list": 4,
+   "n10": 1,
+   "n01": 0,
+   "n11": 3,
+   "chapman": 4.0,
+   "knowsum_k8": -47.43103028234225,
+   "knowsum_k6": -14.495609239535074,
+   "knowsum_k10": -110.42880377512776,
+   "f1_f2_f3": [
+    0,
+    1,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": true
+   }
+  },
+  {
+   "B": 1600,
+   "valid_items": 1600,
+   "two_list": 4,
+   "n10": 0,
+   "n01": 0,
+   "n11": 4,
+   "chapman": 4.0,
+   "knowsum_k8": 7.778709779698842,
+   "knowsum_k6": 4.0,
+   "knowsum_k10": 51.65353611677957,
+   "f1_f2_f3": [
+    0,
+    0,
+    0
+   ],
+   "below_obs_at_1600": {
+    "chapman": false,
+    "knowsum_k8": false
+   }
+  }
+ ],
+ "model": "qwen3-4b",
+ "batch_size": 1
+}

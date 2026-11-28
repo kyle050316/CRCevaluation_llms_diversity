@@ -1,0 +1,47 @@
+q1 _thr12 Z R2 (default pool): {'lp_lme': 0.2, 'lp_canon': 0.22, 'mode_sim': 0.21, 'lp_own': 0.22, 'lp_dommarg': 0.22, 'all': 0.38}
+q1 _thr12 Z R2 (dom pool): {'lp_lme': 0.11, 'lp_canon': 0.16, 'mode_sim': 0.0, 'lp_own': 0.17, 'lp_dommarg': 0.16, 'all': 0.28}
+q1 _thr12 Z R2 (per pool): {'lp_lme': 0.12, 'lp_canon': 0.15, 'mode_sim': 0.1, 'lp_own': 0.13, 'lp_dommarg': 0.15, 'all': 0.3}
+q1 _thr12 Z R2 (mod pool): {'lp_lme': 0.11, 'lp_canon': 0.21, 'mode_sim': 0.0, 'lp_own': 0.21, 'lp_dommarg': 0.21, 'all': 0.28}
+q1 _thr08 Z R2 (default pool): {'lp_lme': 0.23, 'lp_canon': 0.17, 'mode_sim': 0.13, 'lp_own': 0.17, 'lp_dommarg': 0.17, 'all': 0.35}
+q1 _thr08 Z R2 (dom pool): {'lp_lme': 0.08, 'lp_canon': 0.11, 'mode_sim': -0.0, 'lp_own': 0.11, 'lp_dommarg': 0.12, 'all': 0.21}
+q1 _thr08 Z R2 (per pool): {'lp_lme': 0.1, 'lp_canon': 0.12, 'mode_sim': 0.07, 'lp_own': 0.1, 'lp_dommarg': 0.12, 'all': 0.22}
+q1 _thr08 Z R2 (mod pool): {'lp_lme': 0.08, 'lp_canon': 0.18, 'mode_sim': -0.0, 'lp_own': 0.18, 'lp_dommarg': 0.18, 'all': 0.23}
+[Parallel(n_jobs=4)]: Using backend MultiprocessingBackend with 4 concurrent workers.
+[Parallel(n_jobs=4)]: Done  36 out of  36 | elapsed:  5.3min finished
+q1_thr12 iid      B=  100 N=  75 obs=0.17 chapman=0.18 lp_lme=0.20 lp_canon=0.22 mode_sim=0.24 lp_own=0.22 lp_dommarg=0.22 all=0.34 cvsel=0.29 true_pi=0.70
+q1_thr12 iid      B=  200 N=  75 obs=0.23 chapman=0.24 lp_lme=0.29 lp_canon=0.33 mode_sim=0.32 lp_own=0.33 lp_dommarg=0.33 all=0.71 cvsel=0.35 true_pi=0.89
+q1_thr12 iid      B=  400 N=  75 obs=0.31 chapman=0.34 lp_lme=0.42 lp_canon=0.44 mode_sim=0.42 lp_own=0.44 lp_dommarg=0.44 all=0.87 cvsel=0.46 true_pi=0.93
+q1_thr12 iid      B=  800 N=  75 obs=0.41 chapman=0.46 lp_lme=0.56 lp_canon=0.59 mode_sim=0.54 lp_own=0.59 lp_dommarg=0.59 all=1.00 cvsel=0.60 true_pi=0.96
+q1_thr12 iid      B= 1600 N=  75 obs=0.53 chapman=0.59 lp_lme=0.66 lp_canon=0.64 mode_sim=0.62 lp_own=0.64 lp_dommarg=0.64 all=0.75 cvsel=0.67 true_pi=0.95
+q1_thr12 iid      B= 3200 N=  75 obs=0.67 chapman=0.72 lp_lme=0.77 lp_canon=0.74 mode_sim=0.74 lp_own=0.74 lp_dommarg=0.74 all=0.84 cvsel=0.76 true_pi=0.97
+q1_thr12 dom_dom  B=  100 N= 501 obs=0.13 chapman=0.22 lp_lme=0.29 lp_canon=0.27 mode_sim=0.26 lp_own=0.29 lp_dommarg=0.28 all=0.48 cvsel=0.33 true_pi=1.00
+q1_thr12 dom_dom  B=  200 N= 501 obs=0.20 chapman=0.30 lp_lme=0.37 lp_canon=0.35 mode_sim=0.32 lp_own=0.36 lp_dommarg=0.36 all=0.51 cvsel=0.39 true_pi=0.98
+q1_thr12 dom_dom  B=  400 N= 501 obs=0.31 chapman=0.41 lp_lme=0.48 lp_canon=0.47 mode_sim=0.42 lp_own=0.46 lp_dommarg=0.47 all=0.59 cvsel=0.52 true_pi=0.98
+q1_thr12 dom_dom  B=  800 N= 501 obs=0.44 chapman=0.54 lp_lme=0.59 lp_canon=0.59 mode_sim=0.54 lp_own=0.59 lp_dommarg=0.59 all=0.69 cvsel=0.66 true_pi=1.00
+q1_thr12 dom_dom  B= 1600 N= 501 obs=0.59 chapman=0.68 lp_lme=0.73 lp_canon=0.73 mode_sim=0.69 lp_own=0.74 lp_dommarg=0.72 all=0.83 cvsel=0.78 true_pi=1.01
+q1_thr12 dom_dom  B= 3200 N= 501 obs=0.75 chapman=0.82 lp_lme=0.83 lp_canon=0.84 mode_sim=0.82 lp_own=0.85 lp_dommarg=0.84 all=0.88 cvsel=0.85 true_pi=1.00
+q1_thr12 per_per  B=  100 N= 248 obs=0.12 chapman=0.17 lp_lme=0.24 lp_canon=0.24 mode_sim=0.22 lp_own=0.23 lp_dommarg=0.24 all=0.50 cvsel=0.25 true_pi=0.97
+q1_thr12 per_per  B=  200 N= 248 obs=0.19 chapman=0.25 lp_lme=0.32 lp_canon=0.37 mode_sim=0.31 lp_own=0.36 lp_dommarg=0.37 all=0.60 cvsel=0.37 true_pi=1.00
+q1_thr12 per_per  B=  400 N= 248 obs=0.28 chapman=0.35 lp_lme=0.46 lp_canon=0.47 mode_sim=0.42 lp_own=0.48 lp_dommarg=0.47 all=0.81 cvsel=0.50 true_pi=1.00
+q1_thr12 per_per  B=  800 N= 248 obs=0.40 chapman=0.49 lp_lme=0.55 lp_canon=0.56 mode_sim=0.55 lp_own=0.55 lp_dommarg=0.56 all=0.67 cvsel=0.60 true_pi=0.99
+q1_thr12 per_per  B= 1600 N= 248 obs=0.57 chapman=0.68 lp_lme=0.74 lp_canon=0.74 mode_sim=0.71 lp_own=0.72 lp_dommarg=0.74 all=0.84 cvsel=0.79 true_pi=1.00
+q1_thr12 per_per  B= 3200 N= 248 obs=0.75 chapman=0.83 lp_lme=0.87 lp_canon=0.86 mode_sim=0.84 lp_own=0.86 lp_dommarg=0.86 all=0.90 cvsel=0.88 true_pi=1.02
+q1_thr08 iid      B=  100 N= 174 obs=0.13 chapman=0.15 lp_lme=0.19 lp_canon=0.18 mode_sim=0.21 lp_own=0.18 lp_dommarg=0.18 all=0.39 cvsel=0.18 true_pi=0.99
+q1_thr08 iid      B=  200 N= 174 obs=0.18 chapman=0.22 lp_lme=0.30 lp_canon=0.26 mode_sim=0.32 lp_own=0.26 lp_dommarg=0.26 all=0.75 cvsel=0.30 true_pi=0.85
+q1_thr08 iid      B=  400 N= 174 obs=0.26 chapman=0.31 lp_lme=0.41 lp_canon=0.36 mode_sim=0.41 lp_own=0.36 lp_dommarg=0.36 all=0.86 cvsel=0.44 true_pi=1.00
+q1_thr08 iid      B=  800 N= 174 obs=0.35 chapman=0.40 lp_lme=0.51 lp_canon=0.47 mode_sim=0.53 lp_own=0.47 lp_dommarg=0.47 all=1.02 cvsel=0.59 true_pi=0.97
+q1_thr08 iid      B= 1600 N= 174 obs=0.49 chapman=0.55 lp_lme=0.69 lp_canon=0.61 mode_sim=0.62 lp_own=0.61 lp_dommarg=0.61 all=0.89 cvsel=0.70 true_pi=1.00
+q1_thr08 iid      B= 3200 N= 174 obs=0.63 chapman=0.68 lp_lme=0.79 lp_canon=0.74 mode_sim=0.71 lp_own=0.74 lp_dommarg=0.74 all=0.87 cvsel=0.80 true_pi=1.00
+q1_thr08 dom_dom  B=  100 N= 941 obs=0.08 chapman=0.20 lp_lme=0.29 lp_canon=0.25 mode_sim=0.23 lp_own=0.26 lp_dommarg=0.28 all=0.57 cvsel=0.30 true_pi=0.99
+q1_thr08 dom_dom  B=  200 N= 941 obs=0.14 chapman=0.27 lp_lme=0.33 lp_canon=0.31 mode_sim=0.29 lp_own=0.31 lp_dommarg=0.33 all=0.47 cvsel=0.34 true_pi=1.01
+q1_thr08 dom_dom  B=  400 N= 941 obs=0.23 chapman=0.38 lp_lme=0.47 lp_canon=0.45 mode_sim=0.41 lp_own=0.46 lp_dommarg=0.46 all=0.60 cvsel=0.50 true_pi=0.99
+q1_thr08 dom_dom  B=  800 N= 941 obs=0.36 chapman=0.52 lp_lme=0.59 lp_canon=0.59 mode_sim=0.54 lp_own=0.59 lp_dommarg=0.58 all=0.69 cvsel=0.64 true_pi=1.01
+q1_thr08 dom_dom  B= 1600 N= 941 obs=0.53 chapman=0.68 lp_lme=0.71 lp_canon=0.73 mode_sim=0.69 lp_own=0.73 lp_dommarg=0.73 all=0.78 cvsel=0.74 true_pi=1.00
+q1_thr08 dom_dom  B= 3200 N= 941 obs=0.72 chapman=0.83 lp_lme=0.86 lp_canon=0.86 mode_sim=0.83 lp_own=0.86 lp_dommarg=0.86 all=0.89 cvsel=0.87 true_pi=1.01
+q1_thr08 per_per  B=  100 N= 479 obs=0.10 chapman=0.17 lp_lme=0.29 lp_canon=0.21 mode_sim=0.25 lp_own=0.20 lp_dommarg=0.21 all=0.41 cvsel=0.24 true_pi=1.00
+q1_thr08 per_per  B=  200 N= 479 obs=0.16 chapman=0.24 lp_lme=0.39 lp_canon=0.29 mode_sim=0.30 lp_own=0.28 lp_dommarg=0.29 all=0.47 cvsel=0.30 true_pi=1.04
+q1_thr08 per_per  B=  400 N= 479 obs=0.24 chapman=0.33 lp_lme=0.42 lp_canon=0.38 mode_sim=0.36 lp_own=0.37 lp_dommarg=0.38 all=0.51 cvsel=0.42 true_pi=0.96
+q1_thr08 per_per  B=  800 N= 479 obs=0.36 chapman=0.49 lp_lme=0.57 lp_canon=0.55 mode_sim=0.52 lp_own=0.53 lp_dommarg=0.55 all=0.64 cvsel=0.57 true_pi=0.99
+q1_thr08 per_per  B= 1600 N= 479 obs=0.52 chapman=0.64 lp_lme=0.70 lp_canon=0.69 mode_sim=0.67 lp_own=0.69 lp_dommarg=0.69 all=0.77 cvsel=0.71 true_pi=0.99
+q1_thr08 per_per  B= 3200 N= 479 obs=0.71 chapman=0.82 lp_lme=0.85 lp_canon=0.85 mode_sim=0.83 lp_own=0.85 lp_dommarg=0.85 all=0.88 cvsel=0.86 true_pi=1.00
+done

@@ -1,0 +1,43 @@
+[04:06:57] START scripts/gen_mech.py --question q1 --mech dom --streams D1,D2,D3,D4 --n_per_stream 1000 --seed 5101 --out data/qwen_mech/q1_dom_calls.jsonl
+[04:18:50] DONE rc=0 scripts/gen_mech.py --question q1 --mech dom --streams D1,D2,D3,D4 --n_per_stream 1000 --seed 5101 --out data/qwen_mech/q1_dom_calls.jsonl
+[04:18:50] START scripts/gen_mech.py --question q1 --mech per --streams P1,P2,P3,P4 --n_per_stream 1000 --seed 5202 --out data/qwen_mech/q1_per_calls.jsonl
+[04:30:33] DONE rc=0 scripts/gen_mech.py --question q1 --mech per --streams P1,P2,P3,P4 --n_per_stream 1000 --seed 5202 --out data/qwen_mech/q1_per_calls.jsonl
+[04:30:33] START scripts/prep_items.py --q q1 --out data/qwen_mech/q1_items_src.jsonl --src qwen3-4b:data/qwen_mech/q1_default_calls.jsonl qwen3-4b-dom:data/qwen_mech/q1_dom_calls.jsonl qwen3-4b-per:data/qwen_mech/q1_per_calls.jsonl
+[04:30:33] DONE rc=0 scripts/prep_items.py --q q1 --out data/qwen_mech/q1_items_src.jsonl --src qwen3-4b:data/qwen_mech/q1_default_calls.jsonl qwen3-4b-dom:data/qwen_mech/q1_dom_calls.jsonl qwen3-4b-per:data/qwen_mech/q1_per_calls.jsonl
+[04:30:33] START scripts/semantic.py canon_items --q q1 --data data/qwen_mech --src data/qwen_mech/q1_items_src.jsonl --cache data/qwen_mech/q1_default_calls.jsonl:data/qwen_big/q1_items.jsonl
+--- switched to run_mech2.sh at 04:30:38
+[04:30:38] START scripts/gen.py --model Qwen/Qwen2.5-3B-Instruct --question q1 --streams M1,M2,M3,M4 --n_per_stream 1000 --seed 5505 --batch 32 --out data/qwen_mech/q1_mod_calls.jsonl
+[04:40:57] DONE rc=0 scripts/gen.py --model Qwen/Qwen2.5-3B-Instruct --question q1 --streams M1,M2,M3,M4 --n_per_stream 1000 --seed 5505 --batch 32 --out data/qwen_mech/q1_mod_calls.jsonl
+[04:40:57] START scripts/prep_items.py --q q1 --out data/qwen_mech/q1_items_src.jsonl --src qwen3-4b:data/qwen_mech/q1_default_calls.jsonl qwen3-4b-dom:data/qwen_mech/q1_dom_calls.jsonl qwen3-4b-per:data/qwen_mech/q1_per_calls.jsonl qwen2.5-3b:data/qwen_mech/q1_mod_calls.jsonl
+[04:40:57] DONE rc=0 scripts/prep_items.py --q q1 --out data/qwen_mech/q1_items_src.jsonl --src qwen3-4b:data/qwen_mech/q1_default_calls.jsonl qwen3-4b-dom:data/qwen_mech/q1_dom_calls.jsonl qwen3-4b-per:data/qwen_mech/q1_per_calls.jsonl qwen2.5-3b:data/qwen_mech/q1_mod_calls.jsonl
+[04:40:57] START scripts/semantic.py canon_items --q q1 --data data/qwen_mech --src data/qwen_mech/q1_items_src.jsonl --cache data/qwen_mech/q1_default_calls.jsonl:data/qwen_big/q1_items.jsonl
+[05:30:25] DONE rc=0 scripts/semantic.py canon_items --q q1 --data data/qwen_mech --src data/qwen_mech/q1_items_src.jsonl --cache data/qwen_mech/q1_default_calls.jsonl:data/qwen_big/q1_items.jsonl
+[05:30:25] START scripts/semantic.py embed --q q1 --data data/qwen_mech
+[05:31:22] DONE rc=0 scripts/semantic.py embed --q q1 --data data/qwen_mech
+[05:31:22] START scripts/threshold_types.py --q q1 --data data/qwen_mech --dists 0.08,0.12
+[05:36:18] DONE rc=0 scripts/threshold_types.py --q q1 --data data/qwen_mech --dists 0.08,0.12
+[05:36:18] START scripts/score_logprob.py --data data/qwen_mech --qs q1 --mode title --reuse data/qwen_big
+[05:48:07] DONE rc=0 scripts/score_logprob.py --data data/qwen_mech --qs q1 --mode title --reuse data/qwen_big
+[05:48:07] START scripts/score_logprob.py --data data/qwen_mech --qs q1 --mode canon
+[06:11:24] DONE rc=0 scripts/score_logprob.py --data data/qwen_mech --qs q1 --mode canon
+QUESTION_COMPLETE q1
+[06:11:24] START scripts/gen_mech.py --question q2 --mech dom --streams D1,D2,D3,D4 --n_per_stream 1000 --seed 5303 --out data/qwen_mech/q2_dom_calls.jsonl
+[06:40:22] DONE rc=0 scripts/gen_mech.py --question q2 --mech dom --streams D1,D2,D3,D4 --n_per_stream 1000 --seed 5303 --out data/qwen_mech/q2_dom_calls.jsonl
+[06:40:22] START scripts/gen_mech.py --question q2 --mech per --streams P1,P2,P3,P4 --n_per_stream 1000 --seed 5404 --out data/qwen_mech/q2_per_calls.jsonl
+[07:09:05] DONE rc=0 scripts/gen_mech.py --question q2 --mech per --streams P1,P2,P3,P4 --n_per_stream 1000 --seed 5404 --out data/qwen_mech/q2_per_calls.jsonl
+[07:09:05] START scripts/gen.py --model Qwen/Qwen2.5-3B-Instruct --question q2 --streams M1,M2,M3,M4 --n_per_stream 1000 --seed 5606 --batch 32 --out data/qwen_mech/q2_mod_calls.jsonl
+[07:32:07] DONE rc=0 scripts/gen.py --model Qwen/Qwen2.5-3B-Instruct --question q2 --streams M1,M2,M3,M4 --n_per_stream 1000 --seed 5606 --batch 32 --out data/qwen_mech/q2_mod_calls.jsonl
+[07:32:07] START scripts/prep_items.py --q q2 --out data/qwen_mech/q2_items_src.jsonl --src qwen3-4b:data/qwen_mech/q2_default_calls.jsonl qwen3-4b-dom:data/qwen_mech/q2_dom_calls.jsonl qwen3-4b-per:data/qwen_mech/q2_per_calls.jsonl qwen2.5-3b:data/qwen_mech/q2_mod_calls.jsonl
+[07:32:07] DONE rc=0 scripts/prep_items.py --q q2 --out data/qwen_mech/q2_items_src.jsonl --src qwen3-4b:data/qwen_mech/q2_default_calls.jsonl qwen3-4b-dom:data/qwen_mech/q2_dom_calls.jsonl qwen3-4b-per:data/qwen_mech/q2_per_calls.jsonl qwen2.5-3b:data/qwen_mech/q2_mod_calls.jsonl
+[07:32:07] START scripts/semantic.py canon_items --q q2 --data data/qwen_mech --src data/qwen_mech/q2_items_src.jsonl --cache data/qwen_mech/q2_default_calls.jsonl:data/qwen_big/q2_items.jsonl
+[08:50:34] DONE rc=0 scripts/semantic.py canon_items --q q2 --data data/qwen_mech --src data/qwen_mech/q2_items_src.jsonl --cache data/qwen_mech/q2_default_calls.jsonl:data/qwen_big/q2_items.jsonl
+[08:50:34] START scripts/semantic.py embed --q q2 --data data/qwen_mech
+[08:51:42] DONE rc=0 scripts/semantic.py embed --q q2 --data data/qwen_mech
+[08:51:42] START scripts/threshold_types.py --q q2 --data data/qwen_mech --dists 0.08,0.12
+[08:56:39] DONE rc=0 scripts/threshold_types.py --q q2 --data data/qwen_mech --dists 0.08,0.12
+[08:56:39] START scripts/score_logprob.py --data data/qwen_mech --qs q2 --mode title --reuse data/qwen_big
+[09:15:18] DONE rc=0 scripts/score_logprob.py --data data/qwen_mech --qs q2 --mode title --reuse data/qwen_big
+[09:15:18] START scripts/score_logprob.py --data data/qwen_mech --qs q2 --mode canon
+[09:45:27] DONE rc=0 scripts/score_logprob.py --data data/qwen_mech --qs q2 --mode canon
+QUESTION_COMPLETE q2
+PIPELINE_COMPLETE

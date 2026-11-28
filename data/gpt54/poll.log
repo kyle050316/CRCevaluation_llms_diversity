@@ -1,0 +1,5 @@
+[19:01] status validating counts BatchRequestCounts(completed=0, failed=0, total=0)
+[19:04] status in_progress counts BatchRequestCounts(completed=669, failed=0, total=3680)
+[19:07] status in_progress counts BatchRequestCounts(completed=3302, failed=0, total=3680)
+[19:10] status finalizing counts BatchRequestCounts(completed=3680, failed=0, total=3680)
+[19:13] status completed counts BatchRequestCounts(completed=3680, failed=0, total=3680)

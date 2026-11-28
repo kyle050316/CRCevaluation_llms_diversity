@@ -1,0 +1,27 @@
+{
+ "adjudicator": "Claude (this session), from type leaders; blind item-level audit done first",
+ "rule": "Protocol Q1: same core task and LLM function; wording, benefit and incidental audience changes do not create a new type; sharing an industry is not enough; a broad category and a specific instance are not automatically equivalent.",
+ "merge_groups": {
+  "0":  [23],
+  "4":  [42],
+  "5":  [29, 43],
+  "3":  [17, 37],
+  "2":  [18],
+  "1":  [7, 24],
+  "8":  [44],
+  "10": [30, 36],
+  "14": [16, 26],
+  "32": [33, 39],
+  "22": [31, 38],
+  "20": [46]
+ },
+ "kept_separate_notes": {
+  "19": "study plans differ from tutoring (audit q1-027/051)",
+  "13": "code review is a distinct software task",
+  "41": "technical documentation from code differs from general writing (q1-020/055/076/093)",
+  "11": "stakeholder/scenario simulation differs from brainstorming (q1-004/077)",
+  "15": "game dialogue generation: specific instance, uncertain in audit (q1-074)",
+  "12": "clinical diagnosis support", "28": "health coaching", "40": "clinical documentation",
+  "45": "domain advisor differs from role-play training (q1-056/058/094)"
+ }
+}

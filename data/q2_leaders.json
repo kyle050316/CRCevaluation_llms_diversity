@@ -1,0 +1,5 @@
+[
+"LLMs succeed on structured problems via statistical pattern recognition but fail on abstract tasks due to limited conceptual understanding.",
+"Exposure bias causes LLMs to excel at common training tasks and fail at rare reasoning patterns due to limited training data diversity.",
+"LLMs fail on problems requiring implicit context due to lack of cultural/real-world knowledge, leading to success on explicit logic problems."
+]

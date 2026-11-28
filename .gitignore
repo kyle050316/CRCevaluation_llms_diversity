@@ -1,0 +1,14 @@
+# Environment
+.venv/
+__pycache__/
+*.pyc
+.DS_Store
+
+# Large item embeddings (bge-m3, regenerable with scripts/semantic.py or scripts/gpt_mech_analyze.py)
+*.npy
+# The mode-answer embeddings are tiny and needed for the mode_sim feature
+!*_modes_emb.npy
+
+# Secrets are never stored in the repository (the OpenAI key lives in ~/.config/idea_pilot/openai_key)
+.env
+*openai_key*

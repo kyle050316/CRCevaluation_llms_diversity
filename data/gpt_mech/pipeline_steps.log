@@ -1,0 +1,38 @@
+default 200 calls
+dom 200 calls
+q1 8000 items; {('gpt-6.2-sol', 20): 4000, ('gpt-6.2-sol-dom', 20): 4000} missing slots: 0 calls with extra items: 0
+8000 items, 7933 distinct texts to canonicalize, 0 cached
+canon_items done in 1986s
+emb (8000, 1024)
+q1 dist<0.08: 5177 clusters, singletons 4226, largest 61
+q1 dist<0.12: 3934 clusters, singletons 2841, largest 144
+_thr12 iid  n=  5 calls/list N=1155 obs=0.13 chapman=0.28 true_pi=1.00 ipw_position=0.33  (corr 1.00, rho_LP 6.36, at this budget 3.64)
+_thr12 iid  n= 10 calls/list N=1155 obs=0.21 chapman=0.38 true_pi=0.99 ipw_position=0.43  (corr 1.00, rho_LP 6.36, at this budget 2.68)
+_thr12 iid  n= 20 calls/list N=1155 obs=0.33 chapman=0.51 true_pi=1.00 ipw_position=0.54  (corr 1.00, rho_LP 6.36, at this budget 1.96)
+_thr12 iid  n= 40 calls/list N=1155 obs=0.50 chapman=0.67 true_pi=1.00 ipw_position=0.68  (corr 1.00, rho_LP 6.36, at this budget 1.49)
+_thr12 iid  n= 80 calls/list N=1155 obs=0.70 chapman=0.82 true_pi=1.00 ipw_position=0.83  (corr 1.00, rho_LP 6.36, at this budget 1.22)
+_thr12 dom  n=  5 calls/list N=3934 obs=0.05 chapman=1.08 true_pi=1.00 ipw_position=2.06  (corr -0.44, rho_LP 0.65, at this budget 0.52)
+_thr12 dom  n= 10 calls/list N=3934 obs=0.08 chapman=1.70 true_pi=1.00 ipw_position=2.36  (corr -0.44, rho_LP 0.65, at this budget 0.44)
+_thr12 dom  n= 20 calls/list N=3934 obs=0.15 chapman=2.61 true_pi=1.00 ipw_position=3.09  (corr -0.44, rho_LP 0.65, at this budget 0.35)
+_thr12 dom  n= 40 calls/list N=3934 obs=0.26 chapman=3.52 true_pi=1.00 ipw_position=3.80  (corr -0.44, rho_LP 0.65, at this budget 0.27)
+_thr12 dom  n= 80 calls/list N=3934 obs=0.43 chapman=4.72 true_pi=1.00 ipw_position=4.89  (corr -0.44, rho_LP 0.65, at this budget 0.20)
+_thr12 dom_dom n=  5 calls/list N=2880 obs=0.07 chapman=1.16 true_pi=1.01 ipw_position=1.19  (corr 1.00, rho_LP 1.49, at this budget 1.44)
+_thr12 dom_dom n= 10 calls/list N=2880 obs=0.13 chapman=0.84 true_pi=1.00 ipw_position=0.97  (corr 1.00, rho_LP 1.49, at this budget 1.39)
+_thr12 dom_dom n= 20 calls/list N=2880 obs=0.23 chapman=0.81 true_pi=1.00 ipw_position=0.84  (corr 1.00, rho_LP 1.49, at this budget 1.32)
+_thr12 dom_dom n= 40 calls/list N=2880 obs=0.40 chapman=0.81 true_pi=1.00 ipw_position=0.83  (corr 1.00, rho_LP 1.49, at this budget 1.22)
+_thr12 dom_dom n= 80 calls/list N=2880 obs=0.62 chapman=0.88 true_pi=1.00 ipw_position=0.89  (corr 1.00, rho_LP 1.49, at this budget 1.12)
+_thr08 iid  n=  5 calls/list N=1797 obs=0.10 chapman=0.35 true_pi=1.00 ipw_position=0.44  (corr 1.00, rho_LP 4.19, at this budget 3.07)
+_thr08 iid  n= 10 calls/list N=1797 obs=0.17 chapman=0.45 true_pi=1.01 ipw_position=0.51  (corr 1.00, rho_LP 4.19, at this budget 2.42)
+_thr08 iid  n= 20 calls/list N=1797 obs=0.28 chapman=0.54 true_pi=1.00 ipw_position=0.57  (corr 1.00, rho_LP 4.19, at this budget 1.86)
+_thr08 iid  n= 40 calls/list N=1797 obs=0.45 chapman=0.69 true_pi=1.00 ipw_position=0.71  (corr 1.00, rho_LP 4.19, at this budget 1.45)
+_thr08 iid  n= 80 calls/list N=1797 obs=0.66 chapman=0.84 true_pi=1.00 ipw_position=0.85  (corr 1.00, rho_LP 4.19, at this budget 1.20)
+_thr08 dom  n=  5 calls/list N=5177 obs=0.04 chapman=1.78 true_pi=1.01 ipw_position=1.83  (corr -0.63, rho_LP 0.21, at this budget 0.16)
+_thr08 dom  n= 10 calls/list N=5177 obs=0.07 chapman=3.16 true_pi=1.00 ipw_position=6.30  (corr -0.63, rho_LP 0.21, at this budget 0.14)
+_thr08 dom  n= 20 calls/list N=5177 obs=0.13 chapman=7.05 true_pi=1.00 ipw_position=11.03  (corr -0.63, rho_LP 0.21, at this budget 0.11)
+_thr08 dom  n= 40 calls/list N=5177 obs=0.23 chapman=9.25 true_pi=1.00 ipw_position=11.53  (corr -0.63, rho_LP 0.21, at this budget 0.09)
+_thr08 dom  n= 80 calls/list N=5177 obs=0.39 chapman=12.29 true_pi=1.00 ipw_position=13.70  (corr -0.63, rho_LP 0.21, at this budget 0.08)
+_thr08 dom_dom n=  5 calls/list N=3443 obs=0.06 chapman=2.36 true_pi=1.01 ipw_position=1.26  (corr 1.00, rho_LP 1.23, at this budget 1.21)
+_thr08 dom_dom n= 10 calls/list N=3443 obs=0.11 chapman=1.59 true_pi=1.00 ipw_position=2.20  (corr 1.00, rho_LP 1.23, at this budget 1.19)
+_thr08 dom_dom n= 20 calls/list N=3443 obs=0.20 chapman=0.91 true_pi=1.00 ipw_position=0.93  (corr 1.00, rho_LP 1.23, at this budget 1.16)
+_thr08 dom_dom n= 40 calls/list N=3443 obs=0.36 chapman=0.88 true_pi=1.00 ipw_position=0.89  (corr 1.00, rho_LP 1.23, at this budget 1.12)
+_thr08 dom_dom n= 80 calls/list N=3443 obs=0.58 chapman=0.93 true_pi=1.00 ipw_position=0.93  (corr 1.00, rho_LP 1.23, at this budget 1.07)
