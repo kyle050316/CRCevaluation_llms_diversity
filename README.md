@@ -68,6 +68,7 @@ All GPU work runs one job at a time (MLX on Apple silicon, memory capped).
 | Judge-based mapping (early pilot) | `semantic.py`, `apply_adjudication.py`, `audit_sample.py`, `audit_score.py`, `debug_judge.py` |
 | Covariates Z | `score_logprob.py`, `score_logprob_own.py`, `modes.py`, `mc_pref.py`, `verbal_prob.py` |
 | Estimators | `estimate.py`, `pair_estimate.py`, `summarize.py` |
+| Total N from whole pools | `estimate_total.py`, `plot_total.py` |
 | Diagnostics | `diagnose_multilist.py`, `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
 | Figures | `plot_*.py` |
 
@@ -115,6 +116,18 @@ All numbers are the median estimate / truth over 50 sub-runs.
      at B ≥ 800, but it is unstable at small budgets and can overshoot.
    - **For D(tB), the expected number of distinct ideas in tB calls:** with 10 lists, D(2B) is 0.99–1.07 of the truth
      from B = 100 on, and D(4B) is 0.89–1.01. With two lists, D(2B) is only 0.82–0.97.
+   - **Against KnowSum (N_obs + smoothed Good–Toulmin, k = 8):**
+     - At t = 2, the three methods agree (10-list S-DRK, KnowSum, plain Good–Toulmin: 0.96–1.07).
+     - At t = 4, KnowSum has a slightly better median but a much wider spread on head-heavy pools.
+     - At t = 11, KnowSum's default horizon, S-DRK is stable but low (0.56–0.95). KnowSum is closer in median
+       (0.71–1.12) but its 10th percentile can be negative.
+6. **Total N from whole pools** (`scripts/estimate_total.py`, `figures/total_N_growth.png`, report section 8).
+   - The K-list lower bound is still rising at the full pool size: it grows 30–60% from half the pool to all of it.
+     So only lower bounds on N can be reported. Examples at dist < 0.08:
+     - Qwen3-4B default: N ≥ 265 on Q1 and N ≥ 1,699 on Q2;
+     - GPT-6.2-sol default, Q1: N ≥ 4,919.
+   - J = 3 and the δ = 1 sensitivity give 1.1–3.5 times the lower bound.
+   - D(2M) agrees within 1–7% across S-DRK, Good–Toulmin and KnowSum.
 
 ## Next steps
 

@@ -16,7 +16,9 @@ Per K (2, 4, 10, 20 and B, i.e. one call per list):
   chao_bc    n + ((K-1)/K) f1 (f1 - 1) / (2 (f2 + 1))
   jack1      n + ((K-1)/K) f1
   D{t}_*     D_hat(tB) = sum_obs w_t(gamma_hat), w_t(g) = (1 - (1-g)^t)/g, gamma_hat = 1/(1 + O_J), t = 2, 4
-Once per sub-run: Chapman (K = 2 split), KnowSum (SGT t = 10, k = 8, all B calls), true-pi IPW.
+Once per sub-run: Chapman (K = 2 split), KnowSum (SGT t = 10, k = 8, all B calls), true-pi IPW, and for the
+extrapolation targets: D{t}_knowsum = N_obs + SGT unseen in (t - 1) B more calls (k = 8, binomial smoothing, as
+scripts/estimate.py), D2_goodtoulmin = N_obs + f1 - f2 + f3 - ... (abundance counts, unsmoothed).
 Population diagnostics per (B, K), from pool frequencies (a check, never an estimator):
   pop_J2, pop_J3   expected-count versions of J2, J3 without X (their bias without sampling noise)
   alpha            the delta that would make J2 exact: log(P0 P2 / P1^2), P_r = mean over types of a^r (1-a)^(K-r)
@@ -39,7 +41,7 @@ from diagnose_big import load
 from diagnose_mech import pool
 
 KS = (2, 4, 10, 20, "B")
-TS = (2, 4)
+TS = (2, 4, 11)          # D(tB) horizons; t = 11 is KnowSum's own default (N_obs + SGT at 10x more calls)
 
 
 def sgt(cnt, t=10.0, k=8):
@@ -124,6 +126,10 @@ def task(D, q, tag, pname, B, reps, seed):
         RA, RB = np.bincount(tv[half], minlength=T) > 0, np.bincount(tv[~half], minlength=T) > 0
         e = {"obs": n, "true_pi": float((1 / pi_true[O]).sum()), "knowsum": sgt(cnt),
              "chapman": float((RA.sum() + 1) * (RB.sum() + 1) / ((RA & RB).sum() + 1) - 1)}
+        fa = np.bincount(cnt[O])                              # abundance frequency counts over all B calls
+        for t in TS:                                          # KnowSum for D(tB): N_obs + SGT with (t - 1) B more
+            e[f"D{t}_knowsum"] = sgt(cnt, t=t - 1, k=8)
+        e["D2_goodtoulmin"] = float(n + sum((-1) ** (r + 1) * fa[r] for r in range(1, len(fa))))
         for K in Ks:
             lid = pos // (B // K)
             R = np.bincount(np.unique(tv * K + lid) // K, minlength=T)[O]
@@ -183,7 +189,7 @@ def show(r):
         for t in TS:
             key = f"D{t}_J2|{K}"
             if key in r:
-                s += f" | D{t}: J2={r[key]['med'] / r['D_true'][t]:.2f}"
+                s += f" | D{t}: J2={r[key]['med'] / r['D_true'][t]:.2f} KS={r[f'D{t}_knowsum']['med'] / r['D_true'][t]:.2f}"
                 if f"D{t}_J2x|{K}" in r:
                     s += f" J2x={r[f'D{t}_J2x|{K}']['med'] / r['D_true'][t]:.2f}"
         lines.append(s)
