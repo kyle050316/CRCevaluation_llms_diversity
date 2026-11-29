@@ -99,8 +99,11 @@ of lists catching each type.
 - At t = 2 it runs slightly high (1.02–1.09 in section 5). One capture rate is used for all shared types, but the sum
   is dominated by the frequent shared types, whose weights w_t(π) are smaller than w_t(γ̂).
 
-**Variance.** Bootstrap over each model's calls and recompute everything. This keeps the dependence between θ̂^m,
-θ̂^n and θ̂^∪.
+**Variance.** A plain bootstrap over each model's calls does not work for distinct counts. A resample of M calls
+contains only about 63% distinct calls, so it sees far fewer types. On the GPT pair at dist < 0.12, the
+bootstrap 90% interval for gpt-6.2-sol's observed type count was [1,744, 1,853], against 2,330 observed. Until a
+Chao-type bootstrap is in place (add the estimated unseen types to the pool, then resample), use the spread of the
+sub-runs in section 5 at a comparable budget.
 
 ## 5. Check (`scripts/diagnose_overlap.py`)
 
