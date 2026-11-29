@@ -39,7 +39,8 @@ data/          generated items, type mappings, features and analysis outputs (JS
   pooled/        pooled Qwen + GPT-5.4 semantic mapping
   diversity_probe/  small OpenAI probe of which settings give the most diverse ideas
 figures/       all figures (figures/old_without_replacement: superseded evaluation, kept for the record)
-docs/          method notes: multilist_method.md (K-list estimator), extrapolation_target.md (D(tB) as a target parameter)
+docs/          method notes: multilist_method.md (K-list estimator), extrapolation_target.md (D(tB) as a target parameter),
+               overlap_target.md (two-model overlap at a common budget)
 REPORT_list_design.md   detailed write-up of the list-design and Z experiments (in Chinese)
 requirements.txt        exact package versions (Python 3.11, uv)
 ```
@@ -70,6 +71,7 @@ All GPU work runs one job at a time (MLX on Apple silicon, memory capped).
 | Estimators | `estimate.py`, `pair_estimate.py`, `summarize.py` |
 | Total N from whole pools | `estimate_total.py`, `plot_total.py` |
 | GPT extrapolation check | `diagnose_gpt_extrap.py` |
+| Two-model overlap | `gpt_pair.py` (Batch API), `run_gpt_pair.sh`, `diagnose_overlap.py`, `plot_overlap.py` |
 | Diagnostics | `diagnose_multilist.py`, `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
 | Figures | `plot_*.py` |
 
@@ -132,14 +134,34 @@ All numbers are the median estimate / truth over 50 sub-runs.
      - GPT-6.2-sol default, Q1: N ≥ 4,919.
    - J = 3 and the δ = 1 sensitivity give 1.1–3.5 times the lower bound.
    - D(2M) agrees within 1–7% across S-DRK, Good–Toulmin and KnowSum.
+8. **Two-model overlap** (Q1; method [docs/overlap_target.md](docs/overlap_target.md); `scripts/diagnose_overlap.py`;
+   `figures/overlap_cap.png`, `figures/overlap_J.png`; report section 9).
+   - Target: theta^cap_t, the expected number of ideas both models produce when each makes tB calls, with
+     J_t = theta^cap_t / theta^cup_t and the coverage C_{n|m,t} = theta^cap_t / theta^m_t.
+   - Pairs: gpt-6.2-sol vs gpt-5.4 (600 calls each, 20 ideas per call, Batch API, $4.19), and Qwen3-4B vs Qwen2.5-3B.
+     Both models' ideas are clustered together.
+   - **The mapping decides the overlap.** At cosine distance < 0.12, the same idea worded by the two GPT models often
+     lands in different types. The pool-level J is 0.014, 0.038, 0.10 and 0.18 at cuts 0.08, 0.12, 0.20 and 0.25.
+     At 0.20 (idea level), 57% of each model's ideas fall in shared types, but only 15% of gpt-6.2-sol's types and 24%
+     of gpt-5.4's are produced by the other model.
+   - **At t = 2 the shared count is estimable:** 0.95–1.07 of the truth for the 10-list methods, KnowSum and
+     Good–Toulmin from B = 20 GPT calls per model, against 0.69–0.80 for the observed overlap. At t = 4 it is
+     0.76–0.95; at t = 11 and t = inf every method is low.
+   - **J_t and C_t are more stable than the counts:** 0.83–1.20 of the truth at every t for the GPT pair, because
+     the shortfalls cancel in the ratio. With few shared types (the Qwen pair) the range is 0.35–1.43.
+   - **At low overlap (fine cuts), inclusion-exclusion is unstable and leans high.** The protocol's N-based J is
+     1.2–10x the truth at cuts 0.08 and 0.12 (worst at small budgets), and two lists reach 21x. The direct estimator, |O_m & O_n| w_t(g_m) w_t(g_n), stays stable
+     but low.
 
 ## Next steps
 
-- Make D(tB) with K ≥ 10 lists and t ≤ 2–4 the primary target. Define the two-model overlap at a common reference
-  budget.
+- Make D(tB) with K ≥ 10 lists and t ≤ 2–4 the primary target. For two models, report theta^cap_t, J_t and C_t at
+  t ≤ 2–4, with both the inclusion-exclusion and the direct estimator.
+- Calibrate the type mapping across models before reporting any overlap as a finding: for example, a judge that
+  merges cross-model near-duplicate types, or a canonicalization that removes wording style, checked by hand on a
+  sample.
 - For N, report the K-list J = 2 lower bound together with a sensitivity range over δ, the log odds ratio among the
   types the other lists miss. How to calibrate δ is still open.
-- Check the same estimators on the GPT-6.2-sol data (20 ideas per call).
 
 ## Reproducing
 

@@ -1,0 +1,42 @@
+[23:14:31]
+g62 validating BatchRequestCounts(completed=0, failed=0, total=0)
+g54 in_progress BatchRequestCounts(completed=0, failed=0, total=600)
+batch cost so far ~$0.00
+[23:15:31]
+g62 in_progress BatchRequestCounts(completed=0, failed=0, total=400)
+g54 in_progress BatchRequestCounts(completed=0, failed=0, total=600)
+batch cost so far ~$0.00
+[23:16:32]
+g62 in_progress BatchRequestCounts(completed=384, failed=0, total=400)
+g54 in_progress BatchRequestCounts(completed=206, failed=0, total=600)
+batch cost so far ~$0.00
+[23:17:33]
+g62 in_progress BatchRequestCounts(completed=399, failed=0, total=400)
+g54 in_progress BatchRequestCounts(completed=266, failed=0, total=600)
+batch cost so far ~$0.00
+[23:18:34]
+g62 completed BatchRequestCounts(completed=400, failed=0, total=400)
+  g62: 600 calls written, 0 failed or incomplete, tokens in=24800 out=229454, batch cost ~$1.17
+g54 in_progress BatchRequestCounts(completed=330, failed=0, total=600)
+batch cost so far ~$1.17
+[23:19:35]
+g62 completed BatchRequestCounts(completed=400, failed=0, total=400)
+  g62: 600 calls written, 0 failed or incomplete, tokens in=24800 out=229454, batch cost ~$1.17
+g54 in_progress BatchRequestCounts(completed=330, failed=0, total=600)
+batch cost so far ~$1.17
+[23:20:37]
+g62 completed BatchRequestCounts(completed=400, failed=0, total=400)
+  g62: 600 calls written, 0 failed or incomplete, tokens in=24800 out=229454, batch cost ~$1.17
+g54 in_progress BatchRequestCounts(completed=360, failed=0, total=600)
+batch cost so far ~$1.17
+[23:21:39]
+g62 completed BatchRequestCounts(completed=400, failed=0, total=400)
+  g62: 600 calls written, 0 failed or incomplete, tokens in=24800 out=229454, batch cost ~$1.17
+g54 finalizing BatchRequestCounts(completed=600, failed=0, total=600)
+batch cost so far ~$1.17
+[23:22:40]
+g62 completed BatchRequestCounts(completed=400, failed=0, total=400)
+  g62: 600 calls written, 0 failed or incomplete, tokens in=24800 out=229454, batch cost ~$1.17
+g54 completed BatchRequestCounts(completed=600, failed=0, total=600)
+  g54: 600 calls written, 0 failed or incomplete, tokens in=37200 out=396537, batch cost ~$3.02
+batch cost so far ~$4.19

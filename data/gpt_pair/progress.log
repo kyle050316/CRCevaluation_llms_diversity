@@ -1,0 +1,12 @@
+[23:22:43] batches done
+[23:22:43] START scripts/gpt_pair.py cache
+[23:22:43] DONE rc=0 scripts/gpt_pair.py cache
+[23:22:43] START scripts/prep_items.py --q q1 --out data/gpt_pair/q1_items_src.jsonl --src gpt-6.2-sol:data/gpt_pair/q1_g62_calls.jsonl gpt-5.4:data/gpt_pair/q1_g54_calls.jsonl
+[23:22:43] DONE rc=0 scripts/prep_items.py --q q1 --out data/gpt_pair/q1_items_src.jsonl --src gpt-6.2-sol:data/gpt_pair/q1_g62_calls.jsonl gpt-5.4:data/gpt_pair/q1_g54_calls.jsonl
+[23:22:43] START scripts/semantic.py canon_items --q q1 --data data/gpt_pair --src data/gpt_pair/q1_items_src.jsonl --cache data/gpt_pair/cache_calls.jsonl:data/gpt_pair/cache_items.jsonl
+[01:00:50] DONE rc=0 scripts/semantic.py canon_items --q q1 --data data/gpt_pair --src data/gpt_pair/q1_items_src.jsonl --cache data/gpt_pair/cache_calls.jsonl:data/gpt_pair/cache_items.jsonl
+[01:00:50] START scripts/semantic.py embed --q q1 --data data/gpt_pair
+[01:01:53] DONE rc=0 scripts/semantic.py embed --q q1 --data data/gpt_pair
+[01:01:53] START scripts/threshold_types.py --q q1 --data data/gpt_pair --dists 0.08,0.12
+[01:09:53] DONE rc=0 scripts/threshold_types.py --q q1 --data data/gpt_pair --dists 0.08,0.12
+PAIR_PIPELINE_COMPLETE

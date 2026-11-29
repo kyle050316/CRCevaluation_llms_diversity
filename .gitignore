@@ -12,3 +12,12 @@ __pycache__/
 # Secrets are never stored in the repository (the OpenAI key lives in ~/.config/idea_pilot/openai_key)
 .env
 *openai_key*
+
+# Raw Batch API files (account object ids, full response bodies); the parsed q1_*_calls.jsonl are kept
+data/gpt_pair/batch_*_output_raw.jsonl
+data/gpt_pair/batch_*_errors_raw.jsonl
+data/gpt_pair/batch_*_meta.json
+# Copies of data/gpt_mech items, rebuilt by scripts/gpt_pair.py cache
+data/gpt_pair/cache_*.jsonl
+# Local run logs
+logs/
