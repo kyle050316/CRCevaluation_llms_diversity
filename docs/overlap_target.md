@@ -125,3 +125,48 @@ sub-runs in section 5 at a comparable budget.
   - At the fine cuts, where the overlap is small, (a) overestimates and is unstable at large t, while (b) stays
     stable and low.
   - The share of sub-runs with (b) ≤ truth ≤ (a) is only 0–0.8, so the pair does not give an interval.
+
+## 6. Total overlap (t = ∞)
+
+**Target.** N^∩ = #{i : p_i^m > 0 and p_i^n > 0}, the number of types both models can produce, with
+J_∞ = N^∩ / N^∪ and C_∞ = N^∩ / N^m. It depends on ideas that are rare for both models, so only a lower bound can be
+identified.
+
+**Counts.**
+- Split each model's B calls into K lists, and let X_i and Y_i be the number of lists of m and of n that catch type i.
+- Q_jk = #{X = j, Y = k}, where "+" means at least 1; s = Q_++ = |O_m ∩ O_n|; c = (K − 1)/K.
+- Every call can be its own list (K = B).
+
+**Shared-species lower bound.**
+
+    N̂^∩ = s + A + D + E,   A = c Q_1+² / (2 Q_2+),   D = c Q_+1² / (2 Q_+2),   E = c² Q_11² / (4 Q_22)
+
+- A counts the shared types n saw and m missed, D the reverse, and E the shared types both missed.
+- Each term is a Cauchy–Schwarz lower bound in expectation, given independent lists. For E, write a_i and b_i for the
+  per-list capture probabilities. Then
+  E[Q_11]² = (Σ K² a b (1−a)^{K−1} (1−b)^{K−1})² ≤ Σ (1−a)^K (1−b)^K · Σ K⁴ a² b² (1−a)^{K−2} (1−b)^{K−2},
+  that is, E[N_00] ≥ c² E[Q_11]² / (4 E[Q_22]). A and D follow from Chao's single-sample argument applied within
+  the types the other model saw.
+- This has the form of the two-community shared-species estimator of Chao et al. (2000) and the lower bound of
+  Pan, Chao & Foissner (2009). It is derived here for K lists per model, and not yet checked line by line against
+  those papers.
+- When a doubleton count is 0, the bias-corrected form Q_1 (Q_1 − 1)/2 (or /4 for E) is used.
+
+**Relation to the direct estimator.** At t = ∞ the direct estimator of section 4(b) is
+(s + A)(s + D)/s = s + A + D + AD/s. So it is the same bound, with the doubly-missed term E replaced by the
+independence product AD/s.
+
+**Check** (`scripts/diagnose_total_overlap.py`, `figures/total_overlap.png`, report section 9.4). Truth = the types
+seen in both pools, with budgets up to the pool size.
+- The bound and the direct estimator nearly coincide. Their median is at or below the truth for every pair, cut and
+  budget.
+- Their share of sub-runs at or below the truth:
+  - 0.78–1.00 for the GPT pair at B ≤ 160 (a quarter of the pool);
+  - 0.70–1.00 for the Qwen pair at B ≤ 1600.
+- They are loose when B is small relative to the tail. GPT, dist < 0.20: 0.33, 0.51, 0.75 and 0.99 of the truth at
+  B = 20, 40, 160 and 600, against 0.20, 0.28, 0.53 and 0.83 for the observed overlap.
+- The protocol's inclusion–exclusion is not a bound. Its share at or below the truth is 0.29–0.97. At low overlap
+  its median reaches 2.1 times the truth, and its 10% quantile is negative.
+- J_∞ from the bound over the Chao bounds of N^m and N^n:
+  - 0.83–1.01 of the truth for the GPT pair at dist ≥ 0.20, at every budget;
+  - only 0.07–0.63 at the smallest budget for the fine cuts and the Qwen pair.

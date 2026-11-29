@@ -71,7 +71,7 @@ All GPU work runs one job at a time (MLX on Apple silicon, memory capped).
 | Estimators | `estimate.py`, `pair_estimate.py`, `summarize.py` |
 | Total N from whole pools | `estimate_total.py`, `plot_total.py` |
 | GPT extrapolation check | `diagnose_gpt_extrap.py` |
-| Two-model overlap | `gpt_pair.py` (Batch API), `run_gpt_pair.sh`, `diagnose_overlap.py`, `plot_overlap.py` |
+| Two-model overlap | `gpt_pair.py` (Batch API), `run_gpt_pair.sh`, `diagnose_overlap.py`, `plot_overlap.py`, `diagnose_total_overlap.py`, `plot_total_overlap.py` |
 | Diagnostics | `diagnose_multilist.py`, `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
 | Figures | `plot_*.py` |
 
@@ -152,6 +152,13 @@ All numbers are the median estimate / truth over 50 sub-runs.
    - **At low overlap (fine cuts), inclusion-exclusion is unstable and leans high.** The protocol's N-based J is
      1.2–10x the truth at cuts 0.08 and 0.12 (worst at small budgets), and two lists reach 21x. The direct estimator, |O_m & O_n| w_t(g_m) w_t(g_n), stays stable
      but low.
+   - **Total overlap (t = inf) can only be bounded** (`scripts/diagnose_total_overlap.py`, `figures/total_overlap.png`,
+     report section 9.4). A Chao-type shared-species lower bound, s + A + D + E, is derived for K lists per model. At
+     t = inf the direct estimator equals (s + A)(s + D)/s, which is the same bound with the doubly-missed term
+     replaced by an independence product. Both stay at or below the truth in median at every budget. They are loose
+     when B is small relative to the tail: at dist < 0.20 they reach 0.51 of the truth with B = 40 of 600 pool calls,
+     and 0.75 with B = 160. The protocol's inclusion-exclusion is not a bound. On the full pools at 0.20, the two GPT
+     models share at least 186 ideas (117 observed).
 
 ## Next steps
 
