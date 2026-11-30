@@ -22,7 +22,8 @@ Estimators of N^cap:
     ie          N_m + N_n - N_cup, each a K-list Chao lower bound, with the union on joint calls. With K = B this is
                 the protocol's estimator.
 J and C use N_m, N_n = K = B Chao lower bounds and N^cup = N_m + N_n - N^cap.
-Usage: diagnose_total_overlap.py   Writes data/total_overlap_check.json.
+Usage: diagnose_total_overlap.py [gpt qwen | claude]   Writes data/total_overlap_check.json (gpt and qwen)
+or data/total_overlap_check_claude.json.
 """
 import json, sys
 from pathlib import Path
@@ -123,18 +124,16 @@ def run_pair(name, Pm, Pn, T, budgets):
     return res
 
 
-def gpt_pairs():
+def pairs20(kind):
+    from diagnose_overlap import PAIRS20, load_pair
+    d, sa, sb, name, _ = PAIRS20[kind]
     res = []
     for tag in TAGS:
-        calls = {}
-        for line in open(f"data/gpt_pair/q1_types{tag}.jsonl"):
-            r = json.loads(line)
-            if r["valid"] and r["type_id"] >= 0:
-                calls.setdefault(r["stream"], {}).setdefault(r["call_index"], set()).add(r["type_id"])
-        T = 1 + max(t for s in calls.values() for c in s.values() for t in c)
-        P = {s: [np.array(sorted(c)) for _, c in sorted(v.items())] for s, v in calls.items()}
-        r = run_pair(f"gpt-6.2-sol vs gpt-5.4, Q1, {tag[1:]}", P["G1"], P["K1"], T, (20, 40, 80, 160, 300, 600))
-        r.update(mapping=tag, kind="gpt")
+        if not Path(f"{d}/q1_types{tag}.jsonl").exists():
+            continue
+        T, P = load_pair(d, tag)
+        r = run_pair(f"{name}, Q1, {tag[1:]}", P[sa], P[sb], T, (20, 40, 80, 160, 300, 600))
+        r.update(mapping=tag, kind=kind)
         res.append(r)
     return res
 
@@ -155,5 +154,7 @@ def qwen_pairs():
 
 
 if __name__ == "__main__":
-    res = gpt_pairs() + qwen_pairs()
-    json.dump(res, open("data/total_overlap_check.json", "w"), indent=1)
+    which = sys.argv[1:] or ["gpt", "qwen"]
+    res = [r for w in which for r in (qwen_pairs() if w == "qwen" else pairs20(w))]
+    out = "data/total_overlap_check.json" if set(which) == {"gpt", "qwen"} else f"data/total_overlap_check_{'_'.join(which)}.json"
+    json.dump(res, open(out, "w"), indent=1)

@@ -19,12 +19,13 @@ Estimators per sub-run. Each gives theta^m, theta^n and theta^cup; theta^cap the
     knowsum   n + SGT((t - 1) B more calls, k = 8), with the union on summed counts (protocol section 8)
     sdrkB     t = inf only: S-DRK lower bounds with every call its own list (Chao), then inclusion-exclusion
 Pairs: Qwen3-4B default (8,000 calls) vs Qwen2.5-3B default (4,000), one idea per call (data/qwen_mech);
-       gpt-6.2-sol (effort high) vs gpt-5.4 (effort none, T = 1), 600 calls each, 20 ideas per call (data/gpt_pair).
+       gpt-6.2-sol (effort high) vs gpt-5.4 (effort none, T = 1), 600 calls each, 20 ideas per call (data/gpt_pair);
+       gpt-6.2-sol vs claude-opus-5-5 (effort high), same prompt and size (data/claude_pair, its own joint mapping).
 Type mappings: average-linkage cosine distance < 0.08, 0.12, 0.20, 0.25 (each when its file exists). At < 0.12 the
 same idea phrased by the two GPT models often lands in different types (cross-model distance 0.12-0.27), so the
 coarser cuts are the more realistic overlap regime.
 Per budget, "bracket" is the share of sub-runs with direct <= truth <= inclusion-exclusion (both on K = 10 lists).
-Usage: diagnose_overlap.py [qwen] [gpt]   Writes data/overlap_check_{qwen,gpt}.json.
+Usage: diagnose_overlap.py [qwen] [gpt] [claude]   Writes data/overlap_check_{qwen,gpt,claude}.json.
 """
 import json, sys
 from pathlib import Path
@@ -174,26 +175,39 @@ def qwen_pairs():
     return res
 
 
-def gpt_pairs():
+def load_pair(d, tag):
+    """Calls of each stream as arrays of type ids, from {d}/q1_types{tag}.jsonl."""
+    calls = {}
+    for line in open(f"{d}/q1_types{tag}.jsonl"):
+        r = json.loads(line)
+        if r["valid"] and r["type_id"] >= 0:
+            calls.setdefault(r["stream"], {}).setdefault(r["call_index"], set()).add(r["type_id"])
+    T = 1 + max(t for s in calls.values() for c in s.values() for t in c)
+    return T, {s: [np.array(sorted(c)) for _, c in sorted(v.items())] for s, v in calls.items()}
+
+
+# 20-ideas-per-call pairs: data dir, the two streams, pair name, model descriptions
+PAIRS20 = {"gpt": ("data/gpt_pair", "G1", "K1", "gpt-6.2-sol vs gpt-5.4",
+                   ["gpt-6.2-sol (effort high)", "gpt-5.4 (effort none, T = 1)"]),
+           "claude": ("data/claude_pair", "G1", "C1", "gpt-6.2-sol vs claude-opus-5.5",
+                      ["gpt-6.2-sol (effort high)", "claude-opus-5-5 (effort high)"])}
+
+
+def pairs20(kind):
+    d, sa, sb, name, models = PAIRS20[kind]
     res = []
     for tag in TAGS:
-        if not Path(f"data/gpt_pair/q1_types{tag}.jsonl").exists():
+        if not Path(f"{d}/q1_types{tag}.jsonl").exists():
             continue
-        calls = {}
-        for line in open(f"data/gpt_pair/q1_types{tag}.jsonl"):
-            r = json.loads(line)
-            if r["valid"] and r["type_id"] >= 0:
-                calls.setdefault(r["stream"], {}).setdefault(r["call_index"], set()).add(r["type_id"])
-        T = 1 + max(t for s in calls.values() for c in s.values() for t in c)
-        P = {s: [np.array(sorted(c)) for _, c in sorted(v.items())] for s, v in calls.items()}
-        r = run_pair(f"gpt-6.2-sol vs gpt-5.4, Q1, {tag[1:]}", P["G1"], P["K1"], T, (10, 20, 40, 80, 160))
-        r.update(mapping=tag, models=["gpt-6.2-sol (effort high)", "gpt-5.4 (effort none, T = 1)"])
+        T, P = load_pair(d, tag)
+        r = run_pair(f"{name}, Q1, {tag[1:]}", P[sa], P[sb], T, (10, 20, 40, 80, 160))
+        r.update(mapping=tag, models=models)
         res.append(r)
     return res
 
 
 if __name__ == "__main__":
-    which = sys.argv[1:] or ["qwen", "gpt"]
+    which = sys.argv[1:] or ["qwen", "gpt", "claude"]
     for w in which:
-        res = {"qwen": qwen_pairs, "gpt": gpt_pairs}[w]()
+        res = qwen_pairs() if w == "qwen" else pairs20(w)
         json.dump(res, open(f"data/overlap_check_{w}.json", "w"), indent=1)

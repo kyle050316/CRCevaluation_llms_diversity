@@ -1,7 +1,10 @@
-"""Figures for the two-model overlap check (data/overlap_check_{gpt,qwen}.json from diagnose_overlap.py).
+"""Figures for the two-model overlap check (data/overlap_check_{gpt,qwen,claude}.json from diagnose_overlap.py).
   figures/overlap_cap.png  theta^cap_t estimate / truth vs budget, rows = pair x granularity, columns = t
   figures/overlap_J.png    J_t (Jaccard at a common budget of tB calls per model) against t, truth vs estimates
+Usage: plot_overlap.py            the GPT and Qwen pairs (figures above)
+       plot_overlap.py claude     gpt-6.2-sol vs claude-opus-5-5: figures/overlap_{cap,J}_claude.png
 """
+import sys
 import json
 import matplotlib
 matplotlib.use("Agg")
@@ -21,11 +24,13 @@ METHODS = [("sdrk10", "#2a78d6", "-", "S-DRK, 10 lists, inclusion-exclusion", Tr
 LO, HI = -0.5, 2.5
 TN = {"_thr08": "dist < 0.08", "_thr12": "dist < 0.12", "_thr20": "dist < 0.20", "_thr25": "dist < 0.25"}
 SHOW = (("gpt", "_thr12"), ("gpt", "_thr20"), ("qwen", "_thr12"), ("qwen", "_thr20"))   # rows of both figures
+SHOW_CLAUDE = (("claude", "_thr12"), ("claude", "_thr20"), ("claude", "_thr25"))
+SUF = "_claude" if sys.argv[1:] == ["claude"] else ""
 
 
-def rows():
-    got = {w: {r["mapping"]: r for r in json.load(open(f"data/overlap_check_{w}.json"))} for w in ("gpt", "qwen")}
-    return [got[w][m] for w, m in SHOW if m in got[w]]
+def rows(show):
+    got = {w: {r["mapping"]: r for r in json.load(open(f"data/overlap_check_{w}.json"))} for w in {w for w, _ in show}}
+    return [got[w][m] for w, m in show if m in got[w]]
 
 
 def cap_figure(res):
@@ -67,8 +72,8 @@ def cap_figure(res):
                  f"[{LO}, {HI}]. At t = inf, inclusion-exclusion uses each set's Chao lower bound.",
                  x=0.01, ha="left", fontsize=10, color=INK)
     fig.tight_layout(rect=(0, 0.05, 1, 0.95))
-    fig.savefig("figures/overlap_cap.png", dpi=150)
-    print("figures/overlap_cap.png")
+    fig.savefig(f"figures/overlap_cap{SUF}.png", dpi=150)
+    print(f"figures/overlap_cap{SUF}.png")
 
 
 def j_figure(res, pick):
@@ -99,11 +104,11 @@ def j_figure(res, pick):
                  "Its dependence on t varies with the pair and the type mapping (t = inf: the pool-level sets)",
                  x=0.01, ha="left", fontsize=10, color=INK)
     fig.tight_layout(rect=(0, 0.13, 1, 0.88))
-    fig.savefig("figures/overlap_J.png", dpi=150)
-    print("figures/overlap_J.png")
+    fig.savefig(f"figures/overlap_J{SUF}.png", dpi=150)
+    print(f"figures/overlap_J{SUF}.png")
 
 
 if __name__ == "__main__":
-    res = rows()
+    res = rows(SHOW_CLAUDE if SUF else SHOW)
     cap_figure(res)
-    j_figure(res, {"gpt-6.2-sol vs gpt-5.4": 40, "Qwen3-4B vs Qwen2.5-3B": 400})
+    j_figure(res, {"gpt-6.2-sol vs gpt-5.4": 40, "Qwen3-4B vs Qwen2.5-3B": 400, "gpt-6.2-sol vs claude-opus-5.5": 40})

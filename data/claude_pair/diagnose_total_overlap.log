@@ -1,0 +1,56 @@
+gpt-6.2-sol vs claude-opus-5.5, Q1, thr08: truth N_cap 81  N_m 3970  N_n 1660  J 0.015
+  B=   20 obs 0.06[0.04,0.09] lb 1.00  chaoshared10 0.10[0.04,0.23] lb 1.00  chaosharedB 0.10[0.04,0.23] lb 1.00  direct10 0.10[0.04,0.26] lb 1.00  directB 0.10[0.04,0.26] lb 1.00  ie10 1.21[0.19,3.50] lb 0.42  ieB 1.24[0.13,3.43] lb 0.42
+          J ratio: obs 0.18  chaoshared10 0.31  chaosharedB 0.30  direct10 0.30  directB 0.30  ie10 3.96  ieB 4.07
+  B=   40 obs 0.10[0.07,0.14] lb 1.00  chaoshared10 0.19[0.10,0.42] lb 1.00  chaosharedB 0.19[0.09,0.39] lb 1.00  direct10 0.20[0.10,0.48] lb 0.99  directB 0.20[0.09,0.44] lb 0.99  ie10 1.26[0.17,3.33] lb 0.41  ieB 1.23[0.19,3.24] lb 0.42
+          J ratio: obs 0.22  chaoshared10 0.41  chaosharedB 0.42  direct10 0.42  directB 0.44  ie10 2.79  ieB 2.74
+  B=   80 obs 0.17[0.14,0.21] lb 1.00  chaoshared10 0.37[0.20,0.66] lb 0.96  chaosharedB 0.39[0.19,0.69] lb 0.96  direct10 0.39[0.20,0.80] lb 0.94  directB 0.41[0.20,0.88] lb 0.94  ie10 1.14[0.39,2.76] lb 0.45  ieB 1.17[0.40,2.62] lb 0.43
+          J ratio: obs 0.27  chaoshared10 0.61  chaosharedB 0.61  direct10 0.64  directB 0.65  ie10 1.84  ieB 1.91
+  B=  160 obs 0.30[0.25,0.35] lb 1.00  chaoshared10 0.63[0.43,1.14] lb 0.86  chaosharedB 0.67[0.41,1.17] lb 0.83  direct10 0.65[0.43,1.27] lb 0.81  directB 0.71[0.42,1.43] lb 0.78  ie10 1.16[0.58,2.16] lb 0.39  ieB 1.15[0.58,2.14] lb 0.40
+          J ratio: obs 0.37  chaoshared10 0.81  chaosharedB 0.85  direct10 0.85  directB 0.90  ie10 1.50  ieB 1.51
+  B=  300 obs 0.46[0.40,0.51] lb 1.00  chaoshared10 0.83[0.62,1.25] lb 0.73  chaosharedB 0.86[0.61,1.33] lb 0.69  direct10 0.84[0.62,1.36] lb 0.72  directB 0.88[0.62,1.37] lb 0.67  ie10 1.11[0.76,1.66] lb 0.38  ieB 1.11[0.72,1.73] lb 0.38
+          J ratio: obs 0.50  chaoshared10 0.94  chaosharedB 0.97  direct10 0.94  directB 0.99  ie10 1.25  ieB 1.25
+  B=  600 obs 0.67[0.62,0.74] lb 1.00  chaoshared10 0.98[0.82,1.24] lb 0.55  chaosharedB 0.98[0.82,1.27] lb 0.53  direct10 0.97[0.81,1.25] lb 0.56  directB 0.99[0.82,1.28] lb 0.52  ie10 1.05[0.83,1.35] lb 0.39  ieB 1.04[0.82,1.31] lb 0.39
+          J ratio: obs 0.69  chaoshared10 1.01  chaosharedB 1.01  direct10 1.00  directB 1.02  ie10 1.07  ieB 1.08
+  full pools (common size): obs 81  chaoshared10 190  chaosharedB 245  direct10 195  directB 245  ie10 517  ieB 460  N_m 9781 N_n 2978
+gpt-6.2-sol vs claude-opus-5.5, Q1, thr12: truth N_cap 95  N_m 2325  N_n 925  J 0.030
+  B=   20 obs 0.13[0.09,0.15] lb 1.00  chaoshared10 0.21[0.12,0.33] lb 1.00  chaosharedB 0.20[0.12,0.35] lb 1.00  direct10 0.21[0.12,0.36] lb 1.00  directB 0.21[0.12,0.39] lb 1.00  ie10 0.49[0.02,1.30] lb 0.79  ieB 0.50[-0.07,1.31] lb 0.80
+          J ratio: obs 0.35  chaoshared10 0.60  chaosharedB 0.60  direct10 0.62  directB 0.62  ie10 1.60  ieB 1.66
+  B=   40 obs 0.18[0.15,0.22] lb 1.00  chaoshared10 0.32[0.21,0.53] lb 1.00  chaosharedB 0.34[0.21,0.55] lb 1.00  direct10 0.33[0.21,0.58] lb 0.99  directB 0.35[0.21,0.62] lb 0.97  ie10 0.62[0.23,1.27] lb 0.81  ieB 0.64[0.24,1.30] lb 0.80
+          J ratio: obs 0.38  chaoshared10 0.69  chaosharedB 0.70  direct10 0.71  directB 0.73  ie10 1.35  ieB 1.42
+  B=   80 obs 0.28[0.23,0.33] lb 1.00  chaoshared10 0.57[0.35,0.94] lb 0.94  chaosharedB 0.58[0.37,1.01] lb 0.89  direct10 0.60[0.35,1.08] lb 0.88  directB 0.62[0.38,1.26] lb 0.81  ie10 0.85[0.45,1.48] lb 0.64  ieB 0.89[0.43,1.59] lb 0.60
+          J ratio: obs 0.43  chaoshared10 0.89  chaosharedB 0.90  direct10 0.93  directB 0.98  ie10 1.37  ieB 1.43
+  B=  160 obs 0.41[0.37,0.46] lb 1.00  chaoshared10 0.72[0.55,1.04] lb 0.88  chaosharedB 0.76[0.55,1.10] lb 0.84  direct10 0.73[0.54,1.10] lb 0.82  directB 0.77[0.55,1.16] lb 0.80  ie10 0.89[0.52,1.23] lb 0.66  ieB 0.93[0.51,1.27] lb 0.59
+          J ratio: obs 0.53  chaoshared10 0.92  chaosharedB 0.96  direct10 0.94  directB 0.98  ie10 1.16  ieB 1.21
+  B=  300 obs 0.58[0.53,0.63] lb 1.00  chaoshared10 0.88[0.71,1.14] lb 0.78  chaosharedB 0.88[0.71,1.22] lb 0.72  direct10 0.88[0.71,1.19] lb 0.75  directB 0.88[0.71,1.24] lb 0.69  ie10 0.98[0.74,1.26] lb 0.54  ieB 0.97[0.75,1.31] lb 0.54
+          J ratio: obs 0.63  chaoshared10 0.96  chaosharedB 0.97  direct10 0.96  directB 0.98  ie10 1.09  ieB 1.09
+  B=  600 obs 0.76[0.72,0.80] lb 1.00  chaoshared10 0.99[0.85,1.15] lb 0.56  chaosharedB 0.99[0.85,1.20] lb 0.56  direct10 0.98[0.85,1.16] lb 0.57  directB 0.98[0.85,1.21] lb 0.57  ie10 1.02[0.85,1.16] lb 0.43  ieB 1.02[0.86,1.18] lb 0.43
+          J ratio: obs 0.77  chaoshared10 1.01  chaosharedB 1.01  direct10 1.00  directB 1.01  ie10 1.05  ieB 1.04
+  full pools (common size): obs 95  chaoshared10 181  chaosharedB 206  direct10 169  directB 200  ie10 251  ieB 239  N_m 4481 N_n 1497
+gpt-6.2-sol vs claude-opus-5.5, Q1, thr20: truth N_cap 95  N_m 766  N_n 308  J 0.097
+  B=   20 obs 0.24[0.21,0.27] lb 1.00  chaoshared10 0.33[0.25,0.50] lb 0.99  chaosharedB 0.33[0.25,0.53] lb 0.99  direct10 0.33[0.25,0.53] lb 0.99  directB 0.33[0.25,0.55] lb 0.99  ie10 0.37[0.11,0.76] lb 0.97  ieB 0.39[0.13,0.75] lb 0.96
+          J ratio: obs 0.58  chaoshared10 0.82  chaosharedB 0.85  direct10 0.83  directB 0.86  ie10 0.93  ieB 0.97
+  B=   40 obs 0.31[0.26,0.35] lb 1.00  chaoshared10 0.44[0.32,0.71] lb 0.99  chaosharedB 0.45[0.33,0.75] lb 0.98  direct10 0.45[0.32,0.75] lb 0.97  directB 0.46[0.33,0.81] lb 0.95  ie10 0.54[0.30,0.86] lb 0.97  ieB 0.56[0.31,0.92] lb 0.96
+          J ratio: obs 0.56  chaoshared10 0.85  chaosharedB 0.88  direct10 0.87  directB 0.89  ie10 1.05  ieB 1.10
+  B=   80 obs 0.39[0.35,0.43] lb 1.00  chaoshared10 0.61[0.45,0.89] lb 0.92  chaosharedB 0.63[0.46,0.92] lb 0.92  direct10 0.62[0.45,0.98] lb 0.90  directB 0.65[0.46,1.01] lb 0.89  ie10 0.74[0.44,1.02] lb 0.89  ieB 0.74[0.43,1.06] lb 0.84
+          J ratio: obs 0.56  chaoshared10 0.88  chaosharedB 0.93  direct10 0.90  directB 0.96  ie10 1.09  ieB 1.14
+  B=  160 obs 0.51[0.47,0.56] lb 1.00  chaoshared10 0.76[0.60,1.09] lb 0.85  chaosharedB 0.78[0.62,1.13] lb 0.81  direct10 0.75[0.60,1.13] lb 0.82  directB 0.80[0.62,1.17] lb 0.80  ie10 0.85[0.61,1.16] lb 0.76  ieB 0.87[0.62,1.17] lb 0.71
+          J ratio: obs 0.60  chaoshared10 0.92  chaosharedB 0.97  direct10 0.92  directB 0.98  ie10 1.05  ieB 1.10
+  B=  300 obs 0.64[0.60,0.69] lb 1.00  chaoshared10 0.89[0.73,1.15] lb 0.73  chaosharedB 0.90[0.74,1.19] lb 0.70  direct10 0.90[0.73,1.15] lb 0.73  directB 0.91[0.73,1.20] lb 0.69  ie10 0.93[0.75,1.13] lb 0.69  ieB 0.94[0.74,1.15] lb 0.65
+          J ratio: obs 0.68  chaoshared10 0.98  chaosharedB 1.00  direct10 0.98  directB 1.00  ie10 1.02  ieB 1.04
+  B=  600 obs 0.81[0.77,0.85] lb 1.00  chaoshared10 0.98[0.87,1.11] lb 0.62  chaosharedB 0.98[0.87,1.15] lb 0.56  direct10 0.97[0.88,1.11] lb 0.61  directB 0.98[0.87,1.15] lb 0.56  ie10 0.98[0.86,1.11] lb 0.60  ieB 0.99[0.85,1.13] lb 0.53
+          J ratio: obs 0.81  chaoshared10 0.99  chaosharedB 1.01  direct10 0.99  directB 1.01  ie10 1.00  ieB 1.01
+  full pools (common size): obs 95  chaoshared10 150  chaosharedB 153  direct10 154  directB 157  ie10 159  ieB 160  N_m 1151 N_n 412
+gpt-6.2-sol vs claude-opus-5.5, Q1, thr25: truth N_cap 81  N_m 390  N_n 174  J 0.168
+  B=   20 obs 0.32[0.28,0.36] lb 1.00  chaoshared10 0.42[0.32,0.64] lb 0.99  chaosharedB 0.43[0.33,0.66] lb 0.98  direct10 0.42[0.32,0.67] lb 0.98  directB 0.43[0.33,0.69] lb 0.98  ie10 0.49[0.28,0.82] lb 0.95  ieB 0.49[0.28,0.92] lb 0.92
+          J ratio: obs 0.66  chaoshared10 0.89  chaosharedB 0.91  direct10 0.91  directB 0.92  ie10 1.09  ieB 1.12
+  B=   40 obs 0.40[0.35,0.43] lb 1.00  chaoshared10 0.55[0.43,0.80] lb 0.97  chaosharedB 0.57[0.42,0.80] lb 0.96  direct10 0.56[0.43,0.82] lb 0.97  directB 0.57[0.42,0.84] lb 0.95  ie10 0.63[0.41,0.92] lb 0.94  ieB 0.64[0.42,1.00] lb 0.90
+          J ratio: obs 0.64  chaoshared10 0.95  chaosharedB 0.98  direct10 0.95  directB 0.99  ie10 1.11  ieB 1.15
+  B=   80 obs 0.49[0.44,0.53] lb 1.00  chaoshared10 0.68[0.54,1.01] lb 0.90  chaosharedB 0.71[0.55,1.01] lb 0.90  direct10 0.69[0.54,1.05] lb 0.88  directB 0.72[0.56,1.06] lb 0.84  ie10 0.74[0.54,1.02] lb 0.88  ieB 0.78[0.56,1.07] lb 0.84
+          J ratio: obs 0.64  chaoshared10 0.94  chaosharedB 0.96  direct10 0.94  directB 0.98  ie10 1.03  ieB 1.08
+  B=  160 obs 0.62[0.56,0.65] lb 1.00  chaoshared10 0.84[0.68,1.10] lb 0.74  chaosharedB 0.86[0.69,1.19] lb 0.77  direct10 0.84[0.69,1.14] lb 0.73  directB 0.86[0.70,1.28] lb 0.74  ie10 0.88[0.68,1.11] lb 0.76  ieB 0.89[0.67,1.13] lb 0.73
+          J ratio: obs 0.70  chaoshared10 1.01  chaosharedB 1.03  direct10 1.02  directB 1.04  ie10 1.07  ieB 1.08
+  B=  300 obs 0.74[0.69,0.79] lb 1.00  chaoshared10 0.95[0.81,1.17] lb 0.66  chaosharedB 0.96[0.81,1.22] lb 0.59  direct10 0.96[0.81,1.18] lb 0.64  directB 0.97[0.81,1.26] lb 0.58  ie10 0.95[0.80,1.15] lb 0.63  ieB 0.97[0.80,1.14] lb 0.61
+          J ratio: obs 0.77  chaoshared10 1.01  chaosharedB 1.05  direct10 1.02  directB 1.06  ie10 1.05  ieB 1.06
+  B=  600 obs 0.88[0.83,0.91] lb 1.00  chaoshared10 0.98[0.90,1.14] lb 0.59  chaosharedB 0.99[0.91,1.16] lb 0.53  direct10 0.98[0.89,1.16] lb 0.58  directB 0.99[0.91,1.18] lb 0.52  ie10 0.99[0.88,1.13] lb 0.56  ieB 0.99[0.88,1.12] lb 0.53
+          J ratio: obs 0.87  chaoshared10 0.99  chaosharedB 1.00  direct10 0.99  directB 1.00  ie10 1.00  ieB 1.00
+  full pools (common size): obs 81  chaoshared10 94  chaosharedB 96  direct10 95  directB 97  ie10 91  ieB 90  N_m 539 N_n 206

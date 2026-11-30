@@ -1,0 +1,2089 @@
+{
+ "pair": "gpt-6.2-sol vs gpt-5.4",
+ "mapping": "_thr20",
+ "types": 1133,
+ "calls": {
+  "G1": 600,
+  "K1": 600
+ },
+ "concentration": {
+  "G1": {
+   "types": 769,
+   "top10": 0.3149166666666667,
+   "top50": 0.6919166666666668,
+   "eff_shannon": 140.79171445975115,
+   "eff_simpson": 65.19306200946748,
+   "types_in_half_the_calls": 8
+  },
+  "K1": {
+   "types": 481,
+   "top10": 0.34558333333333335,
+   "top50": 0.7807499999999999,
+   "eff_shannon": 96.6514625781388,
+   "eff_simpson": 53.74000585168953,
+   "types_in_half_the_calls": 10
+  }
+ },
+ "top": {
+  "G1": [
+   {
+    "type": 32,
+    "k_self": 524,
+    "k_other": 394,
+    "leader": "Summarizing long documents to help readers quickly identify key points."
+   },
+   {
+    "type": 160,
+    "k_self": 497,
+    "k_other": 8,
+    "leader": "Meeting follow-up: Extract decisions, owners, and deadlines from transcripts to track action items."
+   },
+   {
+    "type": 60,
+    "k_self": 485,
+    "k_other": 504,
+    "leader": "Developers use LLMs to generate code, explain functions, and suggest tests to accelerate development."
+   },
+   {
+    "type": 99,
+    "k_self": 393,
+    "k_other": 10,
+    "leader": "Candidates practice interviews with LLM simulations and receive feedback."
+   },
+   {
+    "type": 66,
+    "k_self": 373,
+    "k_other": 3,
+    "leader": "Teams brainstorm product, campaign, or project ideas using LLMs to explore more options."
+   },
+   {
+    "type": 133,
+    "k_self": 357,
+    "k_other": 211,
+    "leader": "Employees use LLM to answer questions by searching internal documents and citing relevant passages."
+   },
+   {
+    "type": 121,
+    "k_self": 330,
+    "k_other": 375,
+    "leader": "Personal tutor explains concepts, quizzes learners, and adapts lessons to skill level."
+   },
+   {
+    "type": 29,
+    "k_self": 311,
+    "k_other": 0,
+    "leader": "Rewriting dense instructions in plain language improves accessibility and understanding."
+   }
+  ],
+  "K1": [
+   {
+    "type": 60,
+    "k_self": 504,
+    "k_other": 485,
+    "leader": "Developers use LLMs to generate code, explain functions, and suggest tests to accelerate development."
+   },
+   {
+    "type": 339,
+    "k_self": 479,
+    "k_other": 7,
+    "leader": "Healthcare clinicians use LLMs to draft clinical notes, reducing paperwork burden."
+   },
+   {
+    "type": 5,
+    "k_self": 464,
+    "k_other": 0,
+    "leader": "Customer support chatbot answers questions and routes complex cases to humans."
+   },
+   {
+    "type": 79,
+    "k_self": 464,
+    "k_other": 4,
+    "leader": "Accessibility companion rewrites complex text into simpler language for wider understanding."
+   },
+   {
+    "type": 401,
+    "k_self": 449,
+    "k_other": 0,
+    "leader": "Research assistant organizes sources, suggests questions, summarizes literature, and compares viewpoints."
+   },
+   {
+    "type": 32,
+    "k_self": 394,
+    "k_other": 524,
+    "leader": "Summarizing long documents to help readers quickly identify key points."
+   },
+   {
+    "type": 121,
+    "k_self": 375,
+    "k_other": 330,
+    "leader": "Personal tutor explains concepts, quizzes learners, and adapts lessons to skill level."
+   },
+   {
+    "type": 4,
+    "k_self": 344,
+    "k_other": 40,
+    "leader": "LLM acts as a brainstorming partner to generate ideas for products, campaigns, stories, or solutions."
+   }
+  ]
+ },
+ "only": {
+  "G1": {
+   "types": 652,
+   "idea_share": 0.4344166666666667,
+   "types_near": 449,
+   "idea_share_near": 0.37525,
+   "types_far": 50,
+   "idea_share_far": 0.014333333333333333,
+   "list": [
+    {
+     "type": 29,
+     "k": 311,
+     "leader": "Rewriting dense instructions in plain language improves accessibility and understanding.",
+     "example": "11. **Accessibility rewriting:** Convert dense instructions into plain language so more people can use them independently.",
+     "nearest": "Accessibility companion rewrites complex text into simpler language for wider understanding.",
+     "nearest_k_other": 464,
+     "dist": 0.2662780284881592
+    },
+    {
+     "type": 415,
+     "k": 226,
+     "leader": "Interactive storytelling: Adapt fictional characters and plotlines to a player\u2019s choices.",
+     "example": "18. **Interactive storytelling:** Adapt characters and plot events to a player\u2019s choices. **Benefit:** Makes games more responsive and replayable.",
+     "nearest": "Interactive storytelling and game dialogue: Generate dynamic narratives and conversations for adaptive entertainment.",
+     "nearest_k_other": 1,
+     "dist": 0.2044103741645813
+    },
+    {
+     "type": 247,
+     "k": 206,
+     "leader": "LLMs create interactive stories by adapting characters and plots to player choices, enhancing replayability.",
+     "example": "20. **Run an adaptive story:** Change characters and plotlines in response to a player\u2019s choices, making each playthrough different.",
+     "nearest": "Game and story generation uses LLM to create characters, dialogue, quests, lore, or interactive narratives.",
+     "nearest_k_other": 36,
+     "dist": 0.21502470970153809
+    },
+    {
+     "type": 77,
+     "k": 147,
+     "leader": "Customer support: Answer routine questions using approved help materials.",
+     "example": "8. **Customer support:** Answer common questions using approved documentation, freeing staff to handle complex cases.",
+     "nearest": "Customer support assistants answer routine questions using approved help articles.",
+     "nearest_k_other": 2,
+     "dist": 0.21020537614822388
+    },
+    {
+     "type": 71,
+     "k": 141,
+     "leader": "Customer support: Draft replies using approved help articles to speed up responses to common questions.",
+     "example": "9. **Customer support:** Draft replies using an approved knowledge base. **Benefit:** Speeds up routine responses and keeps guidance consistent.",
+     "nearest": "Customer support assistants answer routine questions using approved help articles.",
+     "nearest_k_other": 2,
+     "dist": 0.2769101858139038
+    },
+    {
+     "type": 281,
+     "k": 127,
+     "leader": "Language learners practice conversations with LLM feedback on phrasing.",
+     "example": "6. **Language practice:** Simulate conversations and give feedback on word choice. **Benefit:** Offers low-pressure practice before real conversations.",
+     "nearest": "Users explore hypothetical worlds through dialogue with an LLM for decision support.",
+     "nearest_k_other": 1,
+     "dist": 0.24278581142425537
+    },
+    {
+     "type": 280,
+     "k": 121,
+     "leader": "Users rehearse interviews, negotiations, or difficult conversations using LLM for role-play practice.",
+     "example": "15. **Rehearse difficult conversations:** Role-play a negotiation or feedback session so users can practice responding before the real conversation.",
+     "nearest": "Users practice conversations through role-play for interviews, negotiations, or language exercises.",
+     "nearest_k_other": 2,
+     "dist": 0.21568596363067627
+    },
+    {
+     "type": 69,
+     "k": 111,
+     "leader": "Teams analyze survey feedback themes to spot recurring concerns using LLMs.",
+     "example": "16. **Feedback analysis:** Group open-ended survey responses by theme, helping teams spot recurring concerns without reading every response first.",
+     "nearest": "Organizations use LLMs to analyze customer feedback and identify trends.",
+     "nearest_k_other": 3,
+     "dist": 0.21742331981658936
+    },
+    {
+     "type": 217,
+     "k": 99,
+     "leader": "Customer support: Answer routine questions and route complex cases to staff.",
+     "example": "7. **Customer support:** Answer common questions and route complex requests to staff. **Benefit:** Gives customers faster answers without removing human support.",
+     "nearest": "Customer support agent answers common questions in chat or email, reducing workload and providing faster responses.",
+     "nearest_k_other": 29,
+     "dist": 0.2523372173309326
+    },
+    {
+     "type": 265,
+     "k": 97,
+     "leader": "Museum guides use LLMs to answer exhibit questions at varying detail levels, enhancing visitor exploration.",
+     "example": "20. **Interactive exhibits:** Let visitors ask questions about artifacts or artworks so they can explore what interests them beyond the wall labels.",
+     "nearest": "LLMs explain topics at different difficulty levels and answer follow-up questions to personalize learning.",
+     "nearest_k_other": 2,
+     "dist": 0.27424532175064087
+    },
+    {
+     "type": 437,
+     "k": 89,
+     "leader": "Researchers compare paper findings to identify agreements and disagreements.",
+     "example": "16. **Research synthesis:** Compare supplied sources and flag where they disagree. **Benefit:** Helps researchers spot gaps and prioritize what to read next.",
+     "nearest": "Researchers summarize and compare papers to spot disagreements and decide what to read closely.",
+     "nearest_k_other": 2,
+     "dist": 0.2177836298942566
+    },
+    {
+     "type": 911,
+     "k": 85,
+     "leader": "Teams use LLMs to break project goals into tasks, dependencies, and milestones for planning.",
+     "example": "10. **Turn goals into plans:** Break a project into tasks and flag dependencies so the team knows what to tackle first.",
+     "nearest": "User uses LLM to build to-do lists, schedules, and habit plans from goals to improve productivity.",
+     "nearest_k_other": 2,
+     "dist": 0.25347083806991577
+    },
+    {
+     "type": 406,
+     "k": 85,
+     "leader": "Developers use LLMs to draft software tests by suggesting test cases for expected behavior and edge cases, helping catch regressions before release.",
+     "example": "7. **Suggest software tests:** Identify edge cases and expected outcomes so developers can catch bugs before release.",
+     "nearest": "Developers use LLMs to generate code, explain functions, and suggest tests to accelerate development.",
+     "nearest_k_other": 504,
+     "dist": 0.21683669090270996
+    },
+    {
+     "type": 7,
+     "k": 73,
+     "leader": "Reviewers compare document versions to highlight substantive changes using an LLM.",
+     "example": "13. **Policy comparison:** Highlight changes between document versions so reviewers know where to focus their attention.",
+     "nearest": "Writers use LLMs to flag unclear passages and suggest revisions for clearer communication.",
+     "nearest_k_other": 6,
+     "dist": 0.24496811628341675
+    },
+    {
+     "type": 20,
+     "k": 72,
+     "leader": "Teams analyze survey feedback themes to identify recurring issues.",
+     "example": "18. **Survey analysis:** Group open-ended responses into themes so teams can spot recurring concerns without manually sorting every reply.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "nearest_k_other": 1,
+     "dist": 0.24653160572052002
+    },
+    {
+     "type": 22,
+     "k": 69,
+     "leader": "Helping users complete forms by explaining confusing fields and identifying missing info to reduce errors.",
+     "example": "17. **Guide people through forms:** Explain what each field asks for and flag missing information, reducing avoidable resubmissions.",
+     "nearest": "Users get guidance on filling complex forms, reducing confusion and errors.",
+     "nearest_k_other": 8,
+     "dist": 0.20064109563827515
+    },
+    {
+     "type": 65,
+     "k": 69,
+     "leader": "Form assistance: LLM explains field requirements and flags missing info to reduce submission errors.",
+     "example": "20. **Form navigation:** Explain what each field asks for and help organize the required information to reduce submission errors.",
+     "nearest": "Applicants use LLM to explain form fields and identify missing info, reducing confusion and omissions.",
+     "nearest_k_other": 6,
+     "dist": 0.20405495166778564
+    },
+    {
+     "type": 536,
+     "k": 63,
+     "leader": "Translate messages across languages to aid communication.",
+     "example": "3. **Translation:** Translate messages and adapt their tone for different audiences. **Benefit:** Makes cross-language communication easier.",
+     "nearest": "Translation of text with adaptation of idioms and tone helps cross-language communication.",
+     "nearest_k_other": 1,
+     "dist": 0.21602720022201538
+    },
+    {
+     "type": 105,
+     "k": 63,
+     "leader": "Researchers group papers by theme and highlight disagreements to decide what to read and which questions to pursue.",
+     "example": "10. **Research triage** \u2014 Group supplied papers by topic and compare their methods. Benefit: researchers can prioritize what to read in full.",
+     "nearest": "Researchers summarize and compare papers to spot disagreements and decide what to read closely.",
+     "nearest_k_other": 2,
+     "dist": 0.2414933443069458
+    },
+    {
+     "type": 225,
+     "k": 56,
+     "leader": "Travel planner: Draft itineraries around budget, mobility needs, and interests.",
+     "example": "16. **Trip planning:** Propose itineraries around a budget, pace, and accessibility needs. **Benefit:** Compare practical options before booking.",
+     "nearest": "Personal planning: Build meal plans or itineraries around budget, schedule, and preferences.",
+     "nearest_k_other": 1,
+     "dist": 0.2518497705459595
+    },
+    {
+     "type": 565,
+     "k": 55,
+     "leader": "Researchers compare paper findings to identify disagreements and open questions using LLMs.",
+     "example": "18. **Research synthesis:** Compare findings across supplied papers so researchers can spot disagreements and gaps worth investigating.",
+     "nearest": "Researchers use LLMs to suggest search terms and organize findings from papers to explore topics and identify gaps.",
+     "nearest_k_other": 60,
+     "dist": 0.20263755321502686
+    },
+    {
+     "type": 491,
+     "k": 50,
+     "leader": "Language learners practice conversations with AI tutors for feedback and fluency building.",
+     "example": "5. **Language practice:** Simulate conversations and give feedback on grammar and phrasing. **Benefit:** Provides a low-pressure way to build fluency.",
+     "nearest": "Language conversation partner simulates everyday conversations and gives feedback on phrasing.",
+     "nearest_k_other": 1,
+     "dist": 0.2734852433204651
+    },
+    {
+     "type": 3,
+     "k": 49,
+     "leader": "Helping users create accessible content by drafting image descriptions or simplifying instructions.",
+     "example": "5. **Accessibility:** Turn image descriptions into alt text or simplify dense instructions so more people can use the material.",
+     "nearest": "Accessibility companion rewrites complex text into simpler language for wider understanding.",
+     "nearest_k_other": 464,
+     "dist": 0.2606002688407898
+    },
+    {
+     "type": 31,
+     "k": 48,
+     "leader": "Reviewers compare document versions to focus on relevant changes.",
+     "example": "16. **Policy comparison:** Highlight differences between policy drafts so reviewers can spot substantive changes without rereading both documents in full.",
+     "nearest": "Researchers summarize and compare papers to spot disagreements and decide what to read closely.",
+     "nearest_k_other": 2,
+     "dist": 0.3194230794906616
+    },
+    {
+     "type": 192,
+     "k": 46,
+     "leader": "Teams brainstorm ideas by generating names, designs, or project options.",
+     "example": "10. **Brainstorming:** Generate ideas from a short brief, helping teams explore options they might otherwise miss.",
+     "nearest": "Teams brainstorm product, campaign, or project ideas using LLMs to explore more options.",
+     "nearest_k_other": 3,
+     "dist": 0.2105708122253418
+    },
+    {
+     "type": 89,
+     "k": 46,
+     "leader": "Project planning: Break a goal into milestones, tasks, and dependencies.",
+     "example": "14. **Project planning:** Break a goal into tasks, milestones, and dependencies so teams can spot bottlenecks before work begins.",
+     "nearest": "Companion for planning and organization helps build schedules, break down goals, and track tasks.",
+     "nearest_k_other": 1,
+     "dist": 0.3151240348815918
+    },
+    {
+     "type": 820,
+     "k": 43,
+     "leader": "Interactive games: Generate dialogue for characters that respond to player choices.",
+     "example": "18. **Game dialogue:** Generate character responses that adapt to player choices, making repeat playthroughs less predictable.",
+     "nearest": "Game NPCs converse dynamically with users to create immersive experiences.",
+     "nearest_k_other": 1,
+     "dist": 0.2568870782852173
+    },
+    {
+     "type": 254,
+     "k": 41,
+     "leader": "Patients use LLMs to organize symptom timelines and prepare questions for medical appointments.",
+     "example": "16. **Healthcare visit prep assistant:** Help patients organize their symptoms, timelines, and questions so they can explain their concerns during an appointment.",
+     "nearest": "Healthcare clinicians use LLMs to draft clinical notes, reducing paperwork burden.",
+     "nearest_k_other": 479,
+     "dist": 0.20314162969589233
+    },
+    {
+     "type": 473,
+     "k": 39,
+     "leader": "Support customers by drafting replies using approved help articles to resolve routine questions faster.",
+     "example": "5. **Support customers:** Draft replies using approved help articles. **Benefit:** Speeds up responses to common questions.",
+     "nearest": "Customer support assistants answer routine questions using approved help articles.",
+     "nearest_k_other": 2,
+     "dist": 0.22894775867462158
+    },
+    {
+     "type": 298,
+     "k": 38,
+     "leader": "Analyzing open-ended survey responses to identify recurring themes efficiently.",
+     "example": "18. **Feedback analyst:** Group survey responses by theme so teams can spot recurring concerns without reading every response individually.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "nearest_k_other": 1,
+     "dist": 0.3107684254646301
+    },
+    {
+     "type": 189,
+     "k": 36,
+     "leader": "Analyze survey responses by grouping open-ended comments by theme to spot recurring concerns.",
+     "example": "12. **Organize feedback:** Group survey responses by theme so recurring concerns are easier to spot.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "nearest_k_other": 1,
+     "dist": 0.3014042377471924
+    },
+    {
+     "type": 248,
+     "k": 34,
+     "leader": "Staff questions answered with policy links, reducing information search time.",
+     "example": "9. **Internal knowledge search:** Answer staff questions with links to relevant policies or manuals, saving search time and making answers easier to verify.",
+     "nearest": "Staff questions are answered using company documents, linking to relevant passages for verification and efficiency.",
+     "nearest_k_other": 5,
+     "dist": 0.20926117897033691
+    },
+    {
+     "type": 550,
+     "k": 34,
+     "leader": "Preserve oral histories by converting interviews into searchable transcripts and timelines.",
+     "example": "20. **Preserve oral histories:** Turn recorded interviews into searchable transcripts and timelines. **Benefit:** Helps families and researchers find stories without replaying hours of audio.",
+     "nearest": "Meeting follow-up: Extract decisions, owners, and deadlines from transcripts to track action items.",
+     "nearest_k_other": 8,
+     "dist": 0.3620665669441223
+    },
+    {
+     "type": 340,
+     "k": 34,
+     "leader": "Public-service navigation: Explain forms, eligibility rules, and application steps using official guidance.",
+     "example": "18. **Public-service navigation:** Explain eligibility rules and turn application instructions into a checklist. **Benefit:** Helps people identify their next step and avoid missing paperwork.",
+     "nearest": "Answering questions provides explanations or responses on various topics, offering quick access to information and guidance.",
+     "nearest_k_other": 1,
+     "dist": 0.3733137845993042
+    },
+    {
+     "type": 291,
+     "k": 32,
+     "leader": "Researchers group notes by theme and flag conflicting findings using an LLM.",
+     "example": "8. **Research organizer:** Group notes by theme and flag conflicting findings so researchers can see what still needs checking.",
+     "nearest": "Researchers use LLMs to suggest search terms and organize findings from papers to explore topics and identify gaps.",
+     "nearest_k_other": 60,
+     "dist": 0.21200275421142578
+    },
+    {
+     "type": 472,
+     "k": 31,
+     "leader": "Document search: Answer questions about documents and point to relevant passages.",
+     "example": "9. **Document search assistant:** Answer questions about a collection of documents and cite relevant passages, making information easier to find and verify.",
+     "nearest": "Search and question answering: Answers questions based on documents, databases, or general knowledge.",
+     "nearest_k_other": 2,
+     "dist": 0.2082357406616211
+    },
+    {
+     "type": 43,
+     "k": 30,
+     "leader": "Analyzing product feedback to identify recurring issues helps teams prioritize user concerns.",
+     "example": "19. **Product feedback analysis:** Group comments by recurring issue so teams can see which problems users report most often.",
+     "nearest": "Analyzes customer feedback to reveal trends and issues for faster decision-making.",
+     "nearest_k_other": 3,
+     "dist": 0.29942435026168823
+    },
+    {
+     "type": 28,
+     "k": 29,
+     "leader": "Non-specialists explore datasets by converting plain-language questions into queries and explaining results.",
+     "example": "12. **Data exploration:** Turn plain-language questions into queries and explain the results so non-specialists can explore datasets.",
+     "nearest": "Non-specialists use LLMs to convert plain-language questions into data queries and explain results.",
+     "nearest_k_other": 49,
+     "dist": 0.21348953247070312
+    },
+    {
+     "type": 219,
+     "k": 29,
+     "leader": "Personal organization: LLM turns scattered notes into a prioritized task list for easier decision-making.",
+     "example": "15. **Personal organization:** Turn scattered notes into prioritized tasks and checklists. Benefit: clearer next steps.",
+     "nearest": "Personal planning: LLM turns goals and constraints into a workable schedule to prioritize actions.",
+     "nearest_k_other": 7,
+     "dist": 0.2734016180038452
+    },
+    {
+     "type": 529,
+     "k": 29,
+     "leader": "Language learners role-play conversations and get feedback on mistakes to build confidence.",
+     "example": "6. **Language practice:** Role-play everyday conversations and give feedback so learners can build confidence before speaking in real settings.",
+     "nearest": "Users practice conversations through role-play for interviews, negotiations, or language exercises.",
+     "nearest_k_other": 2,
+     "dist": 0.24603241682052612
+    },
+    {
+     "type": 205,
+     "k": 29,
+     "leader": "Interactive museum guide answers visitor questions and adapts explanations to their age or interests.",
+     "example": "19. **Museum guides:** Answer visitor questions about exhibits at different reading levels, making collections more approachable.",
+     "nearest": "Answering questions provides explanations or responses on various topics, offering quick access to information and guidance.",
+     "nearest_k_other": 1,
+     "dist": 0.3412925601005554
+    },
+    {
+     "type": 868,
+     "k": 28,
+     "leader": "Public-service navigation: LLM explains eligibility rules and application steps using official guidance to help people prepare documents.",
+     "example": "20. **Public-service navigation:** Guide residents through official eligibility rules and application steps so they can find the right service.",
+     "nearest": "Applicants use LLM to explain form fields and identify missing info, reducing confusion and omissions.",
+     "nearest_k_other": 6,
+     "dist": 0.2747578024864197
+    },
+    {
+     "type": 465,
+     "k": 28,
+     "leader": "Personal planning: Turn goals and constraints into a schedule or checklist.",
+     "example": "20. **Personal planning:** Turn a goal into a schedule with milestones and next steps. **Benefit:** Makes it easier to start and track progress.",
+     "nearest": "Personal planning: Build meal plans or itineraries around budget, schedule, and preferences.",
+     "nearest_k_other": 1,
+     "dist": 0.2144078016281128
+    },
+    {
+     "type": 220,
+     "k": 28,
+     "leader": "Analysts use LLMs to suggest questions, queries, and charts for dataset exploration.",
+     "example": "8. **Data exploration:** Turn plain-language questions into draft queries or chart suggestions, lowering the barrier to exploring a dataset.",
+     "nearest": "Non-specialists use LLMs to convert plain-language questions into data queries and explain results.",
+     "nearest_k_other": 49,
+     "dist": 0.22594040632247925
+    },
+    {
+     "type": 374,
+     "k": 27,
+     "leader": "Scenario planning involves using LLMs to explore how decisions might play out under different assumptions.",
+     "example": "19. **Scenario planning:** Describe how a proposed policy might affect different groups under several plausible conditions. **Benefit:** Surfaces trade-offs before decisions are made.",
+     "nearest": "Simulation and scenario planner for training, strategy, or preparedness using LLMs to model future situations.",
+     "nearest_k_other": 1,
+     "dist": 0.22595906257629395
+    },
+    {
+     "type": 414,
+     "k": 26,
+     "leader": "Brainstorming: Generate names, story ideas, or alternative approaches to a problem.",
+     "example": "11. **Creative brainstorming:** Propose story premises, product ideas, or design directions to help people get past a blank page.",
+     "nearest": "Creative brainstorming partner generates ideas for stories, product names, campaigns, or designs.",
+     "nearest_k_other": 138,
+     "dist": 0.215786874294281
+    },
+    {
+     "type": 404,
+     "k": 24,
+     "leader": "Editing documents by flagging unclear wording and suggesting revisions improves readability.",
+     "example": "2. **Editing:** Flag unclear sentences, jargon, and inconsistent tone. **Benefit:** Makes documents easier to read.",
+     "nearest": "Editing text for clarity, tone, and grammar improves readability and audience suitability.",
+     "nearest_k_other": 5,
+     "dist": 0.24072569608688354
+    },
+    {
+     "type": 25,
+     "k": 24,
+     "leader": "Triage support requests by categorizing tickets and routing them to the right team to shorten response times.",
+     "example": "9. **Triage support requests:** Categorize incoming tickets and route them to the right team, reducing delays.",
+     "nearest": "Fraud or risk triage assistant summarizes suspicious cases to help teams prioritize investigations.",
+     "nearest_k_other": 1,
+     "dist": 0.3383834958076477
+    },
+    {
+     "type": 246,
+     "k": 23,
+     "leader": "Decision-makers compare options against criteria to see trade-offs using LLMs.",
+     "example": "16. **Compare proposals:** Lay out costs, assumptions, and trade-offs side by side so decision-makers can see where options differ.",
+     "nearest": "Users compare products and get recommendations based on preferences using an LLM.",
+     "nearest_k_other": 5,
+     "dist": 0.20117932558059692
+    },
+    {
+     "type": 361,
+     "k": 23,
+     "leader": "Rehearse difficult conversations by role-playing interviews, negotiations, or feedback sessions.",
+     "example": "15. **Rehearse difficult conversations:** Role-play a negotiation or feedback session. **Benefit:** Lets people test their wording before a high-stakes discussion.",
+     "nearest": "Role-play training: Simulate difficult conversations to help people practice responses before real situations.",
+     "nearest_k_other": 2,
+     "dist": 0.2339688539505005
+    },
+    {
+     "type": 175,
+     "k": 22,
+     "leader": "Players choose story paths, leading to different outcomes through interactive fiction.",
+     "example": "16. **Build interactive stories:** Adapt the plot to a reader\u2019s choices so each playthrough can unfold differently.",
+     "nearest": "Game NPCs converse dynamically with users to create immersive experiences.",
+     "nearest_k_other": 1,
+     "dist": 0.2639771103858948
+    },
+    {
+     "type": 1028,
+     "k": 22,
+     "leader": "Drafting emails and reports from rough notes saves time by providing a refined starting point.",
+     "example": "1. **Draft emails and reports:** Turn rough notes into a first draft, reducing the time spent getting started.",
+     "nearest": "Draft emails: Turn rough notes into messages suited to the recipient, saving writing time.",
+     "nearest_k_other": 1,
+     "dist": 0.2060820460319519
+    },
+    {
+     "type": 223,
+     "k": 22,
+     "leader": "Users turn plain-language questions into spreadsheet formulas with LLM explanation.",
+     "example": "12. **Spreadsheet help:** Generate formulas and explain what they do so users can automate calculations and check the logic.",
+     "nearest": "Users get help explaining spreadsheet formulas and checking calculations, making spreadsheets easier to use and maintain.",
+     "nearest_k_other": 1,
+     "dist": 0.24068790674209595
+    },
+    {
+     "type": 562,
+     "k": 21,
+     "leader": "Editing: Flag unclear wording and suggest revisions to improve readability.",
+     "example": "2. **Editing:** Flag unclear wording and suggest revisions so readers can follow the main point.",
+     "nearest": "Editing: LLM suggests clearer wording, fixes grammar, adjusts tone while preserving intent.",
+     "nearest_k_other": 1,
+     "dist": 0.26850825548171997
+    },
+    {
+     "type": 658,
+     "k": 21,
+     "leader": "Customer support agents draft replies using approved help articles to respond faster and more consistently.",
+     "example": "12. **Assist customer support:** Draft replies based on approved help articles so agents can respond faster and more consistently.",
+     "nearest": "Customer support assistants answer routine questions using approved help articles.",
+     "nearest_k_other": 2,
+     "dist": 0.22586709260940552
+    },
+    {
+     "type": 134,
+     "k": 21,
+     "leader": "Employees use LLM to search knowledge bases and find policy links quickly.",
+     "example": "14. **Policy navigator:** Point employees to relevant handbook passages so they can find and verify answers without reading the whole document.",
+     "nearest": "Employees use LLM to answer questions by searching internal documents and citing relevant passages.",
+     "nearest_k_other": 211,
+     "dist": 0.20266276597976685
+    },
+    {
+     "type": 122,
+     "k": 21,
+     "leader": "Review code: Flag likely bugs, unclear logic, and missing tests.",
+     "example": "6. **Review code:** Flag likely bugs, confusing logic, or missing tests, giving developers a focused starting point for review.",
+     "nearest": "Review code: Flag possible bugs and explain why they might occur.",
+     "nearest_k_other": 1,
+     "dist": 0.20988363027572632
+    },
+    {
+     "type": 784,
+     "k": 19,
+     "leader": "Analyze survey comments by grouping open-ended responses into themes and surface representative quotes.",
+     "example": "15. **Survey feedback organizer:** Group open-ended responses into themes and surface representative comments, making large surveys easier to review.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "nearest_k_other": 1,
+     "dist": 0.32644975185394287
+    },
+    {
+     "type": 123,
+     "k": 18,
+     "leader": "Draft image descriptions for screen-reader users to improve visual content accessibility.",
+     "example": "10. **Accessibility:** Draft image descriptions for human review to make visual content more accessible to screen-reader users.",
+     "nearest": "LLMs draft image descriptions to improve accessibility for visually impaired users.",
+     "nearest_k_other": 1,
+     "dist": 0.26889467239379883
+    },
+    {
+     "type": 544,
+     "k": 18,
+     "leader": "Translation: LLM produces first-pass translations to speed up cross-language communication.",
+     "example": "3. **Translation aid** \u2014 Produce first-pass translations that preserve tone, making multilingual communication faster.",
+     "nearest": "Translation: LLM adapts tone and idioms to translate text, facilitating cross-language communication.",
+     "nearest_k_other": 106,
+     "dist": 0.20365500450134277
+    }
+   ],
+   "far_list": [
+    {
+     "type": 550,
+     "k": 34,
+     "leader": "Preserve oral histories by converting interviews into searchable transcripts and timelines.",
+     "example": "20. **Preserve oral histories:** Turn recorded interviews into searchable transcripts and timelines. **Benefit:** Helps families and researchers find stories without replaying hours of audio.",
+     "nearest": "Meeting follow-up: Extract decisions, owners, and deadlines from transcripts to track action items.",
+     "dist": 0.3620665669441223
+    },
+    {
+     "type": 340,
+     "k": 34,
+     "leader": "Public-service navigation: Explain forms, eligibility rules, and application steps using official guidance.",
+     "example": "18. **Public-service navigation:** Explain eligibility rules and turn application instructions into a checklist. **Benefit:** Helps people identify their next step and avoid missing paperwork.",
+     "nearest": "Answering questions provides explanations or responses on various topics, offering quick access to information and guidance.",
+     "dist": 0.3733137845993042
+    },
+    {
+     "type": 184,
+     "k": 9,
+     "leader": "Preserve family histories by turning interview transcripts into organized draft narratives.",
+     "example": "18. **Oral history preservation:** Organize interview transcripts into searchable timelines. **Benefit:** Makes family or community stories easier to find and share.",
+     "nearest": "Meeting follow-up: Extract decisions, owners, and deadlines from transcripts to track action items.",
+     "dist": 0.3699054718017578
+    },
+    {
+     "type": 454,
+     "k": 8,
+     "leader": "Cooks adapt recipes by suggesting ingredient substitutions or scaling quantities to reduce food waste.",
+     "example": "18. **Adapt recipes.** Suggest ingredient substitutions or scale quantities to match the number of servings. Helps cooks use what they already have.",
+     "nearest": "Personal planning: Build meal plans or itineraries around budget, schedule, and preferences.",
+     "dist": 0.37358224391937256
+    },
+    {
+     "type": 158,
+     "k": 7,
+     "leader": "Public consultation: Summarize community comments while preserving minority viewpoints.",
+     "example": "20. **Public consultation:** Organize comments by theme while preserving minority viewpoints, helping decision-makers see both common concerns and dissent.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "dist": 0.3990442752838135
+    },
+    {
+     "type": 131,
+     "k": 6,
+     "leader": "Analyzing survey comments to identify recurring themes and examples reveals issues missed by numerical ratings.",
+     "example": "17. **Feedback analysis:** Group survey comments by theme and surface representative examples. **Benefit:** Reveal recurring concerns that numerical ratings can miss.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "dist": 0.3540099859237671
+    },
+    {
+     "type": 111,
+     "k": 6,
+     "leader": "Comparing policy versions to flag changes helps focus human review on relevant updates.",
+     "example": "17. **Policy comparison:** Highlight changes between versions of a policy and flag ambiguous wording. **Benefit:** Focus human review on changes that may affect readers.",
+     "nearest": "Document reviewer flags inconsistencies and compliance risks to improve quality and reduce oversight.",
+     "dist": 0.36092764139175415
+    },
+    {
+     "type": 314,
+     "k": 5,
+     "leader": "Data cleanup: Standardize inconsistent labels and flag ambiguous entries.",
+     "example": "11. **Data cleanup:** Standardize inconsistent labels and flag ambiguous entries. **Benefit:** Makes datasets easier to analyze without silently guessing at unclear cases.",
+     "nearest": "Searches internal documents to answer questions, improving information retrieval speed and ease.",
+     "dist": 0.4072144031524658
+    },
+    {
+     "type": 918,
+     "k": 5,
+     "leader": "Public-service navigator explains eligibility rules and application steps using official sources.",
+     "example": "18. **Public services navigator:** Explain official application steps and point users to the right forms. **Benefit:** Makes unfamiliar government processes easier to navigate.",
+     "nearest": "Virtual agent guides users through forms and workflows, reducing errors and improving completion rates.",
+     "dist": 0.37092578411102295
+    },
+    {
+     "type": 269,
+     "k": 5,
+     "leader": "Turn procedures into checklists to simplify routine tasks and ensure consistency.",
+     "example": "15. **Build checklists:** Convert recurring procedures into step-by-step lists so important tasks are less likely to be missed.",
+     "nearest": "Workflow automation planner turns natural-language goals into task lists, scripts, or process steps.",
+     "dist": 0.3587132692337036
+    },
+    {
+     "type": 332,
+     "k": 4,
+     "leader": "Civic planners summarize public comments to preserve minority viewpoints, aiding in balanced decision-making.",
+     "example": "20. **Civic feedback organizer:** Summarize public comments while preserving minority viewpoints, helping planners review large consultations without overlooking less common concerns.",
+     "nearest": "Users rewrite or expand search queries and summarize results to find relevant information more efficiently.",
+     "dist": 0.36546939611434937
+    },
+    {
+     "type": 642,
+     "k": 4,
+     "leader": "Museum visitors get detailed exhibit answers to explore at their own pace.",
+     "example": "20. **Museum guides:** Answer visitor questions about exhibits at different levels of detail, letting people explore at their own pace.",
+     "nearest": "Answering questions provides explanations or responses on various topics, offering quick access to information and guidance.",
+     "dist": 0.37630951404571533
+    },
+    {
+     "type": 697,
+     "k": 3,
+     "leader": "Recipe adapter suggests meals from available ingredients and adjusts serving sizes to simplify meal planning and reduce food waste.",
+     "example": "16. **Recipe adapter:** Suggest meals from available ingredients and adjust serving sizes. **Benefit:** Simplifies meal planning and reduces food waste.",
+     "nearest": "Personal planning: Build meal plans or itineraries around budget, schedule, and preferences.",
+     "dist": 0.36268335580825806
+    },
+    {
+     "type": 1030,
+     "k": 2,
+     "leader": "Preserve institutional knowledge by converting staff interviews into searchable guides.",
+     "example": "20. **Preserve institutional knowledge.** Turn interviews with experienced staff into searchable guides so practical know-how survives staff turnover.",
+     "nearest": "Searches internal documents to answer questions, improving information retrieval speed and ease.",
+     "dist": 0.35379552841186523
+    },
+    {
+     "type": 1057,
+     "k": 2,
+     "leader": "Archival discovery: Draft searchable descriptions and tags for historical documents.",
+     "example": "20. **Digital archiving:** Draft tags and descriptions for historical records. **Benefit:** Makes large collections easier to browse and search.",
+     "nearest": "Speech and script writing: Create outlines or full drafts for talks, presentations, and videos.",
+     "dist": 0.35384702682495117
+    },
+    {
+     "type": 328,
+     "k": 2,
+     "leader": "An oral-history editor organizes interview transcripts into a timeline while retaining key quotations.",
+     "example": "17. **Preserve oral histories:** Organize interview transcripts into searchable timelines so families and archivists can find stories later.",
+     "nearest": "Early-stage research is made faster and more structured by organizing information and suggesting questions.",
+     "dist": 0.39322173595428467
+    },
+    {
+     "type": 141,
+     "k": 2,
+     "leader": "Researchers index oral histories to find specific stories by topic and timestamp.",
+     "example": "19. **Oral history indexer** \u2014 Tag interview transcripts by topic and link them to timestamps, making recordings easier to search.",
+     "nearest": "Searches internal documents to answer questions, improving information retrieval speed and ease.",
+     "dist": 0.36866194009780884
+    },
+    {
+     "type": 537,
+     "k": 2,
+     "leader": "Usability review: Walk through a draft interface from different user perspectives to flag confusing labels and missing instructions before testing.",
+     "example": "19. **Usability review:** Walk through a draft interface from different user perspectives to flag confusing labels and missing instructions before testing.",
+     "nearest": "Decision support: Compare options against stated criteria and highlight trade-offs.",
+     "dist": 0.3600490093231201
+    },
+    {
+     "type": 895,
+     "k": 1,
+     "leader": "Designers review prototypes against usability guidelines to flag friction before testing.",
+     "example": "19. **Design critique:** Review a prototype against usability guidelines and suggest fixes. **Benefit:** Flags possible friction before user testing.",
+     "nearest": "Review code: Flag possible bugs and explain why they might occur.",
+     "dist": 0.3667527437210083
+    },
+    {
+     "type": 1059,
+     "k": 1,
+     "leader": "Creating checklists for unfamiliar tasks like moving house by breaking them into ordered steps to ensure details are not missed.",
+     "example": "20. **Create checklists:** Break an unfamiliar task, such as moving house, into ordered steps so important details are less likely to be missed.",
+     "nearest": "Companion for planning and organization helps build schedules, break down goals, and track tasks.",
+     "dist": 0.35900479555130005
+    },
+    {
+     "type": 1055,
+     "k": 1,
+     "leader": "Improve science outreach by turning technical findings into audience-specific explanations.",
+     "example": "20. **Improve science outreach:** Turn technical findings into audience-specific explanations, helping more people understand what a study found and why it matters.",
+     "nearest": "Researchers generate scientific hypotheses by suggesting explanations and experiment ideas.",
+     "dist": 0.386699914932251
+    },
+    {
+     "type": 1095,
+     "k": 1,
+     "leader": "Media indexing tags podcasts/videos by topic and timestamp to ease specific moment retrieval.",
+     "example": "19. **Media indexing:** Tag podcast or video transcripts by topic and timestamp. **Benefit:** Makes specific moments easier to find.",
+     "nearest": "Personal archiving: LLM tags and organizes journals, letters, making old memories easier to find and share.",
+     "dist": 0.3804032802581787
+    },
+    {
+     "type": 1016,
+     "k": 1,
+     "leader": "Stress-test plans by exploring how proposals hold up under delays, budget cuts, or demand spikes.",
+     "example": "20. **Stress-test plans:** Explore how a proposal might hold up under delays, budget cuts, or demand spikes. **Benefit:** Surface assumptions and gaps before they become costly.",
+     "nearest": "Idea evaluation partner critiques plans, identifies risks, and proposes alternatives or trade-offs.",
+     "dist": 0.36533939838409424
+    },
+    {
+     "type": 1015,
+     "k": 1,
+     "leader": "Explain unfamiliar documents by walking readers through lease, insurance notice, or benefits form.",
+     "example": "12. **Explain unfamiliar documents:** Walk readers through a lease, insurance notice, or benefits form so they know what questions to ask.",
+     "nearest": "Explaining code line by line helps learners understand and maintain unfamiliar code.",
+     "dist": 0.35985881090164185
+    },
+    {
+     "type": 1014,
+     "k": 1,
+     "leader": "Legacy software migration: Explain old code and draft equivalent components in a newer language to reduce modernization effort.",
+     "example": "20. **Legacy software migration:** Explain old code and draft equivalent components in a newer language to reduce modernization effort.",
+     "nearest": "Helping developers understand existing code line by line or at a high level for onboarding, debugging, and learning.",
+     "dist": 0.3660489320755005
+    },
+    {
+     "type": 1003,
+     "k": 1,
+     "leader": "Analyzing open-ended feedback to group responses by theme and retain quotes reveals recurring concerns without losing context.",
+     "example": "19. **Feedback analysis:** Group open-ended responses by theme while retaining representative quotes. **Benefit:** Reveals recurring concerns without losing context.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "dist": 0.36592888832092285
+    },
+    {
+     "type": 993,
+     "k": 1,
+     "leader": "Guide volunteers in citizen science to record observations consistently, improving data quality.",
+     "example": "20. **Support citizen science:** Guide volunteers through recording observations consistently. **Benefit:** Improve the quality of contributed data.",
+     "nearest": "Research companion helps refine questions, compare viewpoints, and organize findings to speed up early-stage research and synthesis.",
+     "dist": 0.41462308168411255
+    },
+    {
+     "type": 1043,
+     "k": 1,
+     "leader": "Civic participation: Explain proposed policies and summarize public comments by theme.",
+     "example": "18. **Civic participation:** Explain proposed policies and summarize public comments by theme. Benefit: Helps residents and officials see the main points of disagreement.",
+     "nearest": "Decision support: Compare options against stated criteria and highlight trade-offs.",
+     "dist": 0.3899216055870056
+    },
+    {
+     "type": 1123,
+     "k": 1,
+     "leader": "Organizing qualitative research: Group interview excerpts into themes and surface exceptions.",
+     "example": "14. **Organizing qualitative research:** Group interview excerpts into themes and surface exceptions. Reduces manual sorting without hiding conflicting evidence.",
+     "nearest": "Early-stage research is made faster and more structured by organizing information and suggesting questions.",
+     "dist": 0.3869878649711609
+    },
+    {
+     "type": 1023,
+     "k": 1,
+     "leader": "Document review: Extract deadlines, obligations, and unusual clauses for human check.",
+     "example": "12. **Document review:** Extract deadlines, obligations, and unusual clauses for a human reviewer to check, reducing time spent on the initial read.",
+     "nearest": "Document analysis tool reviews contracts and highlights important clauses",
+     "dist": 0.37967199087142944
+    },
+    {
+     "type": 661,
+     "k": 1,
+     "leader": "Teach repair and maintenance by converting manuals into step-by-step checklists.",
+     "example": "16. **Teach repair and maintenance:** Turn an approved manual into a step-by-step checklist, making it easier to follow while working.",
+     "nearest": "Process documentation tool turns rough notes into SOPs, checklists, and internal guides",
+     "dist": 0.3644377589225769
+    },
+    {
+     "type": 660,
+     "k": 1,
+     "leader": "Digital archiving: Tag and describe old documents to help find materials when their original titles are unknown.",
+     "example": "20. **Digital archiving:** Tag and describe old documents so people can find material even when they don\u2019t know its original title.",
+     "nearest": "Personal archiving: LLM tags and organizes journals, letters, making old memories easier to find and share.",
+     "dist": 0.3578898310661316
+    },
+    {
+     "type": 646,
+     "k": 1,
+     "leader": "Simulate passenger, operator, and resident responses to transit changes to identify questions and trade-offs.",
+     "example": "20. **Future scenario rehearsal:** Simulate how passengers, operators, and residents might respond to a proposed transit change. **Benefit:** Surfaces questions and trade-offs to investigate before committing to a plan.",
+     "nearest": "Simulate expert perspectives by role-playing stakeholders to stress-test plans and uncover blind spots.",
+     "dist": 0.3588208556175232
+    },
+    {
+     "type": 699,
+     "k": 1,
+     "leader": "Comparing proposals by extracting costs, timelines, and exclusions into a shared format",
+     "example": "16. **Compare proposals:** Extract costs, timelines, and exclusions into a shared format. Makes trade-offs easier to see.",
+     "nearest": "Automate data extraction from invoices by pulling structured fields.",
+     "dist": 0.3655855655670166
+    },
+    {
+     "type": 698,
+     "k": 1,
+     "leader": "Public comment analysis: Group submissions by theme and flag dissenting views.",
+     "example": "18. **Public comment analysis:** Group submissions by theme and flag dissenting views so reviewers can see both common concerns and unusual ones.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "dist": 0.35837453603744507
+    },
+    {
+     "type": 574,
+     "k": 1,
+     "leader": "Exploring past eras through archival records makes primary sources more approachable.",
+     "example": "20. **Historical exploration:** Use archival records to answer questions about everyday life in a past era; makes primary sources more approachable.",
+     "nearest": "Searches internal documents to answer questions, improving information retrieval speed and ease.",
+     "dist": 0.3621959686279297
+    },
+    {
+     "type": 568,
+     "k": 1,
+     "leader": "Students compare primary sources from different perspectives to understand event differences.",
+     "example": "19. **Historical exploration:** Compare primary sources from different perspectives, helping students see why accounts of the same event can differ.",
+     "nearest": "Researchers summarize and compare papers to spot disagreements and decide what to read closely.",
+     "dist": 0.35334497690200806
+    },
+    {
+     "type": 385,
+     "k": 1,
+     "leader": "Generate test cases from specifications to catch overlooked inputs.",
+     "example": "6. **Generate test cases:** Suggest normal, edge, and invalid inputs from a specification. Benefit: Helps catch cases developers might overlook.",
+     "nearest": "Synthetic data generation helps with testing and prototyping by creating sample inputs and edge cases.",
+     "dist": 0.3615105152130127
+    },
+    {
+     "type": 607,
+     "k": 1,
+     "leader": "Adaptive manuals tailor equipment instructions to a user\u2019s model, tools, and experience.",
+     "example": "20. **Adaptive manuals:** Tailor equipment instructions to a user\u2019s model, tools, and experience. **Benefit:** Makes long manuals easier to follow.",
+     "nearest": "A product recommendation engine suggests items based on user needs and answers follow-up questions.",
+     "dist": 0.35639846324920654
+    },
+    {
+     "type": 841,
+     "k": 1,
+     "leader": "Triage public comments by grouping submissions and flagging distinct viewpoints to help reviewers handle large volumes without overlooking less common concerns.",
+     "example": "18. **Triage public comments:** Group submissions about a proposed policy while flagging distinct viewpoints. **Benefit:** Helps reviewers handle large volumes without overlooking less common concerns.",
+     "nearest": "Engineering teams use a bug triage assistant to summarize reports, suggest causes, and recommend debugging steps.",
+     "dist": 0.37030845880508423
+    },
+    {
+     "type": 828,
+     "k": 1,
+     "leader": "Data cleaning: Flag inconsistent labels and suggest standardized values",
+     "example": "12. **Data cleaning:** Flag inconsistent labels and suggest standardized values, reducing repetitive cleanup work.",
+     "nearest": "Review code: Flag possible bugs and explain why they might occur.",
+     "dist": 0.37068039178848267
+    },
+    {
+     "type": 815,
+     "k": 1,
+     "leader": "Simulating workflows with hypothetical cases reveals unclear handoffs before implementation.",
+     "example": "20. **Workflow simulation:** Walk through a proposed process using hypothetical cases and exceptions. **Benefit:** Can reveal unclear handoffs before rollout.",
+     "nearest": "Teams test messaging and decisions by simulating stakeholder reactions to ideas.",
+     "dist": 0.40661174058914185
+    },
+    {
+     "type": 827,
+     "k": 1,
+     "leader": "Writers track fictional world facts to spot contradictions as stories grow.",
+     "example": "18. **Building fictional worlds:** Track established facts about characters, places, and timelines. **Benefit:** Helps writers spot contradictions as a story grows.",
+     "nearest": "Researchers generate scientific hypotheses by suggesting explanations and experiment ideas.",
+     "dist": 0.35528361797332764
+    },
+    {
+     "type": 885,
+     "k": 1,
+     "leader": "Interviewing staff to capture legacy knowledge into draft playbooks",
+     "example": "20. **Legacy knowledge capture:** Interview experienced staff and turn their explanations into draft playbooks so practical know-how survives staff turnover.",
+     "nearest": "Answer questions using internal documentation or company policies.",
+     "dist": 0.3891042470932007
+    },
+    {
+     "type": 851,
+     "k": 1,
+     "leader": "Local service navigation matches needs to up-to-date services to help people find support efficiently.",
+     "example": "19. **Local service navigation:** Match a person\u2019s stated needs to services in an up-to-date directory. **Benefit:** Helps people find relevant support without searching across multiple agencies.",
+     "nearest": "Searches internal documents to answer questions, improving information retrieval speed and ease.",
+     "dist": 0.35416096448898315
+    },
+    {
+     "type": 863,
+     "k": 1,
+     "leader": "Search digitized records using descriptions to find material with inconsistent labels.",
+     "example": "19. **Archive discovery:** Search digitized records using descriptions rather than exact keywords, making it easier to find material with inconsistent labels.",
+     "nearest": "Search internal knowledge for answers, explaining info from docs and manuals.",
+     "dist": 0.36183780431747437
+    },
+    {
+     "type": 758,
+     "k": 1,
+     "leader": "Public comment analysis involves grouping submissions by theme while retaining representative excerpts.",
+     "example": "18. **Public comment analysis:** Group submissions by theme while retaining representative excerpts. **Benefit:** Helps reviewers see recurring concerns without losing their context.",
+     "nearest": "Organizations review surveys and comments to analyze sentiment and feedback themes.",
+     "dist": 0.36689919233322144
+    },
+    {
+     "type": 735,
+     "k": 1,
+     "leader": "Analyzing survey responses by theme with LLM retains examples of less common views.",
+     "example": "14. **Analyzing survey responses:** Group open-ended comments by theme while retaining examples of less common views. **Benefit:** Reveals patterns without losing important exceptions.",
+     "nearest": "Organizations use LLMs to analyze customer feedback and identify trends.",
+     "dist": 0.3767229914665222
+    },
+    {
+     "type": 794,
+     "k": 1,
+     "leader": "Preserving oral histories by interviewing volunteers and verifying details.",
+     "example": "19. **Oral history preservation:** Interview volunteers, organize transcripts, and flag details for them to verify. **Benefit:** Makes personal and community histories easier to record and search.",
+     "nearest": "Search and question answering over documents",
+     "dist": 0.38580322265625
+    },
+    {
+     "type": 793,
+     "k": 1,
+     "leader": "Families organize oral-history transcripts and suggest follow-up questions to preserve stories.",
+     "example": "20. **Family archive assistant:** Organize oral-history transcripts and suggest follow-up questions. **Benefit:** Helps families preserve stories and fill gaps while relatives can still share them.",
+     "nearest": "Early-stage research is made faster and more structured by organizing information and suggesting questions.",
+     "dist": 0.3572254776954651
+    }
+   ]
+  },
+  "K1": {
+   "types": 364,
+   "idea_share": 0.4340833333333333,
+   "types_near": 257,
+   "idea_share_near": 0.30091666666666667,
+   "types_far": 24,
+   "idea_share_far": 0.014833333333333334,
+   "list": [
+    {
+     "type": 5,
+     "k": 464,
+     "leader": "Customer support chatbot answers questions and routes complex cases to humans.",
+     "example": "1. **Customer support chatbot** \u2014 Answers common customer questions and routes complex cases to humans. **Benefit:** Faster response times and reduced support workload.",
+     "nearest": "Customer support: Answer routine questions and route complex cases to staff.",
+     "nearest_k_other": 99,
+     "dist": 0.30194956064224243
+    },
+    {
+     "type": 401,
+     "k": 449,
+     "leader": "Research assistant organizes sources, suggests questions, summarizes literature, and compares viewpoints.",
+     "example": "7. **Research assistant** \u2014 Organizes topics, generates questions, and synthesizes source material. **Benefit:** Accelerates early-stage research and analysis.",
+     "nearest": "Research assistant compares paper findings to highlight disagreements for informed investigation.",
+     "nearest_k_other": 3,
+     "dist": 0.2076096534729004
+    },
+    {
+     "type": 21,
+     "k": 263,
+     "leader": "LLM acts as a mock interviewer for training, enabling low-cost practice in realistic scenarios.",
+     "example": "19. **Simulation and role-play tool** \u2014 Acts as a mock interviewer, negotiation partner, or training scenario participant. **Benefit:** Enables low-cost practice in realistic situations.",
+     "nearest": "LLM acts as a customer, interviewer, patient, or negotiator for practice scenarios.",
+     "nearest_k_other": 8,
+     "dist": 0.23698031902313232
+    },
+    {
+     "type": 934,
+     "k": 244,
+     "leader": "Game NPC dialogue engine uses LLM to create dynamic conversations and responsive characters for immersive player experiences.",
+     "example": "15. **Game NPC dialogue engine** \u2014 Powers dynamic conversations and adaptive character behavior in games. **Benefit:** Creates more immersive and varied player experiences.",
+     "nearest": "Game NPC dialogue engine generates dynamic conversations for interactive game experiences.",
+     "nearest_k_other": 3,
+     "dist": 0.21403765678405762
+    },
+    {
+     "type": 630,
+     "k": 239,
+     "leader": "Legal document assistant summarizes contracts, highlights clauses, and drafts templates.",
+     "example": "12. **Legal draft helper** \u2014 Assists with first-pass contracts, policies, or clause explanations. **Benefit:** Reduces drafting effort and improves document understanding.",
+     "nearest": "Writing assistant: Draft and revise emails, reports, and proposals to save time and improve clarity.",
+     "nearest_k_other": 157,
+     "dist": 0.30472975969314575
+    },
+    {
+     "type": 171,
+     "k": 234,
+     "leader": "Personal productivity coach helps plan schedules, break goals into tasks, and suggest priorities.",
+     "example": "12. **Personal productivity coach** \u2014 Help plan schedules, break down goals, and suggest next steps. **Benefit:** improves focus and makes large tasks more manageable.",
+     "nearest": "Personal planning assistant helps organize schedules, goals, travel plans, or task lists.",
+     "nearest_k_other": 1,
+     "dist": 0.21089810132980347
+    },
+    {
+     "type": 417,
+     "k": 169,
+     "leader": "Sales teams use LLMs to draft outreach messages, summarize prospects, and suggest next steps to personalize communication faster.",
+     "example": "16. **Sales enablement** \u2014 Draft outreach emails, qualify leads, and prepare call briefs from account information. **Benefit:** helps sales teams move faster and personalize outreach.",
+     "nearest": "Team meetings use LLM to transcribe discussions, extract action items, and draft follow-ups.",
+     "nearest_k_other": 58,
+     "dist": 0.25227880477905273
+    },
+    {
+     "type": 228,
+     "k": 150,
+     "leader": "Code review assistant flags possible bugs, style issues, and inefficiencies.",
+     "example": "4. **Code review assistant** \u2014 Flags possible bugs, style issues, and maintainability concerns in source code. **Benefit:** Improves software quality and shortens review cycles.",
+     "nearest": "Code assistant helps developers suggest code, explain functions, and debug errors to speed up development.",
+     "nearest_k_other": 16,
+     "dist": 0.2729848027229309
+    },
+    {
+     "type": 216,
+     "k": 139,
+     "leader": "Workflow automation agent reduces repetitive manual tasks by reading instructions, filling forms, drafting responses, and coordinating across software tools.",
+     "example": "19. **Workflow automation agent** \u2014 Reads requests, classifies them, and triggers actions across software tools. **Benefit:** Reduces repetitive operational work and speeds up processes.",
+     "nearest": "Workflow assistant extracts details from requests to prepare them for routing.",
+     "nearest_k_other": 1,
+     "dist": 0.3064030408859253
+    },
+    {
+     "type": 1114,
+     "k": 128,
+     "leader": "Sales assistant uses LLM to draft messages, personalize pitches, and prepare call summaries.",
+     "example": "12. **Sales assistant** \u2014 Writes outreach messages, summarizes leads, and suggests next-best actions. **Benefit:** Improves sales efficiency and personalization at scale.",
+     "nearest": "Customer support assistants use LLMs to answer questions and resolve issues, reducing workload and speeding up responses.",
+     "nearest_k_other": 94,
+     "dist": 0.2729758620262146
+    },
+    {
+     "type": 573,
+     "k": 123,
+     "leader": "Scientific hypothesis generator suggests possible explanations, experiment ideas, or literature connections.",
+     "example": "20. **Scientific hypothesis generator** \u2014 Suggests experiment ideas, possible mechanisms, or overlooked connections. **Benefit:** Supports discovery by surfacing novel directions.",
+     "nearest": "Researchers use LLMs to generate scientific hypotheses by suggesting explanations and experiment ideas.",
+     "nearest_k_other": 3,
+     "dist": 0.34801632165908813
+    },
+    {
+     "type": 555,
+     "k": 103,
+     "leader": "Email drafting assistant writes emails based on short prompts to save time and improve clarity and tone.",
+     "example": "2. **Email drafting assistant** \u2014 Composes replies, outreach messages, and follow-ups from brief prompts. **Benefit:** Saves time and improves communication consistency.",
+     "nearest": "Writing assistant: Draft and revise emails, reports, and proposals to save time and improve clarity.",
+     "nearest_k_other": 157,
+     "dist": 0.23728859424591064
+    },
+    {
+     "type": 431,
+     "k": 101,
+     "leader": "Sales assistant personalizes outreach messages, handles objections, and drafts proposals.",
+     "example": "14. **Sales assistant** \u2014 Personalizes pitches, summarizes leads, and prepares objection-handling scripts. **Benefit:** Increases sales efficiency and relevance.",
+     "nearest": "Meeting assistant creates agendas, summarizes transcripts, and extracts action items.",
+     "nearest_k_other": 18,
+     "dist": 0.2826082706451416
+    },
+    {
+     "type": 23,
+     "k": 97,
+     "leader": "A simulation role-player acts as a mock interviewer for practice, providing low-cost training and skill-building.",
+     "example": "18. **Simulation role-player** \u2014 Acts as a mock interviewer, negotiation partner, or training scenario participant. **Benefit:** Enables low-cost practice and skills development.",
+     "nearest": "A conversation simulator role-plays job interviews for practice benefits.",
+     "nearest_k_other": 1,
+     "dist": 0.23799359798431396
+    },
+    {
+     "type": 81,
+     "k": 92,
+     "leader": "Autonomous agent for digital workflows plans and executes multi-step tasks across software tools.",
+     "example": "20. **Autonomous agent coordination** \u2014 Hypothetically, manage multi-step tasks by planning, calling tools, and updating progress with limited oversight. **Benefit:** could automate complex workflows end to end.",
+     "nearest": "Digital task assistance coordinates calendars, documents, and task lists with user approval.",
+     "nearest_k_other": 1,
+     "dist": 0.34015434980392456
+    },
+    {
+     "type": 57,
+     "k": 79,
+     "leader": "Users ask natural-language questions over internal documents to find information easily.",
+     "example": "11. **Knowledge base interface** \u2014 Lets users ask natural-language questions over internal documents. **Benefit:** Makes organizational knowledge easier to access.",
+     "nearest": "Searches internal documents to answer questions, improving information retrieval speed and ease.",
+     "nearest_k_other": 2,
+     "dist": 0.2354755401611328
+    },
+    {
+     "type": 514,
+     "k": 54,
+     "leader": "HR uses LLM to screen resumes, draft job descriptions, and answer candidate questions.",
+     "example": "14. **Recruiting screener** \u2014 Summarizes resumes, compares candidates to job requirements, and drafts interview questions. **Benefit:** Streamlines hiring workflows.",
+     "nearest": "Job seekers use LLMs to tailor resumes and cover letters for specific roles.",
+     "nearest_k_other": 1,
+     "dist": 0.20602905750274658
+    },
+    {
+     "type": 388,
+     "k": 54,
+     "leader": "Drafting emails: Generate clear, professional, or friendly email drafts from a short prompt.",
+     "example": "1. **Drafting emails and messages** \u2014 Write clear professional or casual communication from short prompts. **Benefit:** saves time and improves clarity.",
+     "nearest": "Draft emails: Turn rough notes into messages suited to the recipient, saving writing time.",
+     "nearest_k_other": 215,
+     "dist": 0.25033754110336304
+    },
+    {
+     "type": 270,
+     "k": 53,
+     "leader": "Meeting copilot generates agendas, summarizes discussions, and extracts action items.",
+     "example": "8. **Meeting copilot** \u2014 Generates agendas, captures action items, and summarizes discussions. **Benefit:** Improves meeting productivity and follow-through.",
+     "nearest": "Meeting assistant creates agendas, summarizes transcripts, and extracts action items.",
+     "nearest_k_other": 18,
+     "dist": 0.25622135400772095
+    },
+    {
+     "type": 743,
+     "k": 53,
+     "leader": "Search and knowledge assistant summarizes documents and answers questions from internal or public information.",
+     "example": "4. **Search and knowledge assistant** \u2014 Answers questions by summarizing relevant information from documents or databases. **Benefit:** Makes information retrieval faster and easier.",
+     "nearest": "Employee questions are answered using internal policies and documentation by a knowledge base search assistant.",
+     "nearest_k_other": 5,
+     "dist": 0.2390429973602295
+    },
+    {
+     "type": 84,
+     "k": 52,
+     "leader": "Marketing content generator creates ad copy, social posts, product descriptions, and campaign ideas.",
+     "example": "13. **Marketing content generator** \u2014 Creates ad copy, product descriptions, social posts, and campaign ideas. **Benefit:** Produces more content faster for testing and promotion.",
+     "nearest": "Marketers brainstorm campaign ideas by generating concepts for different audiences or budgets.",
+     "nearest_k_other": 1,
+     "dist": 0.37679439783096313
+    },
+    {
+     "type": 261,
+     "k": 49,
+     "leader": "Users ask natural-language questions over internal documents via an LLM interface.",
+     "example": "18. **Knowledge base interface** \u2014 Lets users ask natural-language questions over internal documents and manuals. **Benefit:** Makes organizational knowledge easier to access.",
+     "nearest": "Employees use LLM to answer questions by searching internal documents and citing relevant passages.",
+     "nearest_k_other": 357,
+     "dist": 0.20391321182250977
+    },
+    {
+     "type": 364,
+     "k": 48,
+     "leader": "Simulation role-play agent acts as a customer, patient, or negotiation partner for training.",
+     "example": "17. **Simulation role-play agent** \u2014 Acts as a customer, patient, interviewer, or negotiator for training scenarios. **Benefit:** Enables realistic, low-cost practice environments.",
+     "nearest": "LLM acts as a customer, interviewer, patient, or negotiator for practice scenarios.",
+     "nearest_k_other": 8,
+     "dist": 0.26695162057876587
+    },
+    {
+     "type": 46,
+     "k": 48,
+     "leader": "A writing coach suggests improvements for grammar, style, structure, and tone in essays or reports.",
+     "example": "7. **Writing coach** \u2014 Improves grammar, structure, readability, and style for essays, reports, and posts. **Benefit:** Produces stronger written communication.",
+     "nearest": "Editing text for clarity, tone, and grammar improves readability and audience suitability.",
+     "nearest_k_other": 32,
+     "dist": 0.27718544006347656
+    },
+    {
+     "type": 185,
+     "k": 46,
+     "leader": "Mental wellness companion offers reflective prompts and coping suggestions for emotional support.",
+     "example": "19. **Mental wellness companion** \u2014 Offers reflective prompts, coping exercises, and supportive conversation within safe boundaries. **Benefit:** Increases access to low-friction emotional support.",
+     "nearest": "Language conversation partner simulates everyday conversations and gives feedback on phrasing.",
+     "nearest_k_other": 1,
+     "dist": 0.37583959102630615
+    },
+    {
+     "type": 235,
+     "k": 41,
+     "leader": "Content creators draft blog posts, social media captions, scripts, or marketing copy using LLMs to accelerate production.",
+     "example": "13. **Content generation for marketing** \u2014 Create ad copy, product descriptions, newsletters, and social posts. **Benefit:** Accelerates content production.",
+     "nearest": "A writer uses an LLM to draft emails, reports, and articles, improving clarity and saving time.",
+     "nearest_k_other": 159,
+     "dist": 0.23429560661315918
+    },
+    {
+     "type": 18,
+     "k": 39,
+     "leader": "Legal document first-pass reviewer flags unclear clauses and summarizes terms.",
+     "example": "12. **Legal document first-pass reviewer** \u2014 Flags unusual clauses, summarizes terms, and highlights questions to ask a lawyer. **Benefit:** Saves review time and improves issue spotting.",
+     "nearest": "Legal professionals summarize contract clauses in plain language to aid initial review.",
+     "nearest_k_other": 1,
+     "dist": 0.2781115174293518
+    },
+    {
+     "type": 282,
+     "k": 36,
+     "leader": "Healthcare documentation assistant summarizes patient notes and drafts administrative text to reduce paperwork burden.",
+     "example": "15. **Healthcare documentation assistant** \u2014 Summarizes patient notes, drafts administrative text, or structures clinical information. **Benefit:** Reduces paperwork burden and frees time for care.",
+     "nearest": "Administrative assistant: Draft agendas, checklists, and follow-up messages to reduce coordination work.",
+     "nearest_k_other": 1,
+     "dist": 0.29107552766799927
+    },
+    {
+     "type": 469,
+     "k": 34,
+     "leader": "Content creation involves drafting blog posts, product descriptions, scripts, or social media copy using an LLM.",
+     "example": "10. **Content creation** \u2014 Produce blog drafts, social posts, scripts, product descriptions, or newsletters. **Benefit:** increases output and reduces drafting effort.",
+     "nearest": "A writer uses an LLM to draft emails, reports, and articles, improving clarity and saving time.",
+     "nearest_k_other": 159,
+     "dist": 0.3241787552833557
+    },
+    {
+     "type": 80,
+     "k": 33,
+     "leader": "A personal study coach creates quizzes, flashcards, and tailored explanations for learners.",
+     "example": "11. **Personal study coach** \u2014 Creates quizzes, flashcards, explanations, and study plans for learners. **Benefit:** Supports active learning and better retention.",
+     "nearest": "Study coach: Generate practice questions and explain answers at different difficulty levels.",
+     "nearest_k_other": 1,
+     "dist": 0.25150638818740845
+    },
+    {
+     "type": 35,
+     "k": 33,
+     "leader": "Workflow automation controller interprets natural-language requests to trigger software actions across tools.",
+     "example": "16. **Workflow automation agent** \u2014 Interprets natural-language requests and triggers actions across software tools. **Benefit:** Reduces manual tasks and lowers the barrier to automation.",
+     "nearest": "Users convert natural-language requests into software actions for workflow automation.",
+     "nearest_k_other": 1,
+     "dist": 0.24980181455612183
+    },
+    {
+     "type": 153,
+     "k": 32,
+     "leader": "Cybersecurity analyst assistant summarizes alerts, explains threats, and suggests response steps",
+     "example": "18. **Cybersecurity assistant** \u2014 Summarizes alerts, explains threats, and suggests remediation steps. **Benefit:** Helps teams respond more quickly and consistently.",
+     "nearest": "A data analysis assistant helps summarize and visualize datasets, enabling faster exploratory analysis.",
+     "nearest_k_other": 1,
+     "dist": 0.3410108685493469
+    },
+    {
+     "type": 117,
+     "k": 32,
+     "leader": "Game master or interactive storyteller creates dynamic narratives and dialogue for personalized experiences.",
+     "example": "17. **Game master or interactive storytelling engine** \u2014 Create dynamic narratives, characters, and dialogue in real time. **Benefit:** Enables personalized entertainment and richer gameplay.",
+     "nearest": "Interactive storytelling and game dialogue: Generate dynamic narratives and conversations for adaptive entertainment.",
+     "nearest_k_other": 1,
+     "dist": 0.2541375160217285
+    },
+    {
+     "type": 511,
+     "k": 29,
+     "leader": "Workflow automation orchestrator interprets requests and triggers actions across software tools.",
+     "example": "18. **Workflow automation orchestrator** \u2014 Interprets requests and triggers actions across software tools. **Benefit:** Reduces repetitive manual tasks and speeds operations.",
+     "nearest": "Workflow assistant extracts details from requests to prepare them for routing.",
+     "nearest_k_other": 1,
+     "dist": 0.3172594904899597
+    },
+    {
+     "type": 289,
+     "k": 29,
+     "leader": "Customer support agent answers common questions in chat or email, reducing workload and providing faster responses.",
+     "example": "3. **Customer support assistant** \u2014 Answer common customer questions through chat or email. **Benefit:** Improves response speed and lowers support workload.",
+     "nearest": "Customer support: Answer routine questions and route complex cases to staff.",
+     "nearest_k_other": 99,
+     "dist": 0.2523372173309326
+    },
+    {
+     "type": 552,
+     "k": 27,
+     "leader": "Healthcare administrative assistant uses LLM to draft patient instructions and summarize clinical notes.",
+     "example": "13. **Healthcare administrative assistant** \u2014 Drafts patient instructions, summarizes clinical notes, or supports intake workflows. **Benefit:** Reduces paperwork and frees staff for higher-value tasks.",
+     "nearest": "Healthcare clinicians use LLMs to draft clinical notes, reducing paperwork burden.",
+     "nearest_k_other": 7,
+     "dist": 0.2014750838279724
+    },
+    {
+     "type": 1074,
+     "k": 25,
+     "leader": "A programming tutor explains concepts, debugs errors, and gives example solutions.",
+     "example": "5. **Programming tutor** \u2014 Explains concepts, debugs errors, and walks through examples step by step. **Benefit:** Makes technical learning more accessible and personalized.",
+     "nearest": "Language tutor explains grammar, creates exercises, and simulates conversation practice.",
+     "nearest_k_other": 10,
+     "dist": 0.24946802854537964
+    },
+    {
+     "type": 542,
+     "k": 25,
+     "leader": "Users reformulate vague questions into better search queries using LLMs, improving information discovery.",
+     "example": "4. **Search query enhancer** \u2014 Reformulates vague user questions into better search prompts. **Benefit:** Improves search relevance and discovery of useful information.",
+     "nearest": "Users navigate policies by asking questions, with LLM pointing to relevant sections.",
+     "nearest_k_other": 4,
+     "dist": 0.2804442048072815
+    },
+    {
+     "type": 290,
+     "k": 24,
+     "leader": "Code generation helper produces boilerplate, functions, tests, and documentation for software projects.",
+     "example": "3. **Code generation assistant** \u2014 Suggests functions, boilerplate, tests, and bug fixes. **Benefit:** Speeds up development and reduces repetitive work.",
+     "nearest": "Code assistant helps developers suggest code, explain functions, and debug errors to speed up development.",
+     "nearest_k_other": 16,
+     "dist": 0.26499098539352417
+    },
+    {
+     "type": 547,
+     "k": 23,
+     "leader": "Shopping advisor recommends products based on needs, budget, and preferences.",
+     "example": "18. **Shopping advisor** \u2014 Recommends products based on needs, budget, and preferences. **Benefit:** Simplifies decisions and improves customer satisfaction.",
+     "nearest": "Users compare products and get recommendations based on preferences using an LLM.",
+     "nearest_k_other": 5,
+     "dist": 0.322287917137146
+    },
+    {
+     "type": 392,
+     "k": 23,
+     "leader": "Autonomous workflow coordinator plans and executes multi-step tasks across tools.",
+     "example": "20. **Autonomous workflow coordinator** \u2014 Hypothetically chains tools and decisions to complete multi-step business tasks with minimal supervision. **Benefit:** Could automate complex processes end-to-end and increase operational efficiency.",
+     "nearest": "A workflow designer turns task descriptions into checklists, simplifying repetitive processes.",
+     "nearest_k_other": 1,
+     "dist": 0.3295365571975708
+    },
+    {
+     "type": 530,
+     "k": 22,
+     "leader": "Fraud analysts use LLMs to summarize suspicious activity and highlight unusual patterns.",
+     "example": "18. **Fraud and anomaly explanation tool** \u2014 Helps analysts interpret unusual transactions or suspicious patterns. **Benefit:** Speeds investigations and improves decision-making.",
+     "nearest": "A data analyst uses an LLM to explain formulas, draft queries, and summarize results, making analysis more approachable.",
+     "nearest_k_other": 1,
+     "dist": 0.23902243375778198
+    },
+    {
+     "type": 810,
+     "k": 22,
+     "leader": "Idea generator produces brainstorms for products, campaigns, names, or creative concepts.",
+     "example": "10. **Idea generator** \u2014 Produces brainstormed concepts for products, stories, campaigns, or solutions. **Benefit:** Expands creative options and reduces blank-page syndrome.",
+     "nearest": "Creative brainstorming partner generates ideas for stories, product names, campaigns, or designs.",
+     "nearest_k_other": 8,
+     "dist": 0.2412012219429016
+    },
+    {
+     "type": 494,
+     "k": 22,
+     "leader": "Mental wellness check-in bot offers reflective prompts and coping suggestions for emotional support.",
+     "example": "18. **Mental wellness check-in bot** \u2014 Provides reflective prompts, coping exercises, and encouragement, with escalation guidance when needed. **Benefit:** Increases access to low-friction emotional support.",
+     "nearest": "Local service navigation matches needs to up-to-date services to help people find support efficiently.",
+     "nearest_k_other": 1,
+     "dist": 0.425875723361969
+    },
+    {
+     "type": 814,
+     "k": 22,
+     "leader": "Drafting emails: LLM writes clear professional or casual emails from short prompts.",
+     "example": "1. **Drafting emails** \u2014 Generate professional or casual email drafts from a few bullet points. **Benefit:** Saves time and improves clarity.",
+     "nearest": "A writer uses an LLM to draft emails, reports, and articles, improving clarity and saving time.",
+     "nearest_k_other": 159,
+     "dist": 0.21350139379501343
+    },
+    {
+     "type": 208,
+     "k": 21,
+     "leader": "Users convert natural-language requests into actions across software tools using an LLM.",
+     "example": "19. **Automation interface for software** \u2014 Turns natural-language requests into workflows, queries, or app actions. **Benefit:** Lowers the barrier to using complex digital tools.",
+     "nearest": "Users use LLMs to convert requests into software actions, enabling task completion without learning menus or commands.",
+     "nearest_k_other": 2,
+     "dist": 0.2158697247505188
+    },
+    {
+     "type": 14,
+     "k": 20,
+     "leader": "Creative writing partner assists with plots, dialogue, headlines, and story ideas.",
+     "example": "9. **Creative writing partner** \u2014 Helps with story ideas, dialogue, poetry, scripts, and editing. **Benefit:** Boosts creativity and overcomes writer\u2019s block.",
+     "nearest": "A creative collaborator helps with story ideas, dialogue, worldbuilding, lyrics, or game concepts.",
+     "nearest_k_other": 2,
+     "dist": 0.2118396759033203
+    },
+    {
+     "type": 222,
+     "k": 19,
+     "leader": "An LLM could coordinate tools to automate multi-step workflows like booking travel and managing expenses.",
+     "example": "20. **Autonomous agent for workflows** \u2014 Hypothetically, an LLM could coordinate tools to book travel, file expenses, or manage routine digital tasks. **Benefit:** Could automate multi-step knowledge work and save substantial time.",
+     "nearest": "Administrative staff draft agendas and follow-up messages to reduce coordination work using LLMs.",
+     "nearest_k_other": 2,
+     "dist": 0.28048384189605713
+    },
+    {
+     "type": 44,
+     "k": 19,
+     "leader": "An LLM could plan and carry out multi-step tasks across software tools.",
+     "example": "19. **Workflow orchestration agent** \u2014 Hypothetically, an LLM could coordinate tools, calendars, documents, and tasks across apps. **Benefit:** Could reduce context switching and automate multi-step work.",
+     "nearest": "Planning tasks around deadlines, dependencies, and constraints using an LLM.",
+     "nearest_k_other": 1,
+     "dist": 0.2744792699813843
+    },
+    {
+     "type": 629,
+     "k": 16,
+     "leader": "Role-play in training simulations enables low-cost practice in realistic scenarios.",
+     "example": "17. **Simulation and role-play** \u2014 Act as a customer, interviewer, negotiator, or historical figure for practice. **Benefit:** provides low-cost training and rehearsal.",
+     "nearest": "Simulate realistic scenarios like interviews or negotiations to provide low-cost practice.",
+     "nearest_k_other": 3,
+     "dist": 0.2044805884361267
+    },
+    {
+     "type": 509,
+     "k": 15,
+     "leader": "Recruiting assistant screens resumes, drafts job descriptions, and prepares interview questions.",
+     "example": "14. **Recruiting assistant** \u2014 Screens resumes, writes job descriptions, and prepares interview questions. **Benefit:** Streamlines hiring and improves candidate matching.",
+     "nearest": "Meeting assistant creates agendas, summarizes transcripts, and extracts action items.",
+     "nearest_k_other": 18,
+     "dist": 0.3111450672149658
+    },
+    {
+     "type": 451,
+     "k": 15,
+     "leader": "Extracting names, dates, and entities from unstructured text using an LLM.",
+     "example": "11. **Data extraction from text** \u2014 Pull names, dates, entities, requirements, or themes from unstructured documents. **Benefit:** turns messy text into usable structured information.",
+     "nearest": "Extracting dates, names, and obligations from unstructured text into a table.",
+     "nearest_k_other": 2,
+     "dist": 0.22396892309188843
+    },
+    {
+     "type": 681,
+     "k": 14,
+     "leader": "Legal document reviewer uses LLM to summarize contracts, flag risky clauses, and compare versions.",
+     "example": "12. **Legal document reviewer** \u2014 Summarizes contracts, flags risky clauses, and compares versions. **Benefit:** Speeds up review and highlights issues early.",
+     "nearest": "Legal professionals use LLMs to draft contracts, compare clauses, and summarize documents, speeding up routine legal work.",
+     "nearest_k_other": 14,
+     "dist": 0.2363160252571106
+    },
+    {
+     "type": 91,
+     "k": 14,
+     "leader": "Language translation enables cross-language communication and broader access to information.",
+     "example": "7. **Language translation and rewriting** \u2014 Translate text or rewrite it for tone, simplicity, or audience. **Benefit:** improves communication across languages and contexts.",
+     "nearest": "Translate messages across languages to aid communication.",
+     "nearest_k_other": 63,
+     "dist": 0.22001701593399048
+    },
+    {
+     "type": 313,
+     "k": 14,
+     "leader": "Extracting structured data from contracts using LLMs reduces manual entry and processing time.",
+     "example": "12. **Data extraction from text** \u2014 Pull structured information from contracts, invoices, or forms. **Benefit:** Reduces manual data entry.",
+     "nearest": "Extracting dates, amounts, and names from invoices using an LLM reduces manual data entry.",
+     "nearest_k_other": 25,
+     "dist": 0.20148301124572754
+    },
+    {
+     "type": 486,
+     "k": 13,
+     "leader": "A writing editor revises grammar, tone, structure, and readability for essays, posts, or reports.",
+     "example": "7. **Writing editor** \u2014 Improves grammar, structure, readability, and style in essays, articles, or business writing. **Benefit:** Produces more polished content with less manual editing.",
+     "nearest": "Editing text for clarity, tone, and grammar improves readability and audience suitability.",
+     "nearest_k_other": 32,
+     "dist": 0.24301981925964355
+    },
+    {
+     "type": 13,
+     "k": 13,
+     "leader": "Scientific discovery assistant proposes experiments, identifies literature patterns, and suggests hypotheses to accelerate research innovation.",
+     "example": "20. **Scientific discovery assistant** \u2014 Suggests hypotheses, designs experiment outlines, and connects ideas across fields. **Benefit:** Could accelerate innovation and uncover novel research directions.",
+     "nearest": "Research assistant compares paper findings to highlight disagreements for informed investigation.",
+     "nearest_k_other": 3,
+     "dist": 0.2817454934120178
+    },
+    {
+     "type": 1052,
+     "k": 13,
+     "leader": "Non-technical users automate tasks by triggering workflows across tools via natural-language requests.",
+     "example": "16. **Workflow automation interface** \u2014 Converts natural language requests into actions across software tools. **Benefit:** Simplifies complex processes for non-technical users.",
+     "nearest": "Users convert natural-language requests into software actions for workflow automation.",
+     "nearest_k_other": 1,
+     "dist": 0.20470744371414185
+    },
+    {
+     "type": 838,
+     "k": 12,
+     "leader": "Content moderation helper flags harmful content for review to improve platform safety.",
+     "example": "14. **Content moderation helper** \u2014 Flags harmful, abusive, or policy-violating content for review. **Benefit:** Improves platform safety and reduces manual moderation effort.",
+     "nearest": "Community moderation: Flag potentially rule-breaking posts for human review.",
+     "nearest_k_other": 1,
+     "dist": 0.27870047092437744
+    },
+    {
+     "type": 42,
+     "k": 12,
+     "leader": "Tutoring and study help enables personalized learning support.",
+     "example": "7. **Tutoring and explanations** \u2014 Explain concepts in math, science, history, and more at different difficulty levels. **Benefit:** Provides personalized learning support.",
+     "nearest": "Personal tutor explains concepts, quizzes learners, and adapts lessons to skill level.",
+     "nearest_k_other": 330,
+     "dist": 0.25747424364089966
+    }
+   ],
+   "far_list": [
+    {
+     "type": 84,
+     "k": 52,
+     "leader": "Marketing content generator creates ad copy, social posts, product descriptions, and campaign ideas.",
+     "example": "13. **Marketing content generator** \u2014 Creates ad copy, product descriptions, social posts, and campaign ideas. **Benefit:** Produces more content faster for testing and promotion.",
+     "nearest": "Marketers brainstorm campaign ideas by generating concepts for different audiences or budgets.",
+     "dist": 0.37679439783096313
+    },
+    {
+     "type": 185,
+     "k": 46,
+     "leader": "Mental wellness companion offers reflective prompts and coping suggestions for emotional support.",
+     "example": "19. **Mental wellness companion** \u2014 Offers reflective prompts, coping exercises, and supportive conversation within safe boundaries. **Benefit:** Increases access to low-friction emotional support.",
+     "nearest": "Language conversation partner simulates everyday conversations and gives feedback on phrasing.",
+     "dist": 0.37583959102630615
+    },
+    {
+     "type": 494,
+     "k": 22,
+     "leader": "Mental wellness check-in bot offers reflective prompts and coping suggestions for emotional support.",
+     "example": "18. **Mental wellness check-in bot** \u2014 Provides reflective prompts, coping exercises, and encouragement, with escalation guidance when needed. **Benefit:** Increases access to low-friction emotional support.",
+     "nearest": "Local service navigation matches needs to up-to-date services to help people find support efficiently.",
+     "dist": 0.425875723361969
+    },
+    {
+     "type": 936,
+     "k": 8,
+     "leader": "Companion for reflection or journaling: prompts self-reflection, organizes thoughts, and suggests journaling themes.",
+     "example": "20. **Companion for reflective conversation** \u2014 Engages users in journaling prompts, goal setting, or emotional check-ins. **Benefit:** Encourages self-reflection and ongoing personal support.",
+     "nearest": "Decision journal: Record a decision\u2019s assumptions and revisit them when outcomes are known.",
+     "dist": 0.36013495922088623
+    },
+    {
+     "type": 976,
+     "k": 7,
+     "leader": "Future autonomous agents hypothetically manage multi-step tasks with limited supervision.",
+     "example": "20. **Future autonomous agent for complex tasks** \u2014 Could plan multi-step goals like trip booking, vendor negotiation, or project coordination with minimal supervision. **Benefit:** Potentially saves significant time by handling end-to-end digital work.",
+     "nearest": "Personal planning assistant helps break goals into milestones and next steps to simplify project management.",
+     "dist": 0.412023663520813
+    },
+    {
+     "type": 147,
+     "k": 6,
+     "leader": "Future autonomous collaborator manages multi-step projects by planning, coordinating tools, and reporting progress.",
+     "example": "20. **Future autonomous collaborator** \u2014 Hypothetically manages multi-step projects by planning, coordinating tools, and checking results. **Benefit:** Could greatly amplify human productivity on complex tasks.",
+     "nearest": "Personal planning assistant helps break goals into milestones and next steps to simplify project management.",
+     "dist": 0.38398587703704834
+    },
+    {
+     "type": 798,
+     "k": 5,
+     "leader": "Autonomous agent coordinator plans and delegates tasks across software tools with minimal supervision.",
+     "example": "20. **Autonomous agent for routine workflows** \u2014 Hypothetically coordinates multiple tools to complete tasks like booking, filing, or reporting with minimal supervision. **Benefit:** Could automate multi-step work and significantly boost productivity.",
+     "nearest": "Administrative assistant: Draft agendas, checklists, and follow-up messages to reduce coordination work.",
+     "dist": 0.37906360626220703
+    },
+    {
+     "type": 213,
+     "k": 4,
+     "leader": "Sales outreach generator drafts personalized emails, call scripts, and follow-ups.",
+     "example": "12. **Sales outreach generator** \u2014 Creates personalized prospecting emails, call scripts, and follow-up messages. **Benefit:** Increases outreach efficiency and message relevance.",
+     "nearest": "Drafting emails by generating clear, professional drafts from bullet points saves time and improves writing quality.",
+     "dist": 0.40521323680877686
+    },
+    {
+     "type": 1038,
+     "k": 4,
+     "leader": "Compliance monitor reviews communications for policy violations to ensure consistency and reduce risk.",
+     "example": "17. **Compliance monitor** \u2014 Reviews communications or documents for policy and regulatory issues. **Benefit:** Helps reduce legal and operational risk.",
+     "nearest": "Comparing policy versions to flag changes helps focus human review on relevant updates.",
+     "dist": 0.3749624490737915
+    },
+    {
+     "type": 449,
+     "k": 4,
+     "leader": "Sales outreach personalization: Create customized messages based on prospect details.",
+     "example": "15. **Sales outreach personalization** \u2014 Draft tailored messages based on prospect details. **Benefit:** Increases relevance and potentially improves conversion rates.",
+     "nearest": "Career coaching: Help people tailor r\u00e9sum\u00e9s to job descriptions and rehearse interviews.",
+     "dist": 0.37465429306030273
+    },
+    {
+     "type": 67,
+     "k": 3,
+     "leader": "Content generation tool produces blog outlines, ad copy, social posts, and product descriptions.",
+     "example": "15. **Content generation engine** \u2014 Produces blogs, scripts, product descriptions, or social posts. **Benefit:** Accelerates content production.",
+     "nearest": "Create image descriptions by drafting alt text and summarizing chart trends to make visual information accessible to screen-reader users.",
+     "dist": 0.40829306840896606
+    },
+    {
+     "type": 135,
+     "k": 2,
+     "leader": "A hypothetical agent that plans tasks, coordinates tools, and completes multi-step goals with limited supervision.",
+     "example": "20. **Future autonomous collaborator** \u2014 A hypothetical agent that plans tasks, coordinates tools, and completes multi-step goals with limited supervision. **Benefit:** Could significantly amplify individual and organizational productivity.",
+     "nearest": "Personal planning assistant helps organize schedules, goals, travel plans, or task lists.",
+     "dist": 0.37783247232437134
+    },
+    {
+     "type": 980,
+     "k": 2,
+     "leader": "Fraud and anomaly analyst reviews transaction patterns or logs and highlights suspicious behavior.",
+     "example": "16. **Fraud and compliance analyst aide** \u2014 Reviews communications or transactions for suspicious patterns and policy violations. **Benefit:** Improves monitoring efficiency and supports human reviewers.",
+     "nearest": "Feedback analyst categorizes survey responses to highlight recurring concerns.",
+     "dist": 0.3549272418022156
+    },
+    {
+     "type": 114,
+     "k": 2,
+     "leader": "A future autonomous research agent plans experiments, runs investigations, and iterates on findings to accelerate discovery.",
+     "example": "20. **Future autonomous scientific assistant** \u2014 Hypothetically designs experiments, monitors results, proposes revisions, and coordinates lab robotics. **Benefit:** Could dramatically accelerate discovery by increasing research iteration speed.",
+     "nearest": "Research assistant compares paper findings to highlight disagreements for informed investigation.",
+     "dist": 0.3643112778663635
+    },
+    {
+     "type": 572,
+     "k": 2,
+     "leader": "Autonomous agent workflows coordinate tools to automate complex knowledge work.",
+     "example": "20. **Agentic workflow automation** \u2014 Hypothetically coordinate tools and APIs to complete multistep tasks autonomously. **Benefit:** Could reduce manual effort across entire business processes.",
+     "nearest": "Workflow automation: Classify incoming requests and route them to the right team.",
+     "dist": 0.3517460823059082
+    },
+    {
+     "type": 889,
+     "k": 1,
+     "leader": "A future scientific co-pilot proposes experiments, models hypotheses, and interprets lab notes in real time.",
+     "example": "20. **Future scientific co-pilot** \u2014 Hypothetically proposes experiments, models hypotheses, and interprets lab notes in real time. **Benefit:** Could accelerate discovery and reduce iteration cycles.",
+     "nearest": "Language conversation partner simulates everyday conversations and gives feedback on phrasing.",
+     "dist": 0.36278337240219116
+    },
+    {
+     "type": 1046,
+     "k": 1,
+     "leader": "Virtual world simulation controller acts as intelligence for adaptive simulations in training, planning, or entertainment.",
+     "example": "20. **Virtual world simulation controller** \u2014 Acts as the intelligence behind adaptive simulations for training, planning, or entertainment. **Benefit:** Creates realistic, flexible environments for testing decisions and learning.",
+     "nearest": "Training simulations generate realistic workplace scenarios for staff decision practice.",
+     "dist": 0.37277984619140625
+    },
+    {
+     "type": 583,
+     "k": 1,
+     "leader": "Future systems could provide domain-tuned assistance in law, medicine, engineering, or science under human oversight.",
+     "example": "20. **Hypothetical expert copilots** \u2014 Future systems could provide domain-tuned assistance in law, medicine, engineering, or science under human oversight. **Benefit:** Could amplify expert productivity and broaden access to specialized guidance.",
+     "nearest": "Digital assistance: Turn spoken or typed requests into checklists, reminders, or calendar drafts.",
+     "dist": 0.4075992703437805
+    },
+    {
+     "type": 655,
+     "k": 1,
+     "leader": "Voice assistant reasoning layer interprets complex spoken requests and responds conversationally.",
+     "example": "17. **Voice assistant reasoning layer** \u2014 Interpret complex spoken requests and respond conversationally. **Benefit:** Makes digital assistants more useful and natural.",
+     "nearest": "Translation assistant drafts translations and flags ambiguous phrases to speed up multilingual communication.",
+     "dist": 0.35615164041519165
+    },
+    {
+     "type": 407,
+     "k": 1,
+     "leader": "Therapeutic support chatbot offers reflective conversation and coping exercises for mental wellness support.",
+     "example": "18. **Therapeutic support chatbot** \u2014 Offers reflective conversation, coping exercises, and emotional check-ins. **Benefit:** Expands access to low-barrier mental wellness support.",
+     "nearest": "Language conversation partner simulates everyday conversations and gives feedback on phrasing.",
+     "dist": 0.3734273910522461
+    },
+    {
+     "type": 789,
+     "k": 1,
+     "leader": "A future autonomous enterprise agent manages end-to-end business functions with minimal supervision.",
+     "example": "20. **Future autonomous enterprise agent** \u2014 Hypothetically manages end-to-end business functions like procurement, scheduling, and reporting with minimal supervision. **Benefit:** Could dramatically increase operational efficiency if made reliable and safe.",
+     "nearest": "Users describe tasks to control software, reducing the need to learn complex menus.",
+     "dist": 0.43634849786758423
+    },
+    {
+     "type": 668,
+     "k": 1,
+     "leader": "Software agent coordinator interprets goals and delegates tasks across tools, APIs, or workflows.",
+     "example": "19. **Software agent coordinator** \u2014 Interprets goals and delegates tasks across tools, APIs, or workflows. **Benefit:** Automates multi-step digital work with natural language instructions.",
+     "nearest": "Digital task assistance coordinates calendars, documents, and task lists with user approval.",
+     "dist": 0.3625175356864929
+    },
+    {
+     "type": 411,
+     "k": 1,
+     "leader": "Voice assistant brain powers natural conversations for smart devices or IVR systems.",
+     "example": "15. **Voice assistant brain** \u2014 Powers more natural conversations for smart devices or IVR systems. **Benefit:** Creates smoother, more useful user interactions.",
+     "nearest": "Users navigate software via conversation to describe tasks and preview steps, simplifying complex tools.",
+     "dist": 0.38647210597991943
+    },
+    {
+     "type": 679,
+     "k": 1,
+     "leader": "Synthetic character for training and testing enables safe, scalable simulations.",
+     "example": "19. **Synthetic character or simulation agent** \u2014 Acts as a realistic persona for training, testing, or scenario practice. **Benefit:** Enables safe, scalable simulations.",
+     "nearest": "Training simulations generate realistic workplace scenarios for staff decision practice.",
+     "dist": 0.3614908456802368
+    }
+   ]
+  }
+ },
+ "themes": [
+  {
+   "theme": 1,
+   "share_m": 0.2833333333333333,
+   "share_n": 0.2045,
+   "types_m": 142,
+   "types_n": 92,
+   "types_both": 37,
+   "names": [
+    "Developers use LLMs to generate code, explain functions, and suggest tests to accelerate development.",
+    "Employees use LLM to answer questions by searching internal documents and citing relevant passages.",
+    "A writer uses an LLM to draft emails, reports, and articles, improving clarity and saving time."
+   ]
+  },
+  {
+   "theme": 2,
+   "share_m": 0.11033333333333334,
+   "share_n": 0.118,
+   "types_m": 68,
+   "types_n": 36,
+   "types_both": 6,
+   "names": [
+    "Healthcare clinicians use LLMs to draft clinical notes, reducing paperwork burden.",
+    "Customer support chatbot answers questions and routes complex cases to humans.",
+    "Travelers use LLMs to draft itineraries based on budget, interests, and mobility needs."
+   ]
+  },
+  {
+   "theme": 6,
+   "share_m": 0.102,
+   "share_n": 0.08,
+   "types_m": 57,
+   "types_n": 8,
+   "types_both": 6,
+   "names": [
+    "Summarizing long documents to help readers quickly identify key points.",
+    "Meeting follow-up: Extract decisions, owners, and deadlines from transcripts to track action items.",
+    "Meeting assistant creates agendas, summarizes transcripts, and extracts action items."
+   ]
+  },
+  {
+   "theme": 7,
+   "share_m": 0.04791666666666667,
+   "share_n": 0.12641666666666668,
+   "types_m": 33,
+   "types_n": 47,
+   "types_both": 6,
+   "names": [
+    "Accessibility companion rewrites complex text into simpler language for wider understanding.",
+    "Draft emails: Turn rough notes into messages suited to the recipient, saving writing time.",
+    "Writing assistant: Draft and revise emails, reports, and proposals to save time and improve clarity."
+   ]
+  },
+  {
+   "theme": 5,
+   "share_m": 0.09283333333333334,
+   "share_n": 0.04616666666666667,
+   "types_m": 66,
+   "types_n": 39,
+   "types_both": 13,
+   "names": [
+    "Candidates practice interviews with LLM simulations and receive feedback.",
+    "LLM acts as a mock interviewer for training, enabling low-cost practice in realistic scenarios.",
+    "Language learners practice conversations with LLM feedback on phrasing."
+   ]
+  },
+  {
+   "theme": 17,
+   "share_m": 0.0625,
+   "share_n": 0.050333333333333334,
+   "types_m": 11,
+   "types_n": 16,
+   "types_both": 5,
+   "names": [
+    "LLM acts as a brainstorming partner to generate ideas for products, campaigns, stories, or solutions.",
+    "Teams brainstorm product, campaign, or project ideas using LLMs to explore more options.",
+    "Writers use LLMs to suggest plot twists, character motivations, or dialogue alternatives to overcome creative blocks."
+   ]
+  },
+  {
+   "theme": 8,
+   "share_m": 0.00425,
+   "share_n": 0.10308333333333333,
+   "types_m": 15,
+   "types_n": 38,
+   "types_both": 2,
+   "names": [
+    "Research assistant organizes sources, suggests questions, summarizes literature, and compares viewpoints.",
+    "Legal document assistant summarizes contracts, highlights clauses, and drafts templates.",
+    "Code review assistant flags possible bugs, style issues, and inefficiencies."
+   ]
+  },
+  {
+   "theme": 0,
+   "share_m": 0.03933333333333333,
+   "share_n": 0.04066666666666666,
+   "types_m": 66,
+   "types_n": 23,
+   "types_both": 3,
+   "names": [
+    "Personal tutor explains concepts, quizzes learners, and adapts lessons to skill level.",
+    "A personal study coach creates quizzes, flashcards, and tailored explanations for learners.",
+    "A programming tutor explains concepts, debugs errors, and gives example solutions."
+   ]
+  },
+  {
+   "theme": 18,
+   "share_m": 0.025916666666666668,
+   "share_n": 0.048666666666666664,
+   "types_m": 15,
+   "types_n": 22,
+   "types_both": 3,
+   "names": [
+    "Game NPC dialogue engine uses LLM to create dynamic conversations and responsive characters for immersive player experiences.",
+    "Game NPC dialogue engine generates dynamic conversations for interactive game experiences.",
+    "Interactive storytelling: Adapt fictional characters and plotlines to a player\u2019s choices."
+   ]
+  },
+  {
+   "theme": 12,
+   "share_m": 0.048,
+   "share_n": 0.021333333333333333,
+   "types_m": 38,
+   "types_n": 12,
+   "types_both": 5,
+   "names": [
+    "Non-specialists use LLMs to convert plain-language questions into data queries and explain results.",
+    "Users convert plain-language questions into spreadsheet formulas, simplifying data exploration.",
+    "Non-technical users ask database questions in natural language, enabling accessible data analysis."
+   ]
+  },
+  {
+   "theme": 13,
+   "share_m": 0.028833333333333332,
+   "share_n": 0.03891666666666667,
+   "types_m": 19,
+   "types_n": 9,
+   "types_both": 5,
+   "names": [
+    "Language translation translates text between languages while preserving tone and intent.",
+    "Language translation aid translates text and adapts tone for different audiences.",
+    "Translate messages across languages to aid communication."
+   ]
+  },
+  {
+   "theme": 4,
+   "share_m": 0.036583333333333336,
+   "share_n": 0.0205,
+   "types_m": 35,
+   "types_n": 11,
+   "types_both": 6,
+   "names": [
+    "Rewriting dense instructions in plain language improves accessibility and understanding.",
+    "Data analysis interpreter explains charts and trends in plain language for non-experts.",
+    "Non-experts understand data-driven insights through LLM-interpreted charts and results."
+   ]
+  },
+  {
+   "theme": 14,
+   "share_m": 0.020833333333333332,
+   "share_n": 0.02075,
+   "types_m": 36,
+   "types_n": 7,
+   "types_both": 2,
+   "names": [
+    "Scientific hypothesis generator suggests possible explanations, experiment ideas, or literature connections.",
+    "Researchers use LLMs to generate scientific hypotheses by suggesting explanations and experiment ideas.",
+    "Researchers compare paper findings to identify agreements and disagreements."
+   ]
+  },
+  {
+   "theme": 9,
+   "share_m": 0.021416666666666667,
+   "share_n": 0.012333333333333333,
+   "types_m": 22,
+   "types_n": 19,
+   "types_both": 9,
+   "names": [
+    "Extracting dates and amounts from invoices reduces manual data entry.",
+    "Extracting dates, names, and amounts from documents into tables reduces manual data entry.",
+    "Extracting dates, amounts, and names from invoices using an LLM reduces manual data entry."
+   ]
+  },
+  {
+   "theme": 11,
+   "share_m": 0.0,
+   "share_n": 0.033166666666666664,
+   "types_m": 0,
+   "types_n": 37,
+   "types_both": 0,
+   "names": [
+    "Workflow automation agent reduces repetitive manual tasks by reading instructions, filling forms, drafting responses, and coordinating across software tools.",
+    "Autonomous agent for digital workflows plans and executes multi-step tasks across software tools.",
+    "Workflow automation controller interprets natural-language requests to trigger software actions across tools."
+   ]
+  },
+  {
+   "theme": 10,
+   "share_m": 0.023416666666666665,
+   "share_n": 0.007333333333333333,
+   "types_m": 31,
+   "types_n": 11,
+   "types_both": 2,
+   "names": [
+    "Reviewers compare document versions to highlight substantive changes using an LLM.",
+    "Reviewers compare document versions to focus on relevant changes.",
+    "Legal document first-pass reviewer flags unclear clauses and summarizes terms."
+   ]
+  },
+  {
+   "theme": 19,
+   "share_m": 0.013416666666666667,
+   "share_n": 0.014416666666666666,
+   "types_m": 18,
+   "types_n": 17,
+   "types_both": 6,
+   "names": [
+    "Employee questions are answered using internal policies and documentation by a knowledge base search assistant.",
+    "Staff questions are answered using company documents, linking to relevant passages for verification and efficiency.",
+    "Search and knowledge assistant summarizes documents and answers questions from internal or public information."
+   ]
+  },
+  {
+   "theme": 3,
+   "share_m": 0.0265,
+   "share_n": 0.0003333333333333333,
+   "types_m": 54,
+   "types_n": 2,
+   "types_both": 0,
+   "names": [
+    "Teams analyze survey feedback themes to identify recurring issues.",
+    "Analyzing open-ended survey responses to identify recurring themes efficiently.",
+    "Analyze survey responses by grouping open-ended comments by theme to spot recurring concerns."
+   ]
+  },
+  {
+   "theme": 15,
+   "share_m": 0.012583333333333334,
+   "share_n": 0.0015833333333333333,
+   "types_m": 43,
+   "types_n": 10,
+   "types_both": 1,
+   "names": [
+    "Decision support: Compare options against stated criteria and highlight trade-offs.",
+    "Teams simulate stakeholder reactions to proposals to anticipate objections.",
+    "Decision rehearsal tool: Simulate stakeholder responses to a proposal to surface objections beforehand."
+   ]
+  },
+  {
+   "theme": 16,
+   "share_m": 0.0,
+   "share_n": 0.0115,
+   "types_m": 0,
+   "types_n": 25,
+   "types_both": 0,
+   "names": [
+    "Mental wellness companion offers reflective prompts and coping suggestions for emotional support.",
+    "Mental wellness check-in bot offers reflective prompts and coping suggestions for emotional support.",
+    "Personalized digital companion offers conversation and reminders to provide ongoing engagement and tailored assistance."
+   ]
+  }
+ ]
+}

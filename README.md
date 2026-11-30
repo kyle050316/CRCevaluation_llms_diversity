@@ -72,6 +72,7 @@ All GPU work runs one job at a time (MLX on Apple silicon, memory capped).
 | Total N from whole pools | `estimate_total.py`, `plot_total.py` |
 | GPT extrapolation check | `diagnose_gpt_extrap.py` |
 | Two-model overlap | `gpt_pair.py` (Batch API), `run_gpt_pair.sh`, `diagnose_overlap.py`, `plot_overlap.py`, `diagnose_total_overlap.py`, `plot_total_overlap.py` |
+| Claude vs GPT | `claude_pair.py` (Message Batches API; key read from `~/.config/idea_pilot/anthropic_key`, never printed), `run_claude_pair.sh`, `compare_models.py`, `idea_differences.py`, `plot_idea_themes.py`, `plot_pair_curves.py` |
 | Diagnostics | `diagnose_multilist.py`, `diagnose_big.py`, `diagnose_mech.py`, `diagnose_ownz.py`, `diagnose_crossfit.py`, `diag_*.py`, `decompose.py`, `diagnose_pi.py`, `budget_curves.py`, `sim_heterogeneity.py` |
 | Figures | `plot_*.py` |
 
@@ -159,6 +160,21 @@ All numbers are the median estimate / truth over 50 sub-runs.
      when B is small relative to the tail: at dist < 0.20 they reach 0.51 of the truth with B = 40 of 600 pool calls,
      and 0.75 with B = 160. The protocol's inclusion-exclusion is not a bound. On the full pools at 0.20, the two GPT
      models share at least 186 ideas (117 observed).
+
+9. **gpt-6.2-sol vs claude-opus-5-5** (Q1, same prompt, 600 calls x 20 ideas, Opus at effort high, $7.28;
+   `REPORT_claude_vs_gpt.md`; `figures/pair_curves_claude.png`, `figures/idea_themes_claude.png`).
+   - **Opus produces far fewer distinct ideas:** 0.40–0.45 of gpt-6.2-sol's observed types at every cut (308 vs 766
+     at dist < 0.20), and 0.30–0.38 of its Chao lower bound (412 vs 1,151). Its lists are also more concentrated
+     (effective number of types 68 vs 139) and nearly fixed in order: positions 1–5 hold only 10–13 types across
+     600 calls.
+   - **Overlap at dist < 0.20:** J_2 = 0.110, close to the gpt-6.2-sol / gpt-5.4 pair (0.114). 36% of Opus's ideas
+     are also produced by gpt-6.2-sol, against 14% the other way. At least 153 ideas are shared (95 observed).
+   - **Where they differ:** Opus puts 11.7% of its ideas on health (gpt-6.2-sol 0.6%), and more on legal review and
+     personal knowledge management. It adds explicitly "hypothetical" future uses (18% of its items, against 0.2%).
+     gpt-6.2-sol writes more about interview practice, survey analysis and internal-document search. It has many
+     more variants within each theme, and stresses approved sources and human review.
+   - The estimator checks repeat on this pair: theta^cap_2 is 0.97–1.09 of the truth and J_t is 0.86–1.18 at
+     t ≤ 4, at dist ≥ 0.20; the total-overlap bound stays at or below the truth in median.
 
 ## Next steps
 

@@ -1,8 +1,9 @@
 """Figure for the total-overlap check (data/total_overlap_check.json from diagnose_total_overlap.py).
+With the argument claude: data/total_overlap_check_claude.json -> figures/total_overlap_claude.png.
   figures/total_overlap.png  columns = pair x type mapping; rows = N^cap estimate / truth, share of sub-runs at or
                              below the truth, J_inf estimate / truth. Every call is its own list (K = B).
 """
-import json
+import json, sys
 import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
@@ -17,12 +18,14 @@ METHODS = [("chaosharedB", "#2a78d6", "-", "shared-species lower bound (Chao-typ
            ("ieB", "#eb6834", "-", "inclusion-exclusion of Chao bounds (protocol)", True),
            ("obs", "#8c8b86", ":", "observed shared types", False)]
 TN = {"_thr08": "dist < 0.08", "_thr12": "dist < 0.12", "_thr20": "dist < 0.20", "_thr25": "dist < 0.25"}
-SHOW = (("gpt", "_thr12"), ("gpt", "_thr20"), ("qwen", "_thr12"), ("qwen", "_thr20"))
+SUF = "_claude" if sys.argv[1:] == ["claude"] else ""
+SHOW = ((("claude", "_thr12"), ("claude", "_thr20"), ("claude", "_thr25")) if SUF else
+        (("gpt", "_thr12"), ("gpt", "_thr20"), ("qwen", "_thr12"), ("qwen", "_thr20")))
 ROWS = (("cap", "ratio_med", "shared types: estimate / truth", (-0.5, 2.5)),
         ("cap", "share_below", "share of sub-runs at or below truth", (0, 1.05)),
         ("J", "ratio_med", "J_inf: estimate / truth", (0, 3)))
 
-res = {(r["kind"], r["mapping"]): r for r in json.load(open("data/total_overlap_check.json"))}
+res = {(r["kind"], r["mapping"]): r for r in json.load(open(f"data/total_overlap_check{SUF}.json"))}
 cols = [res[k] for k in SHOW if k in res]
 fig, axs = plt.subplots(len(ROWS), len(cols), figsize=(3.6 * len(cols), 9.4), squeeze=False)
 for j, r in enumerate(cols):
@@ -55,5 +58,5 @@ fig.suptitle("Total overlap, Q1: the number of idea types both models can produc
              "Truth = types seen in both pools. Median of 200 sub-runs; every call is its own list.",
              x=0.01, ha="left", fontsize=10, color=INK)
 fig.tight_layout(rect=(0, 0.05, 1, 0.93))
-fig.savefig("figures/total_overlap.png", dpi=150)
-print("figures/total_overlap.png")
+fig.savefig(f"figures/total_overlap{SUF}.png", dpi=150)
+print(f"figures/total_overlap{SUF}.png")

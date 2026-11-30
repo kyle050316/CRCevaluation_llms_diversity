@@ -1,0 +1,9 @@
+24000 cached items
+q1 24000 items; {('gpt-6.2-sol', 20): 12000, ('claude-opus-5-5', 20): 12000} missing slots: 0 calls with extra items: 0
+24000 items, 8955 distinct texts to canonicalize, 22755 cached
+canon_items done in 2231s
+emb (24000, 1024)
+q1 dist<0.08: 5549 clusters, singletons 3338, largest 702
+q1 dist<0.12: 3155 clusters, singletons 1607, largest 818
+q1 dist<0.2: 979 clusters, singletons 365, largest 1103
+q1 dist<0.25: 483 clusters, singletons 151, largest 1300

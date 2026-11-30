@@ -21,3 +21,8 @@ data/gpt_pair/batch_*_meta.json
 data/gpt_pair/cache_*.jsonl
 # Local run logs
 logs/
+data/claude_pair/batch_*_output_raw.jsonl
+data/claude_pair/batch_*_meta.json
+data/claude_pair/cache_*.jsonl
+data/claude_pair/pipeline.out
+data/claude_pair/poll.log

@@ -113,6 +113,7 @@ sub-runs in section 5 at a comparable budget.
 - Pairs:
   - Qwen3-4B vs Qwen2.5-3B, one idea per call;
   - gpt-6.2-sol vs gpt-5.4, 20 ideas per call, 600 calls each, same prompt.
+  - gpt-6.2-sol vs claude-opus-5-5 (effort high), the same design, with its own joint type mapping (`data/claude_pair`).
 - Type mappings: both models' ideas are clustered together at cosine distance < 0.08, 0.12, 0.20 and 0.25. At
   < 0.12 the same idea worded by the two GPT models often falls into different types, so 0.20 is the main cut.
 - Estimators: observed overlap, (a) with K = 10 and K = 2, (a) with KnowSum and Good–Toulmin, (b), and the protocol's
@@ -125,6 +126,8 @@ sub-runs in section 5 at a comparable budget.
   - At the fine cuts, where the overlap is small, (a) overestimates and is unstable at large t, while (b) stays
     stable and low.
   - The share of sub-runs with (b) ≤ truth ≤ (a) is only 0–0.8, so the pair does not give an interval.
+  - The gpt-6.2-sol vs claude-opus-5-5 pair repeats this at dist ≥ 0.20: 0.97–1.09 at t = 2 for the 10-list methods
+    and KnowSum from B = 10, and 0.85–1.13 at t = 4; J_t is 0.86–1.18 (`REPORT_claude_vs_gpt.md`, section 4).
 
 ## 6. Total overlap (t = ∞)
 
