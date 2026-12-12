@@ -57,7 +57,6 @@ Scripts are listed in pipeline order. Each script's docstring gives its usage, i
 | Seven more models (Colab GPU) | `train_kge.py`, `colab_kge.sh`, `watch_kge.sh` |
 | Cluster bootstrap, several models, interval coverage | `boot_fit.py`, `eval_ab.py`, `plot_ab.py`, `plot_ab_en.py` |
 | Question set fixed by the lists ("design B") | `question_crc.py`, `question_loglin.py`, `recall_design_b.py` |
-| One human list + one AI list (a reformulation check) | `human_ai.py`, `human_ai_sim.py`, `human_ai_codex.py` |
 
 ## Results in this folder
 
@@ -71,7 +70,6 @@ Scripts are listed in pipeline order. Each script's docstring gives its usage, i
 | `results/ab_results.json`, `results/figs/ab_A.png`, `results/figs/ab_B.png` | Eight models with one π̂ (check A); bootstrap intervals and their coverage over 100 random halves (check B) |
 | `results/figs/paper/exp1_models.*`, `results/figs/paper/exp1_intervals.*` | The figures used in the paper |
 | `results/question_crc_b200.json` | Design B (questions selected by the lists) |
-| `results/human_ai/` | Simulation and CoDEx-M check of the one-human-list + one-AI-list formulation |
 
 The script `eval_ab.py` calls the two checks "experiments A and B"; they are both part of this experiment.
 

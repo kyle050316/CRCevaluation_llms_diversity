@@ -244,39 +244,7 @@ that some list covers, which is what happens if the lists define the evaluation 
 
 **Lesson.** The question set must be fixed independently of the lists.
 
-### 2.7 One human list and one AI list (a reformulation check)
-
-A reformulation was proposed with one human list and one AI list. The AI finds individuals and scores them; its
-labels can be wrong.
-- Assumption 1: A ⊥ H | Y.
-- Assumption 2: Y ⊥ H | (f, A = 1), where f is the AI score.
-
-This was checked on the labelled CoDEx pool. (`scripts/human_ai*.py`, `results/human_ai/`)
-
-**The derivation is correct.** The model is just identified: there are as many unknowns as observable cells. So the
-two assumptions cannot be tested from the observed groups.
-
-**Simulation** (relative bias of the number of true items N1):
-
-| Scenario | Bias of N1 |
-|---|---|
-| Both assumptions hold | +0.8% (−0.15% with 60 score bins) |
-| The AI finds by thresholding the same evidence that drives the human (Assumption 1 fails) | −16% |
-| The same, with stratification on a shared covariate | −0.2% |
-| The human sees more than the AI score (Assumption 2 fails) | +14% |
-| The human list holds positives only | +50% |
-
-**On CoDEx-M.** The AI is the merged LLM list with the Llama judgement as its score; the human is the rule list.
-- Assumption 1 fails: the odds ratio is 2.0 among true items and 2.7 among false items.
-- The estimate of N1 is 10.7% low.
-- Adding Z helps only when π̂ comes from the symmetric pattern model.
-- Negatives cannot be recovered at all (−57% to −62%).
-
-The recommended design separates the two human roles:
-- an independent, blind human search, which estimates the AI's capture rate;
-- an audit of the AI's list, stratified by its score, which makes Assumption 2 hold by construction.
-
-### 2.8 Limitations
+### 2.7 Limitations
 
 - **List verification uses the labels.** It stands in for a human check of each list entry, which is cheap
   compared with exhaustive annotation, but it is not free.
