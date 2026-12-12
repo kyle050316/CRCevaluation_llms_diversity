@@ -1,0 +1,308 @@
+{
+ "pair": "llmall+struct",
+ "all_true": {
+  "n11": 2001,
+  "n10": 5190,
+  "n01": 500,
+  "n00": 2620
+ },
+ "g_true_pos": {
+  "n11": 1833,
+  "n10": 4080,
+  "n01": 448,
+  "n00": 1824
+ },
+ "n00_est_all": {
+  "actual": 2620,
+  "oracle": 2700.373282488381,
+  "crc": 1769.6126512154633,
+  "lincoln_petersen": 1296.8515742128936
+ },
+ "n00_est_gTP": {
+  "actual": 1824,
+  "oracle": 2112.658220303806,
+  "crc_shared": 1437.3264328358173,
+  "crc_target": 1283.8298430511356,
+  "lincoln_petersen": 997.1849427168576
+ },
+ "precision": {
+  "actual": 82.9028664033222,
+  "oracle": 85.8265797660671,
+  "crc_shared": 78.98639150041342,
+  "crc_target": 77.43168077637127,
+  "lincoln_petersen": 74.52835959401253
+ },
+ "mean_over_true": {
+  "pi_actual": 0.745902434293473,
+  "pi_crc": 0.8010543780437533,
+  "pi_oracle": 0.7452999674571916,
+  "p1_actual": 0.6974105324410823,
+  "p1_crc": 0.7482961166122466,
+  "p2_actual": 0.24255649306565805,
+  "p2_crc": 0.25562994804830924
+ },
+ "mean_over_observed": {
+  "pi_crc": 0.861584755281929,
+  "pi_oracle": 0.820236227769792
+ },
+ "calibration": {
+  "crc": [
+   {
+    "bin": 0,
+    "pred": 0.3998,
+    "actual": 0.3324,
+    "n": 1032
+   },
+   {
+    "bin": 1,
+    "pred": 0.5565,
+    "actual": 0.4549,
+    "n": 1031
+   },
+   {
+    "bin": 2,
+    "pred": 0.6546,
+    "actual": 0.5577,
+    "n": 1031
+   },
+   {
+    "bin": 3,
+    "pred": 0.7395,
+    "actual": 0.644,
+    "n": 1031
+   },
+   {
+    "bin": 4,
+    "pred": 0.8295,
+    "actual": 0.7362,
+    "n": 1031
+   },
+   {
+    "bin": 5,
+    "pred": 0.916,
+    "actual": 0.8574,
+    "n": 1031
+   },
+   {
+    "bin": 6,
+    "pred": 0.9559,
+    "actual": 0.9564,
+    "n": 1031
+   },
+   {
+    "bin": 7,
+    "pred": 0.9731,
+    "actual": 0.9583,
+    "n": 1031
+   },
+   {
+    "bin": 8,
+    "pred": 0.9881,
+    "actual": 0.9699,
+    "n": 1031
+   },
+   {
+    "bin": 9,
+    "pred": 0.9979,
+    "actual": 0.9922,
+    "n": 1031
+   }
+  ],
+  "oracle": [
+   {
+    "bin": 0,
+    "pred": 0.3076,
+    "actual": 0.3246,
+    "n": 1032
+   },
+   {
+    "bin": 1,
+    "pred": 0.4432,
+    "actual": 0.45,
+    "n": 1031
+   },
+   {
+    "bin": 2,
+    "pred": 0.5517,
+    "actual": 0.5364,
+    "n": 1031
+   },
+   {
+    "bin": 3,
+    "pred": 0.6403,
+    "actual": 0.6227,
+    "n": 1031
+   },
+   {
+    "bin": 4,
+    "pred": 0.7436,
+    "actual": 0.7488,
+    "n": 1031
+   },
+   {
+    "bin": 5,
+    "pred": 0.8752,
+    "actual": 0.8894,
+    "n": 1031
+   },
+   {
+    "bin": 6,
+    "pred": 0.9447,
+    "actual": 0.9496,
+    "n": 1031
+   },
+   {
+    "bin": 7,
+    "pred": 0.9686,
+    "actual": 0.9748,
+    "n": 1031
+   },
+   {
+    "bin": 8,
+    "pred": 0.9823,
+    "actual": 0.968,
+    "n": 1031
+   },
+   {
+    "bin": 9,
+    "pred": 0.9962,
+    "actual": 0.9952,
+    "n": 1031
+   }
+  ]
+ },
+ "per_relation": {
+  "P101": {
+   "pred": 0.667,
+   "actual": 0.6032,
+   "K": 126,
+   "label": "field of work"
+  },
+  "P102": {
+   "pred": 0.8498,
+   "actual": 0.8271,
+   "K": 133,
+   "label": "member of political party"
+  },
+  "P106": {
+   "pred": 0.7658,
+   "actual": 0.7183,
+   "K": 3635,
+   "label": "occupation"
+  },
+  "P108": {
+   "pred": 0.7604,
+   "actual": 0.5753,
+   "K": 259,
+   "label": "employer"
+  },
+  "P119": {
+   "pred": 0.5111,
+   "actual": 0.4945,
+   "K": 91,
+   "label": "place of burial"
+  },
+  "P1303": {
+   "pred": 0.8426,
+   "actual": 0.7845,
+   "K": 297,
+   "label": "instrument"
+  },
+  "P136": {
+   "pred": 0.8326,
+   "actual": 0.7174,
+   "K": 591,
+   "label": "genre"
+  },
+  "P140": {
+   "pred": 0.7861,
+   "actual": 0.7833,
+   "K": 120,
+   "label": "religion"
+  },
+  "P1412": {
+   "pred": 0.9888,
+   "actual": 0.9649,
+   "K": 598,
+   "label": "languages spoken, written, or signed"
+  },
+  "P161": {
+   "pred": 0.7447,
+   "actual": 0.6719,
+   "K": 448,
+   "label": "cast member"
+  },
+  "P172": {
+   "pred": 0.74,
+   "actual": 0.8333,
+   "K": 132,
+   "label": "ethnic group"
+  },
+  "P19": {
+   "pred": 0.8902,
+   "actual": 0.7404,
+   "K": 339,
+   "label": "place of birth"
+  },
+  "P20": {
+   "pred": 0.8969,
+   "actual": 0.7769,
+   "K": 260,
+   "label": "place of death"
+  },
+  "P264": {
+   "pred": 0.7712,
+   "actual": 0.6923,
+   "K": 169,
+   "label": "record label"
+  },
+  "P27": {
+   "pred": 0.9548,
+   "actual": 0.9397,
+   "K": 829,
+   "label": "country of citizenship"
+  },
+  "P463": {
+   "pred": 0.5972,
+   "actual": 0.554,
+   "K": 583,
+   "label": "member of"
+  },
+  "P495": {
+   "pred": 0.9893,
+   "actual": 0.9565,
+   "K": 115,
+   "label": "country of origin"
+  },
+  "P509": {
+   "pred": 0.5603,
+   "actual": 0.4865,
+   "K": 148,
+   "label": "cause of death"
+  },
+  "P530": {
+   "pred": 0.9823,
+   "actual": 0.9562,
+   "K": 297,
+   "label": "diplomatic relation"
+  },
+  "P551": {
+   "pred": 0.888,
+   "actual": 0.7115,
+   "K": 104,
+   "label": "residence"
+  },
+  "P69": {
+   "pred": 0.6479,
+   "actual": 0.6004,
+   "K": 498,
+   "label": "educated at"
+  },
+  "P840": {
+   "pred": 0.843,
+   "actual": 0.8,
+   "K": 85,
+   "label": "narrative location"
+  }
+ }
+}

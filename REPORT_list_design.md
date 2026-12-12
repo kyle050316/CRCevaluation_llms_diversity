@@ -1,474 +1,292 @@
-# 两张 list 的设计与 Z：结果报告（2026-11-28）
+# Two-list design and Z: results report (2026-11-28)
 
-按你批准的 4 步计划执行：
-1. 修评估；
-2. 用 Qwen 测 list B 的设计；
-3. 只保留有用的 Z；
-4. 最后用 GPT-6.2-sol 验证。
+This follows the 4-step plan you approved: 1. fix the evaluation; 2. test the design of list B with Qwen; 3. keep only the useful Z; 4. finally, validate with GPT-6.2-sol.
 
-另外加做了一项检验：机制匹配的 Z。
+One extra check was added: mechanism-matched Z.
 
-所有数字都是「估计 / 真值」：1 表示无偏；中位数取自 50 个 sub-run。
+All numbers are "estimate / truth": 1 means unbiased. Medians are taken over 50 sub-runs.
 
-## 结论
+## Conclusions
 
-1. **评估方法和代码是对的。** 用真实 π 计算的 IPW 在所有设计、所有预算下都在 0.86–1.08 之间，曲线平坦。所以偏差只来自两处：Z 不够好，以及两张 list 之间的依赖。
-2. **换 list B 的产生机制没有用，反而更糟。**
-   - 随机领域、另一个模型：两边大多产生**不同的**想法。只有一边能产生的想法占 85–99%，违反 positivity。Chapman 从约 0.5 涨到 1.3–6 倍；IPW 更差，最高到 18 倍。
-   - 角色提示：几乎不改变分布，和 i.i.d. 一样偏低。
-3. **两张 list 用同一种机制（同一个池）是对的设计。** 这时两张 list 在给定想法时独立，剩下的依赖全部来自不同想法之间单次调用概率的差异（长尾）。
-   - 换成更平的同机制池（两张都用随机领域、都用角色、都用另一个模型）不改变这一点：池子大小相同时，重合比和 i.i.d. 一样。
-4. **Z 仍是瓶颈，而且比下面写的更弱。** 补做 cross-fitting 检验时发现，核心句和规范句概率这两个 Z 泄露了捕获次数，见 4.1 节的更正。去掉泄露后，它们几乎等于 Chapman。
-   - 现有 Z 对 log 频率的交叉验证 R² 只有 0.2–0.4。
-   - 三个 Z 合用的 IPW 中位数能接近 1，但小预算时第 90 百分位常有 2–15 倍，不稳定。
-   - 机制匹配的 Z（在想法自己的领域或角色提示下打分，或对 30 个领域取平均）几乎不比原来的 Z 好。
-5. **GPT-6.2-sol 验证（$2.55）与 Qwen 一致。**
-   - 默认对随机领域：Chapman 1.1 → 4.7 倍（阈值 0.08 时 1.8 → 12 倍）。
-   - i.i.d.：0.3 → 0.8。
-   - 两张都用随机领域：0.8–0.93，但这个 200 次调用的池子太小，表达不出长尾，结果偏乐观。
+1.  **The evaluation method and code are correct.** IPW computed with the true π lies between 0.86 and 1.08 for every design and every budget, and the curves are flat. So the bias has only two sources: Z is not good enough, and the two lists depend on each other.
+2.  **Changing the mechanism that produces list B does not help; it makes things worse.**
+    - Random domain, another model: the two sides mostly produce **different** ideas. Ideas that only one side can produce make up 85–99%, which violates positivity. Chapman rises from about 0.5 to 1.3–6x; IPW is worse, up to 18x.
+    - Persona prompt: barely changes the distribution, and is as low as i.i.d.
+3.  **Using the same mechanism (the same pool) for both lists is the right design.** The two lists are then independent given the idea. All remaining dependence comes from differences in per-call probability across ideas (the long tail).
+    - Switching to a flatter same-mechanism pool (both random domain, both persona, or both another model) does not change this: at the same pool size, the overlap ratio is the same as for i.i.d.
+4.  **Z is still the bottleneck, and it is weaker than written below.** A follow-up cross-fitting check found that two Z, the core-sentence and canonical-sentence log-probs, leak the capture count; see the correction in section 4.1. With the leak removed, they are almost the same as Chapman.
+    - The cross-validated R² of the current Z for log frequency is only 0.2–0.4.
+    - IPW with the three Z combined can have a median close to 1, but at small budgets its 90th percentile is often 2–15x. It is unstable.
+    - Mechanism-matched Z (scored under the idea's own domain or persona prompt, or averaged over 30 domains) is barely better than the original Z.
+5.  **The GPT-6.2-sol validation (\$2.55) agrees with Qwen.**
+    - Default vs random domain: Chapman 1.1 → 4.7x (1.8 → 12x at threshold 0.08).
+    - i.i.d.: 0.3 → 0.8.
+    - Both random domain: 0.8–0.93, but this 200-call pool is too small to express the long tail, so the result is optimistic.
 
-## 1. 评估修正
+## 1. Evaluation fix
 
-- 每个 sub-run 的两张 list，各自从**自己的池**里有放回地抽独立调用。
-- 真值定义为两个池中任一个能产生的想法类数，也就是「任一机制下能产生的想法数」。
-- 用真实 π = 1 − (1−pA)^nA (1−pB)^nB 的 IPW 在所有设计和预算下都是 0.86–1.08，说明评估世界和代码都对。
-- 之前不放回抽样造成的过冲已经消失。
+- In each sub-run, each of the two lists draws independent calls with replacement from **its own pool**.
+- The truth is defined as the number of idea types that either pool can produce, that is, "the number of ideas that either mechanism can produce".
+- IPW with the true π = 1 − (1−pA)\^nA (1−pB)\^nB gives 0.86–1.08 for every design and budget. This shows that the evaluation world and the code are both correct.
+- The overshoot caused by the earlier sampling without replacement is gone.
 
-## 2. list B 的设计（Qwen3-4B）
+## 2. Design of list B (Qwen3-4B)
 
-每题共 2 万次调用：默认 8,000 次，随机领域、角色提示、Qwen2.5-3B 各 4,000 次，四个池一起聚类。
+Each question has 20,000 calls in total: 8,000 default, and 4,000 each for random domain, persona prompt and Qwen2.5-3B. The four pools are clustered together.
 
-**重合比**
+**Overlap ratio**
 
-重合比 = N Σ πA πB / (Σ πA Σ πB)，πX 是该预算下想法被 list X 抓到的概率。
+Overlap ratio = N Σ πA πB / (Σ πA Σ πB), where πX is the probability that list X captures an idea at that budget.
 
-- 1 表示两张 list 独立；
-- 大于 1 时 Chapman 偏低；
-- 小于 1 时 Chapman 偏高；
-- Chapman ≈ 真值 / 重合比。
+- 1 means the two lists are independent;
+- above 1, Chapman is low;
+- below 1, Chapman is high;
+- Chapman ≈ truth / overlap ratio.
 
-**Q1（LLM 的用途），阈值 0.08**
+**Q1 (uses of an LLM), threshold 0.08**
 
-| 设计 | 并集类数 | 只有一边能产生 | 重合比 B=200 → 3200 | Chapman B=200 → 800 → 3200 | IPW（3 个 Z） |
-|---|---|---|---|---|---|
-| i.i.d.（两张都默认） | 174 | 0% | 4.45 → 1.45 | 0.22 → 0.41 → 0.69 | 0.79 → 0.89 → 0.92 |
-| B = 随机领域 | 1,102 | 99% | 0.52 → 0.14 | 0.88 → 3.21 → 5.87 | 0.65 → 3.65 → 2.04 |
-| B = 角色提示 | 545 | 80% | 5.51 → 1.36 | 0.18 → 0.38 → 0.73 | 2.11 → 5.09 → 3.21 |
+| Design | Union types | Only one side can produce | Overlap ratio B=200 → 3200 | Chapman B=200 → 800 → 3200 | IPW (3 Z) |
+|----|----|----|----|----|----|
+| i.i.d. (both default) | 174 | 0% | 4.45 → 1.45 | 0.22 → 0.41 → 0.69 | 0.79 → 0.89 → 0.92 |
+| B = random domain | 1,102 | 99% | 0.52 → 0.14 | 0.88 → 3.21 → 5.87 | 0.65 → 3.65 → 2.04 |
+| B = persona prompt | 545 | 80% | 5.51 → 1.36 | 0.18 → 0.38 → 0.73 | 2.11 → 5.09 → 3.21 |
 | B = Qwen2.5-3B | 2,069 | 98% | 0.60 → 0.33 | 0.60 → 1.86 → 2.85 | 0.65 → 5.18 → 7.44 |
-| A 领域，B 角色 | 1,364 | 96% | 1.03 → 0.29 | 0.70 → 1.59 → 3.36 | 1.82 → 3.95 → 14.45 |
-| 两张都随机领域 | 941 | 0% | 3.51 → 1.21 | 0.28 → 0.52 → 0.83 | 0.45 → 0.65 → 0.88 |
-| 两张都角色提示 | 479 | 0% | 4.16 → 1.23 | 0.24 → 0.49 → 0.82 | 0.41 → 0.66 → 0.87 |
-| 两张都 Qwen2.5-3B | 1,932 | 0% | 3.11 → 1.18 | 0.30 → 0.55 → 0.84 | 1.20 → 1.08 → 0.93 |
+| A domain, B persona | 1,364 | 96% | 1.03 → 0.29 | 0.70 → 1.59 → 3.36 | 1.82 → 3.95 → 14.45 |
+| Both random domain | 941 | 0% | 3.51 → 1.21 | 0.28 → 0.52 → 0.83 | 0.45 → 0.65 → 0.88 |
+| Both persona prompt | 479 | 0% | 4.16 → 1.23 | 0.24 → 0.49 → 0.82 | 0.41 → 0.66 → 0.87 |
+| Both Qwen2.5-3B | 1,932 | 0% | 3.11 → 1.18 | 0.30 → 0.55 → 0.84 | 1.20 → 1.08 → 0.93 |
 
-**Q2（推理为什么失败），阈值 0.08**
+**Q2 (why reasoning fails), threshold 0.08**
 
-| 设计 | 并集类数 | 只有一边能产生 | 重合比 B=200 → 3200 | Chapman B=200 → 800 → 3200 | IPW（3 个 Z） |
-|---|---|---|---|---|---|
+| Design | Union types | Only one side can produce | Overlap ratio B=200 → 3200 | Chapman B=200 → 800 → 3200 | IPW (3 Z) |
+|----|----|----|----|----|----|
 | i.i.d. | 861 | 0% | 7.21 → 1.50 | 0.13 → 0.35 → 0.66 | 0.86 → 0.93 → 0.89 |
-| B = 随机领域 | 2,490 | 90% | 4.47 → 0.74 | 0.20 → 0.58 → 1.31 | 0.81 → 11.0 → 17.7 |
-| B = 角色提示 | 1,135 | 65% | 8.32 → 1.54 | 0.11 → 0.31 → 0.65 | 0.66 → 1.44 → 1.80 |
+| B = random domain | 2,490 | 90% | 4.47 → 0.74 | 0.20 → 0.58 → 1.31 | 0.81 → 11.0 → 17.7 |
+| B = persona prompt | 1,135 | 65% | 8.32 → 1.54 | 0.11 → 0.31 → 0.65 | 0.66 → 1.44 → 1.80 |
 | B = Qwen2.5-3B | 3,371 | 94% | 1.81 → 0.56 | 0.45 → 0.90 → 1.79 | 0.39 → 1.05 → 3.36 |
-| 两张都随机领域 | 1,872 | 0% | 2.77 → 1.18 | 0.33 → 0.58 → 0.84 | 1.03 → 0.81 → 0.92 |
-| 两张都角色提示 | 666 | 0% | 4.65 → 1.23 | 0.22 → 0.49 → 0.81 | 1.36 → 1.00 → 0.92 |
+| Both random domain | 1,872 | 0% | 2.77 → 1.18 | 0.33 → 0.58 → 0.84 | 1.03 → 0.81 → 0.92 |
+| Both persona prompt | 666 | 0% | 4.65 → 1.23 | 0.22 → 0.49 → 0.81 | 1.36 → 1.00 → 0.92 |
 
-阈值 0.12 的结果方向相同。完整曲线见 `figures/mech_flatness_*.png`、`figures/mech_chapman.png` 和 `figures/mech_dependence.png`。
+Results at threshold 0.12 point the same way. The full curves are in `figures/mech_flatness_*.png`, `figures/mech_chapman.png` and `figures/mech_dependence.png`.
 
-**事先定的选择规则不够用。** 原规则是选重合比最接近 1 的机制，重合比按单次调用的频率 p 计算。但这种重合比只描述极小预算下的情况。重合比本身随预算变化：跨机制设计在小预算时接近 1，预算一大就远小于 1。
+**The selection rule fixed in advance is not enough.** The original rule picks the mechanism whose overlap ratio is closest to 1, with the ratio computed from the per-call frequency p. But this ratio only describes very small budgets. The overlap ratio itself changes with budget: cross-mechanism designs are close to 1 at small budgets and far below 1 once the budget is large.
 
-## 3. 为什么跨机制失败：positivity
+## 3. Why cross-mechanism designs fail: positivity
 
-- 随机领域或另一个模型产生的想法，大多是默认提示**根本不会**产生的，反过来也一样。
-- 这些想法永远不可能被两张 list 同时抓到（模式 "11"），所以 q12 / (q1 q2) 对它们没有定义。任何 Z 都救不了。
-- 用 oracle Z 检验了这一点：Z 等于每类想法在两张 list 各自的真实频率，这只是上限检验，用了池子计数。
-  - 跨机制设计在 B = 3200 时仍是 1.2–1.8 倍，B = 800 时 0.9–2.2 倍。
-  - 同机制设计在 B = 800 时中位数 1.08–1.31，B = 3200 时 1.02–1.03。
-- 这和之前不放回抽样的问题本质相同：只要有一部分想法进不了 "11"，两张 list 就形成负依赖，Chapman 和 IPW 都会偏高。
+- Most ideas that the random-domain prompt or another model produces are ideas the default prompt **never** produces, and the reverse also holds.
+- Both lists can never capture these ideas together (pattern "11"), so q12 / (q1 q2) is undefined for them. No Z can fix this.
+- This was checked with an oracle Z: Z equals the true frequency of each idea type in each of the two lists. This is only a ceiling check, since it uses pool counts.
+  - Cross-mechanism designs are still 1.2–1.8x at B = 3200, and 0.9–2.2x at B = 800.
+  - Same-mechanism designs have medians of 1.08–1.31 at B = 800 and 1.02–1.03 at B = 3200.
+- This is at heart the same problem as the earlier sampling without replacement: as long as some ideas cannot enter "11", the two lists become negatively dependent, and both Chapman and IPW are biased high.
 
 ## 4. Z
 
-**每个 Z 对 log 频率的交叉验证 R²**
+**Cross-validated R² of each Z for log frequency**
 
-| 池 | 核心句概率 | 规范句概率（新） | 众数相似度 | 自身提示下的规范句概率（新） | 合用 |
-|---|---|---|---|---|---|
-| Q1 默认池 | 0.20–0.23 | 0.17–0.22 | 0.13–0.21 | 同规范句概率 | 0.35–0.38 |
-| Q1 随机领域池 | 0.08–0.11 | 0.11–0.16 | 0.00 | 0.11–0.17 | 0.20–0.28 |
-| Q2 默认池 | 0.17–0.23 | 0.19–0.27 | 0.10–0.12 | 同规范句概率 | 0.31–0.39 |
-| Q2 随机领域池 | 0.11–0.21 | 0.16–0.26 | 0.04–0.08 | 0.19–0.31 | 0.26–0.41 |
+| Pool | Core-sentence log-prob | Canonical-sentence log-prob (new) | Mode similarity | Canonical-sentence log-prob under own prompt (new) | Combined |
+|----|----|----|----|----|----|
+| Q1 default pool | 0.20–0.23 | 0.17–0.22 | 0.13–0.21 | Same as canonical-sentence log-prob | 0.35–0.38 |
+| Q1 random-domain pool | 0.08–0.11 | 0.11–0.16 | 0.00 | 0.11–0.17 | 0.20–0.28 |
+| Q2 default pool | 0.17–0.23 | 0.19–0.27 | 0.10–0.12 | Same as canonical-sentence log-prob | 0.31–0.39 |
+| Q2 random-domain pool | 0.11–0.21 | 0.16–0.26 | 0.04–0.08 | 0.19–0.31 | 0.26–0.41 |
 
-自身提示下的规范句概率，用的是领域池或角色池里每条想法自己的提示（领域、角色）。默认池没有单独的提示，所以和规范句概率相同。
+The canonical-sentence log-prob under own prompt uses each idea's own prompt (domain or persona) in the domain pool or persona pool. The default pool has no separate prompt, so there it equals the canonical-sentence log-prob.
 
-- **三个 Z 合用的 IPW。** i.i.d. 和同池设计下，B ≥ 400 时中位数多在 0.6–1.0，比 Chapman 好。但 B ≤ 400 时第 90 百分位常有 2–15 倍（个别到 40 倍），均值有时到 2–5 倍。原因是权重 1/π̂ 爆炸。所以这只是偏差变小，没有变稳定，不能算改进。
-- **机制匹配的 Z。** 在每条想法自己的领域或角色提示下，给规范句打 log-prob。这是按道理事先定的，不是为了让曲线变平而挑的。结果它几乎等于原来的规范句概率：
-  - Q1 两张都随机领域：0.36 / 0.59 / 0.85（B = 200 / 800 / 3200），原来是 0.35 / 0.59 / 0.84。
-  - Q2 两张都随机领域：0.53 / 0.82 / 0.92，原来是 0.50 / 0.73 / 0.90。
-  - 见 `figures/ownz.png`。
-- **30 个领域的平均概率（仅 Q1 领域池）：** 在每条想法的规范句上，对 30 个领域各打一次分再取平均，不依赖这条想法实际来自哪个领域。结果同样没有改进：领域池 R² 为 0.16（阈值 0.12）和 0.12（阈值 0.08），规范句概率是 0.16 和 0.11；两张都随机领域时，B = 200 / 800 / 3200 的估计 / 真值是 0.36 / 0.59 / 0.84，和规范句概率完全一样（阈值 0.08：0.33 / 0.58 / 0.86，规范句概率为 0.31 / 0.59 / 0.86）。
+- **IPW with the three Z combined.** In the i.i.d. and same-pool designs, the median at B ≥ 400 is mostly 0.6–1.0, better than Chapman. But at B ≤ 400 the 90th percentile is often 2–15x (in a few cases up to 40x), and the mean sometimes reaches 2–5x. The cause is that the weights 1/π̂ explode. So the bias only shrinks and the estimate does not become stable. This does not count as an improvement.
+- **Mechanism-matched Z.** The canonical sentence gets a log-prob score under each idea's own domain or persona prompt. This choice was fixed in advance on principle, not picked to make the curves flat. It turns out almost the same as the original canonical-sentence log-prob:
+  - Q1, both random domain: 0.36 / 0.59 / 0.85 (B = 200 / 800 / 3200), against 0.35 / 0.59 / 0.84 originally.
+  - Q2, both random domain: 0.53 / 0.82 / 0.92, against 0.50 / 0.73 / 0.90 originally.
+  - See `figures/ownz.png`.
+- **Average probability over 30 domains (Q1 domain pool only):** each idea's canonical sentence is scored once under each of the 30 domains, and the scores are averaged. This does not depend on which domain the idea actually came from. It gives no improvement either: the R² on the domain pool is 0.16 (threshold 0.12) and 0.12 (threshold 0.08), against 0.16 and 0.11 for the canonical-sentence log-prob. With both lists on random domain, estimate / truth at B = 200 / 800 / 3200 is 0.36 / 0.59 / 0.84, exactly the same as the canonical-sentence log-prob (threshold 0.08: 0.33 / 0.58 / 0.86, against 0.31 / 0.59 / 0.86 for the canonical-sentence log-prob).
 
-## 4.1 更正：Z 泄露了捕获次数，cross-fitting 不是原因（补充）
+## 4.1 Correction: Z leaked the capture count; cross-fitting is not the cause (addendum)
 
-**cross-fitting。** 之前的 IPW 没有做 cross-fitting：softmax 在同一批被看到的类上拟合，又在同一批类上算 π̂（cvsel 的 5 折只用来选模型）。补做了 5 折 cross-fitting（按捕获模式分层，每类的 π̂ 来自没见过它的模型）。结果几乎不变：单个 Z 在 B ≥ 400 时差别 ≤ 0.03；三个 Z 合用时，B ≤ 200 的中位数略高、波动略大。所以问题不在 cross-fitting。
+**Cross-fitting.** The earlier IPW did not use cross-fitting: the softmax was fit on the same set of seen types on which π̂ was then computed (the 5 folds in cvsel were used only for model selection). Adding 5-fold cross-fitting (stratified by capture pattern, so each type's π̂ comes from a model that never saw it) barely changes the results. For single Z, the difference at B ≥ 400 is ≤ 0.03. With the three Z combined, the median at B ≤ 200 is slightly higher and the spread slightly larger. So the problem is not cross-fitting.
 
-**真正的问题：Z 用的是这次 sub-run 里抓到的全部条目。**
-- 核心句概率、规范句概率（包括自身提示下和 30 领域平均）是对一个类所有被抓到的条目取 log-mean-exp。
-- 条目越多，log-mean-exp 越接近其中的最大值，所以被抓次数越多的类 Z 越高。被两张 list 都抓到的类（11）条目更多，Z 被机械地抬高。
-- 实测：规范句概率的 log-mean-exp 比「随机取一个条目」的值，在 11 的类上高 9–19（log-prob 之和的单位），只被一张 list 抓到的类上只高 0.4–2。
-- 这等于把捕获次数偷偷放进了 Z，违反「Z 不随捕获模式变化」的前提。
+**The real problem: Z uses all items captured in that sub-run.** - The core-sentence log-prob and canonical-sentence log-prob (including the own-prompt and 30-domain-average versions) take a log-mean-exp over all captured items of a type. - The more items, the closer the log-mean-exp gets to their maximum, so types captured more often get a higher Z. Types captured by both lists (11) have more items, so their Z is mechanically raised. - Measured: the log-mean-exp of the canonical-sentence log-prob exceeds the value from "one random item" by 9–19 (in units of summed log-prob) on 11 types, and by only 0.4–2 on types captured by one list only. - This amounts to sneaking the capture count into Z, which violates the premise that "Z does not vary with the capture pattern".
 
-**改用每类随机取一个条目算 Z**（这时 Z 的分布与被抓几次无关）后：
+**After switching to one random item per type to compute Z** (so the distribution of Z does not depend on how many times a type was captured):
 
-| 阈值 0.08，B = 200 / 800 / 3200 | Chapman | 规范句，全部条目 | 规范句，一个条目 | 三个 Z，全部条目 | 三个 Z，一个条目 |
-|---|---|---|---|---|---|
+| Threshold 0.08, B = 200 / 800 / 3200 | Chapman | Canonical, all items | Canonical, one item | Three Z, all items | Three Z, one item |
+|----|----|----|----|----|----|
 | Q1 i.i.d. | 0.22 / 0.41 / 0.69 | 0.27 / 0.47 / 0.73 | 0.23 / 0.42 / 0.69 | 0.85 / 0.93 / 0.82 | 0.45 / 0.52 / 0.72 |
-| Q1 两张都随机领域 | 0.28 / 0.54 / 0.82 | 0.32 / 0.60 / 0.84 | 0.29 / 0.54 / 0.82 | 0.46 / 0.67 / 0.87 | 0.34 / 0.56 / 0.83 |
+| Q1 both random domain | 0.28 / 0.54 / 0.82 | 0.32 / 0.60 / 0.84 | 0.29 / 0.54 / 0.82 | 0.46 / 0.67 / 0.87 | 0.34 / 0.56 / 0.83 |
 | Q2 i.i.d. | 0.14 / 0.36 / 0.65 | 0.22 / 0.50 / 0.73 | 0.15 / 0.37 / 0.66 | 1.55 / 0.97 / 0.85 | 0.31 / 0.46 / 0.72 |
-| Q2 两张都随机领域 | 0.35 / 0.56 / 0.85 | 0.62 / 0.71 / 0.90 | 0.47 / 0.59 / 0.86 | 1.24 / 0.82 / 0.94 | 0.57 / 0.64 / 0.87 |
+| Q2 both random domain | 0.35 / 0.56 / 0.85 | 0.62 / 0.71 / 0.90 | 0.47 / 0.59 / 0.86 | 1.24 / 0.82 / 0.94 | 0.57 / 0.64 / 0.87 |
 
-- 规范句概率去掉泄露后和 Chapman 几乎一样。三个 Z 合用仍比 Chapman 高一点，来自众数相似度和核心句概率剩下的少量真实信息（众数相似度取算术平均，用全部条目和用一个条目结果相同，没有泄露），而且不再爆炸：Q2 在 B = 200 时，第 90 百分位从 6–23 倍降到 0.6–1.7 倍。
-- 第 4 节 R² 表也被同样的泄露抬高了。对池子里的计数重算，每类只用一个条目：规范句概率 R² 为 −0.06 到 0.03；核心句概率在 Q1 默认池为 0.12–0.13，其他池 0.01–0.05。
-- 不受影响的结果：真实 π 的 IPW、oracle Z（每类固定的值）、list 设计和 positivity 的结论、重合比的分析。
-- 以后的 Z 必须用每类固定数量的条目算（例如随机一个），或者完全不依赖被抓到的条目。
+- With the leak removed, the canonical-sentence log-prob is almost the same as Chapman. The three Z combined are still a little above Chapman. This comes from the small amount of real information left in mode similarity and the core-sentence log-prob (mode similarity uses an arithmetic mean and gives the same result with all items or one item, so it does not leak). They also no longer explode: for Q2 at B = 200, the 90th percentile drops from 6–23x to 0.6–1.7x.
+- The same leak also inflated the R² table in section 4. Recomputed against the pool counts with only one item per type, the R² of the canonical-sentence log-prob is −0.06 to 0.03. The core-sentence log-prob gives 0.12–0.13 on the Q1 default pool and 0.01–0.05 on the other pools.
+- Results not affected: IPW with the true π, the oracle Z (a fixed value per type), the conclusions on list design and positivity, and the overlap-ratio analysis.
+- Future Z must be computed from a fixed number of items per type (for example, one at random), or must not depend on the captured items at all.
 
-脚本 `scripts/diagnose_crossfit.py`，结果 `data/qwen_mech/diagnose_crossfit_{q1,q2}.json`。
+Script: `scripts/diagnose_crossfit.py`; results: `data/qwen_mech/diagnose_crossfit_{q1,q2}.json`.
 
-## 5. GPT-6.2-sol 验证
+## 5. GPT-6.2-sol validation
 
-- 设置：Q1，effort high，每次 20 条；默认 200 次，随机领域 200 次。共 $2.55，在 $5 上限内。
-- sub-run 从各自 200 次调用的池里有放回地抽。真实 π 的 IPW 全部为 1.00，代码正确。
-- 结果见 `figures/gpt_mech.png`。
+- Setup: Q1, effort high, 20 items per call; 200 default calls and 200 random-domain calls. Total \$2.55, within the \$5 cap.
+- Sub-runs draw with replacement from each list's own 200-call pool. IPW with the true π is 1.00 throughout, so the code is correct.
+- Results are in `figures/gpt_mech.png`.
 
-| 设计（阈值 0.12） | 真值类数 | 重合比 | Chapman，每张 list 5 → 20 → 80 次调用 | IPW（Z = 列表位置） |
-|---|---|---|---|---|
+| Design (threshold 0.12) | True types | Overlap ratio | Chapman, 5 → 20 → 80 calls per list | IPW (Z = list position) |
+|----|----|----|----|----|
 | i.i.d. | 1,155 | 3.64 → 1.22 | 0.28 → 0.51 → 0.82 | 0.33 → 0.54 → 0.83 |
-| 默认对随机领域 | 3,934 | 0.52 → 0.20 | 1.08 → 2.61 → 4.72 | 2.06 → 3.09 → 4.89 |
-| 两张都随机领域 | 2,880 | 1.44 → 1.12 | 1.16 → 0.81 → 0.88 | 1.19 → 0.84 → 0.89 |
+| Default vs random domain | 3,934 | 0.52 → 0.20 | 1.08 → 2.61 → 4.72 | 2.06 → 3.09 → 4.89 |
+| Both random domain | 2,880 | 1.44 → 1.12 | 1.16 → 0.81 → 0.88 | 1.19 → 0.84 → 0.89 |
 
-- **与 Qwen 一致的部分。** 跨机制失败；i.i.d. 偏低；列表位置几乎没有额外信息，结果和 Chapman 几乎重合。
-- **两张都随机领域：看起来好，但偏乐观。**
-  - 领域池里 78–89% 的想法只出现在一次调用中，这个 200 次调用的"世界"表达不出长尾。
-  - 把池子缩小再验证（每张 list 10 次调用）：池子取 50、100、200 次调用，重合比依次是 1.08、1.19、1.39（阈值 0.12）。池子越大，依赖越强。
-  - 所以真实世界里这个设计的 Chapman 会比 0.8–0.9 低。
-- **真实的一点。** 同样 200 次调用的池子，领域池里出现最频繁的想法只占 5–7% 的调用，默认池是 28–71%。也就是说，随机领域去掉了"几乎每次都出现"的那批想法，减少了一部分依赖。
+- **Where it agrees with Qwen.** Cross-mechanism designs fail; i.i.d. is low; list position carries almost no extra information, and its results nearly coincide with Chapman.
+- **Both random domain: looks good, but is optimistic.**
+  - In the domain pool, 78–89% of ideas appear in only one call. This 200-call "world" cannot express the long tail.
+  - A check with smaller pools (10 calls per list): with pools of 50, 100 and 200 calls, the overlap ratio is 1.08, 1.19 and 1.39 (threshold 0.12). The larger the pool, the stronger the dependence.
+  - So in the real world, Chapman for this design would be below 0.8–0.9.
+- **What is real.** With the same 200-call pools, the most frequent idea in the domain pool appears in only 5–7% of calls, against 28–71% in the default pool. In other words, the random domain removes the ideas that "appear almost every time" and so removes part of the dependence.
 
-## 6. 下一步建议
+## 6. Suggested next steps
 
-**(1) 停止改 list 的产生机制。** 两张 list 都用同一机制（i.i.d. 或同池）是唯一满足 positivity 的设计。剩下的问题全是异质性，只能靠 Z 或建模解决。
+**(1) Stop changing the mechanism that produces the lists.** Using the same mechanism for both lists (i.i.d. or the same pool) is the only design that satisfies positivity. The remaining problem is entirely heterogeneity, which only Z or modeling can address.
 
-**(2) 重新考虑估计目标（最重要）。** 我们的真值是一个 4,000–8,000 次调用的池子里出现过的想法数，其中很多想法单次调用概率远小于 1/B。
+**(2) Reconsider the estimation target (most important).** Our truth is the number of ideas that appear in a pool of 4,000–8,000 calls, and many of these ideas have a per-call probability far below 1/B.
 
-- 没有强协变量时，从 B 次调用外推未见物种数，可靠范围大约只到 B 的 log B 倍（Orlitsky、Suresh、Wu 2016，PNAS）。所以要求从 B = 100–200 起曲线就平，信息上本来就做不到。
-- 可行的替代目标有两个：
-  - 每次调用概率 ≥ τ 的想法数（例如 τ = 1/1000）；
-  - 再抽 t 倍预算会新出现多少想法（t ≤ log B）。
-- 这两个都能在当前数据上直接检验平坦度。
-
-**(3) 如果一定要估总数，用 K > 2 张 list。**
+- Without strong covariates, extrapolating the number of unseen species from B calls is reliable only up to about log B times B (Orlitsky, Suresh, Wu 2016, PNAS). So asking for flat curves from B = 100–200 on is impossible on information grounds.
+- There are two feasible alternative targets:
+  - the number of ideas with per-call probability ≥ τ (for example, τ = 1/1000);
+  - how many new ideas would appear if another t times the budget were drawn (t ≤ log B).
+- Flatness can be checked directly on the current data for both.
 
-- 把预算分成 K = 5–10 张同机制的 list，用 Huggins–Alho 条件似然把 Z 作协变量，加一个残余异质性项（Mh 型）。
-- 再拿 Chao 下界、jackknife 和 KnowSum 作对照。
-- 多张 list 的捕获次数分布本身含有异质性的信息，这是两张 list 给不了的；IPW 的直觉（按 1/π 加权）不变。
-
-**(4) Z 方向的余地不大。** 已试过的 Z：
-
-- log-prob：核心句、规范句、自身提示下、30 领域平均；
-- 众数相似度、自评概率、多选偏好、4 个打分。
-
-最好的合用 R² 约 0.4；oracle Z 即使完全精确，小预算时也不稳定。若继续，可以先用 oracle 模拟估一下：要让平坦度达到某个标准，R² 至少要多少。再决定值不值得找新的 Z。
-
-**费用。** GPT 只花了 $2.55，其余全部在本地 GPU 上完成，一次只跑一个任务。没有租用 Colab 或高端算力。
-
-## 7. 多张 list 的检验（Dulce Rubio & Kennedy 识别，补充）
-
-方法的数学推导见 `docs/multilist_method.md`（英文），脚本是 `scripts/diagnose_multilist.py`，图是 `figures/multilist_{N,D}_thr{08,12}.png`。
-
-**做法。**
-- 同一批 B 次调用切成 K 张可互换的 list，K = 2、4、10、20 和 B（每张 list 一次调用）。
-- 识别假设：两张 list 只在「被其余 list 都漏掉的类」里，给定 X 时独立。
-- 按可互换性对所有 list 对取平均：未见类的 odds 是 ((K−1)/(2K))·q_(1)² / q_(2)，其中 q_(r) 是被看到的类里恰好被 r 张 list 抓到的比例。
-- N̂ = Σ_obs (1 + odds)。不带 X 时这就是 Chao（1987）；K = 2 时就是我们原来的两张 list 估计量。
-- J = 3 是三张 list 无最高阶交互的版本。X 取每类随机一个条目算出的核心句概率和众数相似度，不会泄露捕获次数。
-
-**N 的结果**（阈值 0.08，估计 / 真值的中位数，B = 200 / 800 / 3200；J = 3 后面括号里是 B = 200 时的第 90 百分位）：
-
-| 池 | Chapman | J=2，10 张，无 X | J=2，10 张，有 X | J=3，10 张，无 X |
-|---|---|---|---|---|
-| Q1 默认 | 0.21 / 0.41 / 0.69 | 0.36 / 0.57 / 0.87 | 0.66 / 0.73 / 0.97 | 0.86 / 0.93 / 1.07（9.6） |
-| Q1 随机领域 | 0.29 / 0.54 / 0.82 | 0.42 / 0.69 / 0.92 | 0.51 / 0.73 / 0.93 | 1.14 / 1.06 / 1.02（3.3） |
-| Q1 角色 | 0.24 / 0.47 / 0.81 | 0.38 / 0.70 / 0.94 | 0.46 / 0.75 / 0.95 | 1.00 / 1.20 / 1.05（2.8） |
-| Q2 默认 | 0.14 / 0.37 / 0.66 | 0.28 / 0.54 / 0.84 | 0.43 / 0.64 / 0.86 | 1.14 / 0.97 / 1.13（9.6） |
-| Q2 随机领域 | 0.34 / 0.56 / 0.84 | 0.47 / 0.70 / 0.95 | 0.58 / 0.76 / 0.95 | 1.38 / 1.31 / 1.04（4.1） |
-| Q2 角色 | 0.22 / 0.48 / 0.82 | 0.42 / 0.69 / 0.95 | 0.60 / 0.74 / 0.97 | 1.16 / 1.25 / 1.08（8.4） |
-
-- **多张 list 的 J = 2 在每个预算下都比 Chapman 高 0.1–0.2，但仍偏低。** 它的期望计数版本（不含抽样噪声）和中位数几乎相同，所以偏低完全是偏差，这正是理论上的下界（Cauchy–Schwarz）。
-- **K 从 2 增到 10 改进最大，再增到 B 几乎不变。** 这和理论一致：条件「被其余 list 漏掉」去掉的是头部，K 再大也去不掉稀有类之间的异质性。
-- **干净的 X 有小幅帮助，**主要在默认池。
-- **J = 3 在 B ≥ 800 时接近 1，但会高估 10–30%，B ≤ 400 时很不稳定。** 带 X 的 J = 3 会爆炸。事后补的混合版本（带 X 的 J = 2 乘上不带 X 的三阶修正）更差，不建议用。
-- **诊断。** 让 J = 2 精确所需的 δ（被其余 list 漏掉的类里两张 list 的 log OR），和可观测的替代值（被恰好一张其他 list 抓到的类里的 log OR）数量级相同，但并不相等。小预算的 Q1 默认池里替代值偏小（B = 200：1.13 对 1.65）；大预算时偏大（Q2 随机领域，B = 800：0.80 对 0.50）。所以 J = 3 既不是上界也不是下界，δ 怎么定仍未解决。
-
-**以预算为参照的目标 D(tB)**（t·B 次调用期望能得到的不同想法数，J = 2，无 X，B = 200 / 800 / 3200）：
-
-| 池 | D(2B)，2 张 | D(2B)，10 张 | D(4B)，2 张 | D(4B)，10 张 |
-|---|---|---|---|---|
-| Q1 默认 | 0.82 / 0.84 / 0.88 | 1.01 / 1.01 / 1.03 | 0.61 / 0.66 / 0.76 | 0.93 / 0.89 / 0.95 |
-| Q1 随机领域 | 0.94 / 0.91 / 0.91 | 1.01 / 1.00 / 0.99 | 0.76 / 0.75 / 0.84 | 0.93 / 0.90 / 0.94 |
-| Q1 角色 | 0.90 / 0.85 / 0.91 | 1.05 / 1.02 / 1.00 | 0.67 / 0.66 / 0.83 | 0.94 / 0.93 / 0.96 |
-| Q2 默认 | 0.87 / 0.89 / 0.88 | 1.06 / 1.03 / 1.01 | 0.62 / 0.70 / 0.74 | 0.96 / 0.92 / 0.94 |
-| Q2 随机领域 | 0.97 / 0.94 / 0.93 | 1.00 / 0.99 / 1.00 | 0.88 / 0.80 / 0.86 | 0.96 / 0.93 / 0.97 |
-| Q2 角色 | 0.89 / 0.88 / 0.92 | 1.05 / 1.02 / 1.01 | 0.67 / 0.70 / 0.84 | 1.01 / 0.94 / 0.97 |
-
-- **用 10 张 list 时，D(2B) 从 B = 100 起就在 0.99–1.07，曲线平坦。** B = 200 时第 10–90 百分位在 0.85–1.24 之间，B = 3200 时在 0.93–1.13 之间。
-- **D(4B) 在 0.89–1.01，略偏低。**
-- **两张 list 时，D(2B) 只有 0.82–0.97，D(4B) 只有 0.61–0.88。** 之前我推导「两张 list 外推一倍几乎无偏」是错的：那个推导假设每类被抓到的概率很小，而头部的类几乎一定被抓到，近似不成立。
-- **KnowSum 估的是再抽 10 倍调用会看到的类数，不是 N。** 它在 B ≥ 800 时接近 1，只是因为 10B 恰好接近池子大小，不能直接和 N 比。
-
-**结论。**
-- 用 ≥ 10 张同机制 list、t ≤ 2（最多 4）的 D(tB)，是能用 CRC 估计、并且从小预算起就通过平坦度检验的目标。
-- 对 N 本身，多张 list 的 J = 2 给出一个可靠的下界，比两张 list 的 Chapman 好得多；点估计仍取决于 δ。
-
-### 7.1 外推和 KnowSum 的对比（补充）
-
-KnowSum 是你原来的基线：观测数加上平滑 Good–Toulmin（SGT，二项平滑，k = 8）估计的「再抽 (t − 1)·B 次会新出现的类数」，正好是对 D(tB) 的估计。它默认的 t = 10 额外倍数，对应 D(11B)。下表是阈值 0.08，B = 200 / 800 / 3200 时的中位数（估计 / 真值）；括号里是 B = 200 时的第 10–90 百分位。
-
-| 池 | D(2B)：10 张 list / KnowSum | D(4B)：10 张 list / KnowSum | D(11B)：10 张 list / KnowSum |
-|---|---|---|---|
-| Q1 默认 | 1.01 / 1.01 / 1.03；0.96 / 1.00 / 1.00 | 0.93 / 0.89 / 0.95；1.02 / 1.04 / 0.98 | 0.66 / 0.68 / 0.87（0.45–1.15）；1.08 / 1.12 / 0.99（−0.67–1.90） |
-| Q1 随机领域 | 1.01 / 1.00 / 0.99；1.01 / 1.00 / 0.98 | 0.93 / 0.90 / 0.94；0.98 / 0.99 / 0.99 | 0.67 / 0.73 / 0.92（0.53–0.83）；0.83 / 0.97 / 1.00（0.54–1.12） |
-| Q2 默认 | 1.06 / 1.03 / 1.01；1.02 / 1.00 / 0.99 | 0.96 / 0.92 / 0.94；0.92 / 0.96 / 0.99 | 0.65 / 0.68 / 0.85（0.47–1.24）；0.71 / 0.82 / 1.07（0.40–1.18） |
-| Q2 随机领域 | 1.00 / 0.99 / 1.00；0.99 / 0.99 / 0.99 | 0.96 / 0.93 / 0.97；0.96 / 0.98 / 0.98 | 0.79 / 0.76 / 0.95（0.61–0.92）；0.76 / 0.99 / 0.99（0.62–0.86） |
-
-- **t = 2：** 10 张 list 的 S-DRK、KnowSum 和不平滑的 Good–Toulmin 都在 0.96–1.07，基本无偏，波动也相近。两张 list 只有 0.82–0.98。
-- **t = 4：** KnowSum 的中位数略好（0.92–1.04，S-DRK 是 0.89–1.01），但在头部很重的默认池里波动大得多。例如 Q1 默认、B = 200 时，KnowSum 的第 10–90 百分位是 0.15–1.50，S-DRK 是 0.68–1.33。
-- **t = 11（KnowSum 的默认时长）：** S-DRK 稳定但偏低（0.56–0.95），因为它用「Chao 下界 + 同质外推」，最终会饱和到 N 的下界。KnowSum 的中位数更接近 1（0.71–1.12），但小预算时极不稳定，第 10 百分位甚至是负数。在完整池子上（第 8 节），Qwen3-4B 默认池、Q1、阈值 0.08 时，KnowSum 给出 D(11M) = 157，比已经看到的 174 类还少。
-- **结论：** 外推不超过 2 倍时，三种方法一致，可以放心用。4 倍时二者各有偏差或波动。到 10 倍时，S-DRK 给的是稳定的下界，KnowSum 给的是噪声很大的点估计，二者都不可靠。这和 SGT 的理论一致：可靠的外推倍数大约只到 log n。
-
-### 7.2 用 GPT-6.2-sol 数据检验外推（补充）
-
-脚本 `scripts/diagnose_gpt_extrap.py`，结果 `data/gpt_mech/extrap_check.json`，图 `figures/gpt_extrap.png`。
-
-**做法。**
-- 两个池子都是 GPT-6.2-sol 在 Q1 上的输出：默认提示 200 次调用、随机领域 200 次调用，每次 20 条想法。把每个池子当作真实分布。
-- 每个 sub-run 有放回地抽 B 次调用，B = 10、20、40、80、160，每个预算重复 200 次。
-- 一个类被一次调用抓到，是指该调用的 20 条想法里有一条属于它。p_i = 池子里含有该类的调用比例，真值 D(tB) = Σ [1 − (1 − p_i)^{tB}]。
-- 没有协变量。没有 X 时，增广估计量和 IPW 完全相同。
-
-**结果**（阈值 0.08，B = 20 / 40 / 160 时的中位数；括号里是 B = 160 时的第 10–90 百分位）：
-
-| 池子 | 外推 | 10 张 list | 2 张 list | KnowSum |
-|---|---|---|---|---|
-| 默认（1,797 类） | D(2B) | 1.02 / 1.01 / 1.01 | 0.96 / 0.92 / 0.94 | 1.02 / 1.00 / 1.00 |
-| | D(4B) | 0.97 / 0.95 / 0.97（0.87–1.09） | 0.84 / 0.77 / 0.87 | 1.01 / 0.99 / 0.99（0.73–1.26） |
-| | D(11B) | 0.75 / 0.78 / 0.96（0.85–1.07） | 0.58 / 0.58 / 0.84 | 0.90 / 0.97 / 0.97（0.26–1.74） |
-| 随机领域（3,443 类） | D(2B) | 1.00 / 1.01 / 1.01 | 1.05 / 1.01 / 0.99 | 1.00 / 1.00 / 1.01 |
-| | D(4B) | 1.00 / 1.00 / 1.00（0.88–1.15） | 1.13 / 0.99 / 0.95 | 0.98 / 0.99 / 1.06（0.76–1.36） |
-| | D(11B) | 0.98 / 0.95 / 0.99（0.86–1.18） | 1.36 / 0.93 / 0.94 | 0.81 / 0.97 / 1.15（0.28–2.01） |
-
-- **和 Qwen 的结论一致。**
-  - t = 2：10 张 list、KnowSum 和 Good–Toulmin 都在 1.00–1.02。
-  - t = 4：10 张 list 略偏低（0.94–1.00），但波动更小；KnowSum 中位数在 1 附近，预算越大波动越大。
-  - t = 11：10 张 list 稳定，默认池偏低；KnowSum 中位数接近 1，但 B = 160 时第 10–90 百分位宽到 0.26–1.74。
-  - 5 张、10 张、每次调用一张 list，三者几乎一样；2 张 list 明显更差。
-- **GPT 这个评估世界比 Qwen 宽松。**
-  - 池子只有 200 次调用，所以每个类的 p 至少是 1/200，没有比这更稀有的想法。
-  - 随机领域池里 89% 的类只出现在一次调用里，这些类的 p 几乎都恰好是 1/200，稀有类之间接近同质，这正好满足 Chao 型方法的假设。所以 10 张 list 在随机领域池上外推 11 倍也接近 1。
-  - 真实模型的尾部更长、更不均匀，外推 11 倍的真实表现会比这里差。默认池的稀有类没那么同质，10 张 list 就仍偏低。
-  - B = 10 时（随机领域池），f₂ 经常为 0，结果不稳定，不宜解读。
-
-## 8. 用多张 list 估计总数 N（完整池子，补充）
-
-脚本 `scripts/estimate_total.py`，结果 `data/estimate_total.json`，图 `figures/total_N_growth.png`。这里不再做 sub-run，而是用每个池子的全部调用估计生成机制本身的总类数 N。
-- J = 2（S-DRK，不带 X）：K = 10、20 时对 20 次随机划分取平均；K = M 表示每次调用单独算一张 list，这时它就是 Chao 估计，并附 Chao（1987）的 95% 区间。
-- 带 X 的 J = 2：只对 Qwen 计算，X 取每类随机一个条目。
-- J = 3、单侧敏感性 δ = 1：表示 N 可能比下界高多少。
-- 外推 D(2M)、D(11M)：比较三种方法，即我们的（S-DRK + 同质外推）、Good–Toulmin、KnowSum。
-
-**阈值 0.08**（M 是调用次数；f₁ 占比是只出现在一次调用里的类所占的比例）：
-
-| 例子 | M | 看到 n | f₁ 占比 | N 下界（J = 2，K = M）[95% 区间] | 带 X | J = 3 | δ = 1 | D(2M)：我们 / GT / KnowSum | D(11M)：我们 / KnowSum |
-|---|---|---|---|---|---|---|---|---|---|
-| Qwen3-4B 默认，Q1 | 8,000 | 174 | 40% | 265 [223, 343] | 374 | 279 | 421 | 234 / 220 / 221 | 265 / 157 |
-| Qwen3-4B 随机领域，Q1 | 4,000 | 941 | 53% | 1,714 [1,547, 1,927] | 1,730 | 2,482 | 3,043 | 1,365 / 1,308 / 1,318 | 1,714 / 1,900 |
-| Qwen3-4B 角色，Q1 | 4,000 | 479 | 56% | 1,027 [866, 1,254] | 1,075 | 2,256 | 1,969 | 735 / 728 / 710 | 1,026 / 1,815 |
-| Qwen2.5-3B 默认，Q1 | 4,000 | 1,932 | 73% | 5,747 [5,172, 6,424] | 5,925 | 13,450 | 12,303 | 3,215 / 3,144 / 3,144 | 5,684 / 7,071 |
-| Qwen3-4B 默认，Q2 | 8,000 | 861 | 56% | 1,699 [1,512, 1,940] | 1,969 | 3,021 | 3,139 | 1,286 / 1,232 / 1,246 | 1,698 / 2,198 |
-| Qwen3-4B 随机领域，Q2 | 4,000 | 1,872 | 68% | 4,503 [4,111, 4,964] | 5,049 | 8,001 | 9,024 | 2,966 / 2,936 / 2,921 | 4,491 / 6,422 |
-| Qwen3-4B 角色，Q2 | 4,000 | 666 | 64% | 1,824 [1,527, 2,223] | 2,016 | 6,368 | 3,813 | 1,089 / 1,036 / 1,047 | 1,811 / 2,726 |
-| Qwen2.5-3B 默认，Q2 | 4,000 | 2,728 | 79% | 9,088 [8,284, 10,008] | 12,219 | 17,296 | 20,016 | 4,637 / 4,572 / 4,574 | 8,909 / 9,765 |
-| GPT-6.2-sol 默认，Q1 | 200（4,000 条想法） | 1,797 | 69% | 4,919 [4,429, 5,501] | — | 12,299 | 10,284 | 2,938 / 2,872 / 2,866 | 4,886 / 6,625 |
-| GPT-6.2-sol 随机领域，Q1 | 200（4,000 条想法） | 3,443 | 89% | 20,222 [18,060, 22,703] | — | 65,579 | 49,052 | 6,300 / 6,278 / 6,268 | 17,627 / 16,707 |
-
-阈值 0.12 时，下界依次是：
-- Q1：110、1,069、473、1,727；
-- Q2：610、1,342、475、2,469；
-- GPT：2,470、9,309。
-
-**读法。**
-- **N 只能给下界。** 下界随调用次数一直在涨（见图）。把调用次数从一半加到全部，下界又涨了 30–60%，例如 Qwen3-4B 默认池 Q2 从 1,274 涨到 1,699，GPT 默认池从 3,465 涨到 4,919。所以 N 还远没有被数据「看到」，任何 N 的点估计都依赖对尾部的假设。
-- **上方的不确定性很大。** J = 3 和 δ = 1 给出的是下界的 1.1–3.5 倍。下界的 95% 区间只反映抽样误差，不反映这部分偏差。
-- **K 的选择几乎不影响下界**（K = 10、20、M 相差 ≤ 8%）。带 X 时下界提高 0–35%。
-- **外推到 2 倍预算很稳。** 我们的方法、Good–Toulmin 和 KnowSum 的 D(2M) 在所有例子里相差 1–7%。这是最可靠、最值得报告的量。到 11 倍时，三者开始分歧，而且 KnowSum 在 Qwen3-4B 默认池 Q1 上低于已看到的类数。
-- **比较不同机制。** 同一个问题、同一粒度下，随机领域提示、角色提示和 Qwen2.5-3B 的多样性都远高于 Qwen3-4B 的默认提示（Q1：下界 1,714、1,027、5,747 对 265）。GPT-6.2-sol 一次给 20 条，而且是单独聚类的，不能直接和 Qwen 比；要比较，应该在相同想法数下比 D，并在同一次聚类里做。这里也没有判断想法的质量，多样性高不等于想法好。
-
-## 9. 两个模型的想法重合（Q1，补充）
-
-方法见 `docs/overlap_target.md`，脚本 `scripts/diagnose_overlap.py`，结果 `data/overlap_check_{gpt,qwen}.json`，图 `figures/overlap_cap.png`、`figures/overlap_J.png`。
+**(3) If the total must be estimated, use K \> 2 lists.**
 
-**目标参数。** 两个模型各做 tB 次调用时，期望有多少想法两者都会产生：θ∩_t = Σ h^m h^n，其中 h = 1 − (1 − p)^{tB}。由它导出：
-- J_t = θ∩_t / θ∪_t：Jaccard 重合；
-- C_{n|m,t} = θ∩_t / θ^m_t：m 的想法中 n 也会产生的比例。
+- Split the budget into K = 5–10 same-mechanism lists. Use the Huggins–Alho conditional likelihood with Z as covariates, and add a residual heterogeneity term (Mh type).
+- Compare against the Chao lower bound, the jackknife and KnowSum.
+- The distribution of capture counts across many lists itself carries information about heterogeneity, which two lists cannot give. The IPW intuition (weighting by 1/π) stays the same.
 
-t = 1 就是在预算 B 下观察到的重合；t = ∞ 是协议里基于 N 的目标，即两个池子各自的全部类。
+**(4) Little room is left on the Z side.** Z already tried:
 
-**数据。**
-- gpt-6.2-sol（effort high）对 gpt-5.4（effort none，T = 1）：同一提示，每次调用 20 条想法，各 600 次调用。用 Batch API 生成，花费 $4.19（6.2 补 400 次 $1.17，5.4 共 600 次 $3.02）。
-- Qwen3-4B 默认（8,000 次）对 Qwen2.5-3B 默认（4,000 次）：每次调用一条想法，已有数据，不花钱。
-
-两个模型的想法放在一起聚类，所以类的编号是共享的。每个 sub-run 从每个模型的池子里各有放回地抽 B 次调用，共 200 个 sub-run。
+- log-prob: core sentence, canonical sentence, under the own prompt, 30-domain average;
+- mode similarity, self-rated probability, multiple-choice preference, 4 ratings.
 
-### 9.1 先要说明：细粒度时，重合主要反映的是措辞风格
-
-在 dist < 0.12 时，两个 GPT 各自最常见的类在对方那里几乎不出现。原因是同一个想法被两个模型用不同的句式表达，规范化之后句式仍然保留，于是被分进不同的类。例如：
-- gpt-6.2-sol 写「Personalized tutoring uses LLMs to explain concepts at a learner's level…」；
-- gpt-5.4 写「Personal tutor explains concepts, quizzes learners…」。
+The best combined R² is about 0.4. Even a fully exact oracle Z is unstable at small budgets. To continue, first use oracle simulations to estimate the minimum R² needed for flatness to meet a given standard. Then decide whether new Z are worth looking for.
 
-这类跨模型的同一想法，平均连接距离在 0.12–0.27 之间；而真正不同的想法（如「总结文档」对「会议助手」）约为 0.44。所以另外做了 0.20 和 0.25 两个阈值，只用 CPU，不调 API。
-- 0.20 时，「代码帮助」「总结文档」「辅导」这些类里两个模型的条目各占约一半，可以看作想法这一层的粒度。
-- 0.25 时，「头脑风暴」开始和「写情节」合并，已经偏粗。
-
-**池子层面（各 600 次调用之内）：**
-
-| 阈值 | 类数：6.2 / 5.4 | 共享类 | J | C₅.₄│₆.₂ | C₆.₂│₅.₄ | 落在共享类里的想法占比：6.2 / 5.4 |
-|---|---|---|---|---|---|---|
-| 0.08 | 3,972 / 2,341 | 89 | 0.014 | 0.022 | 0.038 | 8% / 11% |
-| 0.12 | 2,330 / 1,333 | 133 | 0.038 | 0.057 | 0.100 | 26% / 29% |
-| 0.20 | 769 / 481 | 117 | 0.103 | 0.152 | 0.243 | 57% / 57% |
-| 0.25 | 389 / 284 | 102 | 0.179 | 0.262 | 0.359 | 75% / 71% |
-
-读法：
-- 在 0.20 这一粒度，两个 GPT 常见的想法大多相同：每个模型 57% 的想法都落在共享类里。
-- 但两者的尾部基本不同：6.2 产生的类中只有 15% 也被 5.4 产生，5.4 的类中有 24% 被 6.2 产生。
-- 重合的大小首先取决于粒度：J 从 0.014 到 0.18，差了一个数量级，远大于估计误差。所以在用一个跨模型校准过的映射之前，不应把「6.2 和 5.4 重合多少」当作结论报告。
-
-Qwen 这一对：
-- 在 0.12 时，Qwen3-4B 有 75 类，Qwen2.5-3B 有 939 类，共享 30 类，J = 0.030。
-- 在 0.20 时，Qwen3-4B 只剩 28 类，最大的一类占 94% 的调用。这个粒度对它太粗，结果只作参考。
-
-### 9.2 估计量的表现
-
-**主结果：GPT 这一对，阈值 0.20。** 表中是共享想法数「估计 / 真值」的中位数，括号里是 10–90% 分位，B = 40 次调用 / 模型（800 条想法）：
-
-| t | 观察到的重合 | 10 张 list，容斥 | 10 张 list，直接 | KnowSum，容斥 | Good–Toulmin | 2 张 list，容斥 |
-|---|---|---|---|---|---|---|
-| 2 | 0.71 | 1.02 [0.76, 1.32] | 1.07 [0.80, 1.41] | 0.98 [0.74, 1.26] | 0.95 [0.60, 1.38] | 0.86 |
-| 4 | 0.52 | 0.95 [0.56, 1.42] | 0.90 [0.61, 1.39] | 0.91 [0.00, 2.00] | — | 0.67 |
-| 11 | 0.37 | 0.73 [0.37, 1.16] | 0.64 [0.43, 1.12] | 0.69 [−1.44, 3.19] | — | 0.48 |
-| ∞ | — | 0.57 [0.28, 0.97]（Chao） | 0.49 | — | — | 0.36 |
-
-- **t = 2：** B = 20–160 时，10 张 list 容斥为 1.01–1.03，直接法为 1.04–1.07，KnowSum 为 0.98–1.01。阈值 0.25 时结果几乎一样（容斥 0.98–1.04）。不做外推的观察重合只有 0.69–0.80。
-- **t = 4：** 10 张 list 为 0.76–0.95；KnowSum 中位数相近，但 10% 分位接近 0 或为负。
-- **t = 11 和 ∞：** 所有方法都偏低，并随 B 上升（∞ 时从 0.24 到 0.81）。这和第 8 节一致：池子层面的集合是识别不了的。
-
-**J 和 C 比计数稳得多**（0.20，B = 40）：
-
-| t | 2 | 4 | 11 | ∞ |
-|---|---|---|---|---|
-| J 真值 | 0.101 | 0.102 | 0.102 | 0.103 |
-| J：容斥 / 直接 | 0.101 / 0.108 | 0.111 / 0.105 | 0.116 / 0.104 | 0.118 / 0.104 |
-| C₅.₄│₆.₂ 真值 | 0.159 | 0.158 | 0.153 | 0.152 |
-| C：容斥 / 直接 | 0.159 / 0.166 | 0.169 / 0.161 | 0.176 / 0.156 | 0.175 / 0.156 |
-
-- 即使在共享想法数只估到一半的 t = ∞，J 和 C 也接近真值：GPT 在 0.20、0.25 两个阈值、B ≥ 20、所有 t 下，两种方法的 J 和 C 都在真值的 0.83–1.20 倍之间。原因是 θ∩ 和 θ∪ 的相对不足大致相同，在比值里抵消了。
-- Qwen 这一对的共享想法只有 3–20 个，范围宽得多（0.35–1.43）。
-- 但这是抵消，不是识别。在重合很低的细粒度下就抵消不了（见下）。
-
-**重合很低时（细粒度），容斥法不稳，直接法稳但偏低。**
-- GPT，0.12，B = 40：J 真值 0.030–0.038。容斥在 t = 11、∞ 给出 0.054，高 40–50%；直接法给出 0.030–0.032。
-- GPT，0.08：容斥在 t = 11 时为 1.15–2.84 倍，直接法为 0.05–0.71 倍。
-- 协议里基于 N 的容斥（t = ∞）：J 在阈值 0.08、0.12 时是真值的 1.2–10 倍，预算越小越高。例如 Qwen，0.08，B = 400 时给出 J = 0.067，真值 0.018。阈值 0.20、0.25 时则在 0.45–1.16 倍之间。
-- 2 张 list 的容斥在 t = 11 时最高到 21 倍。
-- 这符合 `docs/overlap_target.md` 的分析：只有一个模型产生的类会给容斥带来一个向上的误差。两个模型几乎不重合时，(f₁ᵐ + f₁ⁿ)² / (f₂ᵐ + f₂ⁿ) ≤ (f₁ᵐ)² / f₂ᵐ + (f₁ⁿ)² / f₂ⁿ，所以 N̂∪ 被低估得比 N̂ᵐ + N̂ⁿ 更多。
-
-**直接法和容斥法夹不住真值。** 本来设想直接法是下界、容斥法偏高，真值应该夹在中间。但「直接 ≤ 真值 ≤ 容斥」的 sub-run 比例只有 0–0.8：t = 2 时两者都接近真值，直接法还略高。所以这一对估计不能当区间用。
-
-**Qwen 这一对（0.20）：** 共享想法在 t = 2 时只有 3–9 个，所以噪声很大：容斥为 0.68–1.02，10–90% 分位约 [−0.15, 1.95]。J 的趋势与 GPT 一致：B = 400 时真值 0.073–0.088，容斥 0.079–0.093，直接 0.058–0.070。
-
-### 9.3 能说什么，不能说什么
-
-**能说：**
-1. **在共同预算下，共享想法数可以外推到 t = 2，较好时到 t = 4。** 用 10 张 list，每个模型 20 次 GPT 调用（400 条想法）起，就有 0.95–1.07；只看观察到的重合只有 0.7。
-2. **J_t 和 C_t 在想法这一粒度上很稳。** GPT 这一对在每个 t 下都在真值的 0.83–1.20 倍之间；共享想法很少时（Qwen）会差很多。如果只需要比较「两个模型有多相似」，应该报告 J_t 和 C_t，并写明 t。
-3. **重合很低时，应同时报告直接法和容斥法。** 直接法稳但偏低，容斥法可能偏高好几倍。2 张 list，以及协议里基于 N 的容斥，在这种情况下不能用。
-
-**还不能说：**
-1. **6.2 和 5.4 实际重合多少。** 结果取决于映射粒度，J 在 0.014 到 0.18 之间。需要先把映射做成跨模型校准的，例如让 judge 合并跨模型的近似重复类，或者让规范化去掉句式风格，并用人工抽样核对。
-2. **池子层面的集合（t = ∞）。** 共享想法数只能给出下界，见 9.4。
-3. **评估世界的局限。** GPT 的池子只有 600 次调用，尾部在 p = 1/600 处被截断，对 Chao 类方法有利。
-
-预算：这次实验在 $10 上限内花了 $4.19。
-
-
-### 9.4 总重合（t = ∞）的专门检验
-
-脚本 `scripts/diagnose_total_overlap.py`，结果 `data/total_overlap_check.json`，图 `figures/total_overlap.png`，推导见 `docs/overlap_target.md` 第 6 节。
-
-**目标。** N∩ 是两个模型都能产生的想法类数，即两边的单次调用概率 p 都大于 0 的类。在评估世界里，真值就是两个池子里都出现过的类。这次把预算一直加到池子大小：GPT 到 600 次调用，Qwen 到 4,000 次。
-
-**估计量。** 每次调用算一张 list。记号：
-- s：两个模型都看到的类数；
-- Q₁₊：被 m 的恰好 1 次调用、且被 n 至少 1 次调用看到的类数；其他 Q 依此类推；
-- c = (K−1)/K。
-
-1. **共享物种下界：** N̂∩ = s + A + D + E。
-   - A = c·Q₁₊² / (2Q₂₊)：n 看到、m 漏掉的共享类；
-   - D = c·Q₊₁² / (2Q₊₂)：m 看到、n 漏掉的共享类；
-   - E = c²·Q₁₁² / (4Q₂₂)：两边都漏掉的共享类。
-
-   每一项都是 Cauchy–Schwarz 给出的期望下界。形式和生态学里 Chao et al.（2000）、Pan, Chao & Foissner（2009）的两群落共享物种估计相同。这里是按每个模型 K 张 list 自己推导的，还没有逐行对照原文。
-2. **我们的直接法：** 在 t = ∞ 时，它恰好等于 (s + A)(s + D) / s = s + A + D + AD/s。也就是同一个下界，只是把 E 换成了独立假设下的乘积 AD/s。
-3. **协议里的容斥：** N̂ᵐ + N̂ⁿ − N̂∪，三项都用 Chao 下界。
-
-**结果：**
-
-| | GPT，0.20 | | | | | |
-|---|---|---|---|---|---|---|
-| 每个模型的调用次数 B | 20 | 40 | 80 | 160 | 300 | 600（整个池子） |
-| 观察到的共享类 | 0.20 | 0.28 | 0.39 | 0.53 | 0.68 | 0.83 |
-| 共享物种下界 | 0.33 | 0.51 | 0.63 | 0.75 | 0.89 | 0.99 |
-| 直接法 | 0.34 | 0.53 | 0.64 | 0.74 | 0.88 | 0.98 |
-| 协议容斥 | 0.41 | 0.61 | 0.69 | 0.80 | 0.92 | 0.99 |
-
-- **下界和直接法几乎一样，而且确实表现为下界。** 在所有模型对、阈值和预算下，中位数都不超过真值。估计值不超过真值的 sub-run 比例：GPT 在 B ≤ 160 时为 0.78–1.00，Qwen 在 B ≤ 1,600 时为 0.70–1.00。
-- **下界的松紧取决于预算相对于尾部有多大。** 预算只有池子的 1/15 时（GPT B = 40），只估到真值的一半，补回了约三分之一缺失的共享类。到池子的四分之一时（B = 160），补回约一半。
-- **协议的容斥不是下界。** 不超过真值的比例只有 0.29–0.97。重合很低时，中位数最高到 2.1 倍，10% 分位还会是负数。它在 GPT 0.20 时中位数更接近 1，但离散更大，不能依赖。
-- **J_∞**（用共享下界除以 Chao 下界推出的并集）：GPT 在 0.20、0.25 两个阈值下，所有预算都在 0.83–1.01 倍，因为分子分母都偏低，部分抵消了。但在细粒度和 Qwen 这一对上，最小预算时只有 0.07–0.63 倍。
-
-**用全部调用给出的实际下界**（GPT 各 600 次，Qwen 各 4,000 次）：
-
-| 模型对，阈值 | 观察到的共享类 | 共享下界 | N 下界：m / n | J_∞ | C_{n│m} | C_{m│n} |
-|---|---|---|---|---|---|---|
-| 6.2 对 5.4，0.12 | 133 | 245 | 4,462 / 2,543 | 0.036 | 0.055 | 0.096 |
-| 6.2 对 5.4，0.20 | 117 | 186 | 1,108 / 668 | 0.117 | 0.168 | 0.279 |
-| 6.2 对 5.4，0.25 | 102 | 154 | 561 / 358 | 0.201 | 0.274 | 0.429 |
-| Qwen3-4B 对 Qwen2.5-3B，0.12 | 25 | 39 | 128 / 1,727 | 0.022 | 0.308 | 0.023 |
-| Qwen3-4B 对 Qwen2.5-3B，0.20 | 18 | 35 | 35 / 318 | 0.109 | 0.982 | 0.110 |
-
-读法：
-- 在 0.20 这一粒度，两个 GPT 至少共享约 186 个想法，比观察到的多 59%。
-- Qwen3-4B 能产生的想法几乎都在 Qwen2.5-3B 里（0.20 时 C ≈ 0.98）。
-
-**局限。**
-- 评估世界的池子尾部被截在 1/M，所以 B = M 时下界几乎等于真值。真实的分布有更稀有的想法，所以上表的数字是松紧未知的下界。B ≪ M 的结果更接近真实情形：下界可能只有真值的一半左右。
-- 和总数 N 一样，要报告点估计就需要对尾部做假设，例如 DRK 那样的 δ 敏感性分析；还没有做。
-
-## 文件
-
-- 数据：`data/qwen_mech/`（Q1、Q2 各 2 万次调用）、`data/gpt_mech/`、`data/gpt_pair/`（第 9 节，两个 GPT 各 600 次调用）；检验结果 `data/overlap_check_{gpt,qwen}.json`、`data/total_overlap_check.json`。
-- 脚本：
-  - 生成：`gen_mech.py`、`gpt_mech.py`；
-  - 诊断：`diagnose_mech.py`、`diagnose_ownz.py`、`diag_oracle_listz.py`；
-  - 打分：`score_logprob_own.py`；
-  - 分析与作图：`gpt_mech_analyze.py`、`plot_mech.py`、`plot_gpt_mech.py`、`plot_ownz.py`。
-- 图：
-  - `figures/mech_chapman.png`：所有设计的 Chapman 和 IPW；
-  - `figures/mech_dependence.png`：重合比随预算的变化；
-  - `figures/mech_flatness_{q1,q2}_thr{08,12}_med.png`：每个设计的平坦度；
-  - `figures/ownz.png`：机制匹配的 Z；
-  - `figures/gpt_mech.png`：GPT 验证。
+**Cost.** GPT cost only \$2.55. Everything else ran on the local GPU, one job at a time. No Colab or high-end compute was rented.
+
+## 7. Multi-list check (Dulce Rubio & Kennedy identification, addendum)
+
+The mathematical derivation of the method is in `docs/multilist_method.md` (in English). The script is `scripts/diagnose_multilist.py`, and the figures are `figures/multilist_{N,D}_thr{08,12}.png`.
+
+**Method.** - The same B calls are cut into K exchangeable lists, K = 2, 4, 10, 20 and B (one call per list). - Identification assumption: two lists are independent given X only among "types that all the other lists missed". - By exchangeability, average over all list pairs: the odds for unseen types are ((K−1)/(2K))·q\_(1)² / q\_(2), where q\_(r) is the fraction of seen types that exactly r lists captured. - N̂ = Σ_obs (1 + odds). Without X this is Chao (1987); with K = 2 it is our original two-list estimator. - J = 3 is the three-list version with no highest-order interaction. X is the core-sentence log-prob and mode similarity computed from one random item per type, so it does not leak the capture count.
+
+**Results for N** (threshold 0.08, median estimate / truth, B = 200 / 800 / 3200; the number in parentheses after J = 3 is the 90th percentile at B = 200):
+
+| Pool | Chapman | J=2, 10 lists, no X | J=2, 10 lists, with X | J=3, 10 lists, no X |
+|----|----|----|----|----|
+| Q1 default | 0.21 / 0.41 / 0.69 | 0.36 / 0.57 / 0.87 | 0.66 / 0.73 / 0.97 | 0.86 / 0.93 / 1.07 (9.6) |
+| Q1 random domain | 0.29 / 0.54 / 0.82 | 0.42 / 0.69 / 0.92 | 0.51 / 0.73 / 0.93 | 1.14 / 1.06 / 1.02 (3.3) |
+| Q1 persona | 0.24 / 0.47 / 0.81 | 0.38 / 0.70 / 0.94 | 0.46 / 0.75 / 0.95 | 1.00 / 1.20 / 1.05 (2.8) |
+| Q2 default | 0.14 / 0.37 / 0.66 | 0.28 / 0.54 / 0.84 | 0.43 / 0.64 / 0.86 | 1.14 / 0.97 / 1.13 (9.6) |
+| Q2 random domain | 0.34 / 0.56 / 0.84 | 0.47 / 0.70 / 0.95 | 0.58 / 0.76 / 0.95 | 1.38 / 1.31 / 1.04 (4.1) |
+| Q2 persona | 0.22 / 0.48 / 0.82 | 0.42 / 0.69 / 0.95 | 0.60 / 0.74 / 0.97 | 1.16 / 1.25 / 1.08 (8.4) |
+
+- **Multi-list J = 2 is 0.1–0.2 above Chapman at every budget, but still low.** Its expected-count version (without sampling noise) is almost the same as the median, so the shortfall is entirely bias. This is exactly the theoretical lower bound (Cauchy–Schwarz).
+- **Raising K from 2 to 10 gives the largest gain; raising it further to B changes almost nothing.** This matches theory: conditioning on "missed by the other lists" removes the head, and no K, however large, removes the heterogeneity among rare types.
+- **A clean X helps a little,** mainly in the default pool.
+- **J = 3 is close to 1 at B ≥ 800, but it overestimates by 10–30% and is very unstable at B ≤ 400.** J = 3 with X explodes. A hybrid added after the fact (J = 2 with X times the third-order correction without X) is worse and is not recommended.
+- **Diagnosis.** The δ that would make J = 2 exact (the log OR of two lists among types the other lists missed) and its observable proxy (the log OR among types that exactly one other list captured) have the same order of magnitude, but they are not equal. In the Q1 default pool at small budgets, the proxy is too small (B = 200: 1.13 vs 1.65). At large budgets it is too large (Q2 random domain, B = 800: 0.80 vs 0.50). So J = 3 is neither an upper nor a lower bound, and how to set δ is still open.
+
+**Budget-referenced target D(tB)** (the expected number of distinct ideas from t·B calls, J = 2, no X, B = 200 / 800 / 3200):
+
+| Pool | D(2B), 2 lists | D(2B), 10 lists | D(4B), 2 lists | D(4B), 10 lists |
+|----|----|----|----|----|
+| Q1 default | 0.82 / 0.84 / 0.88 | 1.01 / 1.01 / 1.03 | 0.61 / 0.66 / 0.76 | 0.93 / 0.89 / 0.95 |
+| Q1 random domain | 0.94 / 0.91 / 0.91 | 1.01 / 1.00 / 0.99 | 0.76 / 0.75 / 0.84 | 0.93 / 0.90 / 0.94 |
+| Q1 persona | 0.90 / 0.85 / 0.91 | 1.05 / 1.02 / 1.00 | 0.67 / 0.66 / 0.83 | 0.94 / 0.93 / 0.96 |
+| Q2 default | 0.87 / 0.89 / 0.88 | 1.06 / 1.03 / 1.01 | 0.62 / 0.70 / 0.74 | 0.96 / 0.92 / 0.94 |
+| Q2 random domain | 0.97 / 0.94 / 0.93 | 1.00 / 0.99 / 1.00 | 0.88 / 0.80 / 0.86 | 0.96 / 0.93 / 0.97 |
+| Q2 persona | 0.89 / 0.88 / 0.92 | 1.05 / 1.02 / 1.01 | 0.67 / 0.70 / 0.84 | 1.01 / 0.94 / 0.97 |
+
+- **With 10 lists, D(2B) is 0.99–1.07 from B = 100 on, and the curve is flat.** The 10th–90th percentiles lie within 0.85–1.24 at B = 200 and within 0.93–1.13 at B = 3200.
+- **D(4B) is 0.89–1.01, slightly low.**
+- **With two lists, D(2B) is only 0.82–0.97, and D(4B) only 0.61–0.88.** My earlier derivation that "extrapolating two lists to double the budget is almost unbiased" was wrong. It assumed that each type has a small capture probability, but head types are almost certain to be captured, so the approximation fails.
+- **KnowSum estimates the number of types seen after drawing another 10 times the calls, not N.** It is close to 1 at B ≥ 800 only because 10B happens to be close to the pool size. It cannot be compared directly with N.
+
+**Conclusion.** - D(tB) with ≥ 10 same-mechanism lists and t ≤ 2 (at most 4) is a target that CRC can estimate and that passes the flatness check from small budgets on. - For N itself, multi-list J = 2 gives a reliable lower bound, much better than two-list Chapman; the point estimate still depends on δ.
+
+### 7.1 Extrapolation compared with KnowSum (addendum)
+
+KnowSum is your original baseline: the observed count plus the smoothed Good–Toulmin (SGT, binomial smoothing, k = 8) estimate of "the number of new types that would appear in another (t − 1)·B calls". This is exactly an estimate of D(tB). Its default of t = 10 extra multiples corresponds to D(11B). The table below gives medians (estimate / truth) at threshold 0.08 and B = 200 / 800 / 3200; the parentheses give the 10th–90th percentiles at B = 200.
+
+| Pool | D(2B): 10 lists / KnowSum | D(4B): 10 lists / KnowSum | D(11B): 10 lists / KnowSum |
+|----|----|----|----|
+| Q1 default | 1.01 / 1.01 / 1.03; 0.96 / 1.00 / 1.00 | 0.93 / 0.89 / 0.95; 1.02 / 1.04 / 0.98 | 0.66 / 0.68 / 0.87 (0.45–1.15); 1.08 / 1.12 / 0.99 (−0.67–1.90) |
+| Q1 random domain | 1.01 / 1.00 / 0.99; 1.01 / 1.00 / 0.98 | 0.93 / 0.90 / 0.94; 0.98 / 0.99 / 0.99 | 0.67 / 0.73 / 0.92 (0.53–0.83); 0.83 / 0.97 / 1.00 (0.54–1.12) |
+| Q2 default | 1.06 / 1.03 / 1.01; 1.02 / 1.00 / 0.99 | 0.96 / 0.92 / 0.94; 0.92 / 0.96 / 0.99 | 0.65 / 0.68 / 0.85 (0.47–1.24); 0.71 / 0.82 / 1.07 (0.40–1.18) |
+| Q2 random domain | 1.00 / 0.99 / 1.00; 0.99 / 0.99 / 0.99 | 0.96 / 0.93 / 0.97; 0.96 / 0.98 / 0.98 | 0.79 / 0.76 / 0.95 (0.61–0.92); 0.76 / 0.99 / 0.99 (0.62–0.86) |
+
+- **t = 2:** 10-list S-DRK, KnowSum and unsmoothed Good–Toulmin are all within 0.96–1.07: essentially unbiased, with similar spread. Two lists give only 0.82–0.98.
+- **t = 4:** KnowSum has a slightly better median (0.92–1.04, against 0.89–1.01 for S-DRK), but a much wider spread in the head-heavy default pools. For example, for Q1 default at B = 200, KnowSum's 10th–90th percentiles are 0.15–1.50, against 0.68–1.33 for S-DRK.
+- **t = 11 (KnowSum's default horizon):** S-DRK is stable but low (0.56–0.95), because it uses "Chao lower bound + homogeneous extrapolation" and in the end saturates at the lower bound on N. KnowSum's median is closer to 1 (0.71–1.12), but it is extremely unstable at small budgets, and its 10th percentile is even negative. On the full pools (section 8), for the Qwen3-4B default pool, Q1, threshold 0.08, KnowSum gives D(11M) = 157, fewer than the 174 types already seen.
+- **Conclusion:** for extrapolation up to 2x, the three methods agree and can be used safely. At 4x, each of the two has either bias or spread. At 10x, S-DRK gives a stable lower bound and KnowSum a very noisy point estimate; neither is reliable. This matches SGT theory: the reliable extrapolation factor only reaches about log n.
+
+### 7.2 Checking extrapolation on GPT-6.2-sol data (addendum)
+
+Script: `scripts/diagnose_gpt_extrap.py`; results: `data/gpt_mech/extrap_check.json`; figure: `figures/gpt_extrap.png`.
+
+**Method.** - Both pools are GPT-6.2-sol outputs on Q1: 200 default-prompt calls and 200 random-domain calls, 20 ideas per call. Each pool is treated as the true distribution. - Each sub-run draws B calls with replacement, B = 10, 20, 40, 80, 160, with 200 repeats per budget. - A call captures a type if one of that call's 20 ideas belongs to it. p_i = the fraction of calls in the pool that contain the type, and the truth is D(tB) = Σ [1 − (1 − p_i)\^{tB}]. - No covariates. Without X, the augmented estimator and IPW are identical.
+
+**Results** (threshold 0.08, medians at B = 20 / 40 / 160; the parentheses give the 10th–90th percentiles at B = 160):
+
+| Pool | Extrapolation | 10 lists | 2 lists | KnowSum |
+|----|----|----|----|----|
+| Default (1,797 types) | D(2B) | 1.02 / 1.01 / 1.01 | 0.96 / 0.92 / 0.94 | 1.02 / 1.00 / 1.00 |
+|  | D(4B) | 0.97 / 0.95 / 0.97 (0.87–1.09) | 0.84 / 0.77 / 0.87 | 1.01 / 0.99 / 0.99 (0.73–1.26) |
+|  | D(11B) | 0.75 / 0.78 / 0.96 (0.85–1.07) | 0.58 / 0.58 / 0.84 | 0.90 / 0.97 / 0.97 (0.26–1.74) |
+| Random domain (3,443 types) | D(2B) | 1.00 / 1.01 / 1.01 | 1.05 / 1.01 / 0.99 | 1.00 / 1.00 / 1.01 |
+|  | D(4B) | 1.00 / 1.00 / 1.00 (0.88–1.15) | 1.13 / 0.99 / 0.95 | 0.98 / 0.99 / 1.06 (0.76–1.36) |
+|  | D(11B) | 0.98 / 0.95 / 0.99 (0.86–1.18) | 1.36 / 0.93 / 0.94 | 0.81 / 0.97 / 1.15 (0.28–2.01) |
+
+- **Consistent with the Qwen conclusions.**
+  - t = 2: 10 lists, KnowSum and Good–Toulmin are all within 1.00–1.02.
+  - t = 4: 10 lists are slightly low (0.94–1.00) but have a smaller spread. KnowSum's median is near 1, and its spread grows with the budget.
+  - t = 11: 10 lists are stable and low on the default pool. KnowSum's median is close to 1, but at B = 160 its 10th–90th percentiles span as wide as 0.26–1.74.
+  - 5 lists, 10 lists and one list per call give nearly the same results; 2 lists are clearly worse.
+- **The GPT evaluation world is more lenient than the Qwen one.**
+  - The pool has only 200 calls, so every type has p of at least 1/200; no idea is rarer than that.
+  - In the random-domain pool, 89% of types appear in only one call. Almost all of these have p of exactly 1/200, so rare types are nearly homogeneous. This is exactly the assumption of Chao-type methods. So 10 lists stay close to 1 on the random-domain pool even when extrapolating 11x.
+  - Real models have longer and less even tails, so real performance at 11x extrapolation will be worse than here. Rare types in the default pool are less homogeneous, and there 10 lists are still low.
+  - At B = 10 (random-domain pool), f₂ is often 0, so the results are unstable and should not be interpreted.
+
+## 8. Estimating the total N with multiple lists (full pools, addendum)
+
+Script: `scripts/estimate_total.py`; results: `data/estimate_total.json`; figure: `figures/total_N_growth.png`. There are no sub-runs here. Instead, all calls of each pool are used to estimate the total number of types N of the generating mechanism itself. - J = 2 (S-DRK, no X): for K = 10 and 20, averaged over 20 random splits; K = M means each call is its own list, and then this is the Chao estimate, reported with the Chao (1987) 95% interval. - J = 2 with X: computed for Qwen only, with X from one random item per type. - J = 3 and one-sided sensitivity δ = 1: show how much higher than the lower bound N might be. - Extrapolation D(2M), D(11M): compares three methods, namely ours (S-DRK + homogeneous extrapolation), Good–Toulmin and KnowSum.
+
+**Threshold 0.08** (M is the number of calls; f₁ share is the fraction of types that appear in only one call):
+
+| Case | M | Seen n | f₁ share | N lower bound (J = 2, K = M) [95% interval] | With X | J = 3 | δ = 1 | D(2M): ours / GT / KnowSum | D(11M): ours / KnowSum |
+|----|----|----|----|----|----|----|----|----|----|
+| Qwen3-4B default, Q1 | 8,000 | 174 | 40% | 265 [223, 343] | 374 | 279 | 421 | 234 / 220 / 221 | 265 / 157 |
+| Qwen3-4B random domain, Q1 | 4,000 | 941 | 53% | 1,714 [1,547, 1,927] | 1,730 | 2,482 | 3,043 | 1,365 / 1,308 / 1,318 | 1,714 / 1,900 |
+| Qwen3-4B persona, Q1 | 4,000 | 479 | 56% | 1,027 [866, 1,254] | 1,075 | 2,256 | 1,969 | 735 / 728 / 710 | 1,026 / 1,815 |
+| Qwen2.5-3B default, Q1 | 4,000 | 1,932 | 73% | 5,747 [5,172, 6,424] | 5,925 | 13,450 | 12,303 | 3,215 / 3,144 / 3,144 | 5,684 / 7,071 |
+| Qwen3-4B default, Q2 | 8,000 | 861 | 56% | 1,699 [1,512, 1,940] | 1,969 | 3,021 | 3,139 | 1,286 / 1,232 / 1,246 | 1,698 / 2,198 |
+| Qwen3-4B random domain, Q2 | 4,000 | 1,872 | 68% | 4,503 [4,111, 4,964] | 5,049 | 8,001 | 9,024 | 2,966 / 2,936 / 2,921 | 4,491 / 6,422 |
+| Qwen3-4B persona, Q2 | 4,000 | 666 | 64% | 1,824 [1,527, 2,223] | 2,016 | 6,368 | 3,813 | 1,089 / 1,036 / 1,047 | 1,811 / 2,726 |
+| Qwen2.5-3B default, Q2 | 4,000 | 2,728 | 79% | 9,088 [8,284, 10,008] | 12,219 | 17,296 | 20,016 | 4,637 / 4,572 / 4,574 | 8,909 / 9,765 |
+| GPT-6.2-sol default, Q1 | 200 (4,000 ideas) | 1,797 | 69% | 4,919 [4,429, 5,501] | — | 12,299 | 10,284 | 2,938 / 2,872 / 2,866 | 4,886 / 6,625 |
+| GPT-6.2-sol random domain, Q1 | 200 (4,000 ideas) | 3,443 | 89% | 20,222 [18,060, 22,703] | — | 65,579 | 49,052 | 6,300 / 6,278 / 6,268 | 17,627 / 16,707 |
+
+At threshold 0.12, the lower bounds are, in order: - Q1: 110, 1,069, 473, 1,727; - Q2: 610, 1,342, 475, 2,469; - GPT: 2,470, 9,309.
+
+**How to read this.** - **N can only be given a lower bound.** The lower bound keeps rising with the number of calls (see the figure). Going from half the calls to all of them raises the lower bound by another 30–60%: for example, from 1,274 to 1,699 for the Qwen3-4B default pool on Q2, and from 3,465 to 4,919 for the GPT default pool. So the data are still far from "seeing" N, and any point estimate of N depends on assumptions about the tail. - **The uncertainty above the bound is large.** J = 3 and δ = 1 give 1.1–3.5 times the lower bound. The 95% interval of the lower bound reflects only sampling error, not this bias. - **The choice of K barely affects the lower bound** (K = 10, 20 and M differ by ≤ 8%). With X, the lower bound rises by 0–35%. - **Extrapolation to 2x the budget is stable.** The D(2M) values of our method, Good–Toulmin and KnowSum differ by 1–7% in every case. This is the most reliable quantity and the one most worth reporting. At 11x the three begin to diverge, and on the Qwen3-4B default pool, Q1, KnowSum falls below the number of types already seen. - **Comparing mechanisms.** For the same question and the same granularity, the random-domain prompt, the persona prompt and Qwen2.5-3B are all far more diverse than the Qwen3-4B default prompt (Q1: lower bounds 1,714, 1,027 and 5,747 vs 265). GPT-6.2-sol gives 20 ideas per call and was clustered separately, so it cannot be compared directly with Qwen. A comparison should compare D at the same number of ideas, within a single clustering run. Idea quality is not judged here either: higher diversity does not mean better ideas.
+
+## Files
+
+- Data: `data/qwen_mech/` (20,000 calls each for Q1 and Q2), `data/gpt_mech/`.
+- Scripts:
+  - generation: `gen_mech.py`, `gpt_mech.py`;
+  - diagnostics: `diagnose_mech.py`, `diagnose_ownz.py`, `diag_oracle_listz.py`;
+  - scoring: `score_logprob_own.py`;
+  - analysis and plotting: `gpt_mech_analyze.py`, `plot_mech.py`, `plot_gpt_mech.py`, `plot_ownz.py`.
+- Figures:
+  - `figures/mech_chapman.png`: Chapman and IPW for all designs;
+  - `figures/mech_dependence.png`: overlap ratio as a function of budget;
+  - `figures/mech_flatness_{q1,q2}_thr{08,12}_med.png`: flatness of each design;
+  - `figures/ownz.png`: mechanism-matched Z;
+  - `figures/gpt_mech.png`: GPT validation.

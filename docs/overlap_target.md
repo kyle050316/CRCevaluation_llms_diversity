@@ -118,7 +118,7 @@ sub-runs in section 5 at a comparable budget.
   < 0.12 the same idea worded by the two GPT models often falls into different types, so 0.20 is the main cut.
 - Estimators: observed overlap, (a) with K = 10 and K = 2, (a) with KnowSum and Good–Toulmin, (b), and the protocol's
   N-based inclusion-exclusion at t = ∞.
-- Results (report section 9):
+- Results ([overlap_results.md](overlap_results.md)):
   - At the 0.20 and 0.25 cuts, θ̂^∩_2 is 0.95–1.07 of the truth for every 10-list method, KnowSum and Good–Toulmin,
     from B = 20 GPT calls per model. The observed overlap at budget B is only 0.69–0.80.
   - For the GPT pair (B ≥ 20), J_t and C_t are 0.83–1.20 of the truth at every t, because the shortfalls of θ̂^∩
@@ -159,7 +159,7 @@ identified.
 (s + A)(s + D)/s = s + A + D + AD/s. So it is the same bound, with the doubly-missed term E replaced by the
 independence product AD/s.
 
-**Check** (`scripts/diagnose_total_overlap.py`, `figures/total_overlap.png`, report section 9.4). Truth = the types
+**Check** (`scripts/diagnose_total_overlap.py`, `figures/total_overlap.png`, [overlap_results.md](overlap_results.md) §9.4). Truth = the types
 seen in both pools, with budgets up to the pool size.
 - The bound and the direct estimator nearly coincide. Their median is at or below the truth for every pair, cut and
   budget.

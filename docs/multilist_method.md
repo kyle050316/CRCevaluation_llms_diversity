@@ -22,7 +22,7 @@ JASA 2024). The two-list estimator is the special case K = 2.
   similarity.
 - X never uses counts. Because the lists are exchangeable, the distribution of a single random item does not depend
   on how many times the type was caught. A log-mean-exp over all of a type's items would depend on it; see
-  report section 4.1.
+  `REPORT_list_design.md` section 4.1.
 
 **Distribution among observed types.**
 - Q is the distribution among observed types.

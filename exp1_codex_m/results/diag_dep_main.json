@@ -1,0 +1,583 @@
+{
+ "pairs": {
+  "struct+qwen": {
+   "capA": 0.24255649306565805,
+   "capB": 0.39957327126369896,
+   "cap_union": 0.5127533701871787,
+   "cap_union_if_indep": 0.5452106729288614,
+   "OR_marginal": 2.061083051466788,
+   "OR_given_Z": 1.5363361412912624,
+   "OR_MH_relation": 1.8553564847639827,
+   "OR_given_Z_gTP": 1.3888375773140649
+  },
+  "struct+llama": {
+   "capA": 0.24255649306565805,
+   "capB": 0.5899524779361847,
+   "cap_union": 0.6623023954999515,
+   "cap_union_if_indep": 0.6894121668782467,
+   "OR_marginal": 1.8920156525763718,
+   "OR_given_Z": 1.6582704760565574,
+   "OR_MH_relation": 2.0107670189283984,
+   "OR_given_Z_gTP": 1.5027784187538524
+  },
+  "struct+qtext": {
+   "capA": 0.24255649306565805,
+   "capB": 0.3258655804480652,
+   "cap_union": 0.46397051692367375,
+   "cap_union_if_indep": 0.4893812611094356,
+   "OR_marginal": 1.8309756157358523,
+   "OR_given_Z": 1.3380349475302191,
+   "OR_MH_relation": 1.6282473974529954,
+   "OR_given_Z_gTP": 1.298928062390396
+  },
+  "struct+qmem": {
+   "capA": 0.24255649306565805,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.4755115895645427,
+   "cap_union_if_indep": 0.5177367255335124,
+   "OR_marginal": 2.614888918355834,
+   "OR_given_Z": 1.9785131790484773,
+   "OR_MH_relation": 2.4826189171044297,
+   "OR_given_Z_gTP": 1.7375291757902553
+  },
+  "struct+ltext": {
+   "capA": 0.24255649306565805,
+   "capB": 0.36223450683735814,
+   "cap_union": 0.48782853263504994,
+   "cap_union_if_indep": 0.5169286682571785,
+   "OR_marginal": 1.9445204250973214,
+   "OR_given_Z": 1.5376622190668878,
+   "OR_MH_relation": 1.754233274745693,
+   "OR_given_Z_gTP": 1.3828265582562798
+  },
+  "struct+lmem": {
+   "capA": 0.24255649306565805,
+   "capB": 0.5618271748617981,
+   "cap_union": 0.6360197846959558,
+   "cap_union_if_indep": 0.6681088386839922,
+   "OR_marginal": 2.098492804086263,
+   "OR_given_Z": 1.6254037818165123,
+   "OR_MH_relation": 1.9987459639341874,
+   "OR_given_Z_gTP": 1.5063089713722788
+  },
+  "qwen+llama": {
+   "capA": 0.39957327126369896,
+   "capB": 0.5899524779361847,
+   "cap_union": 0.6063427407622927,
+   "cap_union_if_indep": 0.7537965077007971,
+   "OR_marginal": 44.37882400135562,
+   "OR_given_Z": 20.311698012499953,
+   "OR_MH_relation": 32.63244632365452,
+   "OR_given_Z_gTP": 19.828236536221155
+  },
+  "qwen+qtext": {
+   "capA": 0.39957327126369896,
+   "capB": 0.3258655804480652,
+   "cap_union": 0.40742895936378626,
+   "cap_union_if_indep": 0.5952316757398868,
+   "OR_marginal": 292.19491559404946,
+   "OR_given_Z": 158.75272639409383,
+   "OR_MH_relation": 235.52671260652576,
+   "OR_given_Z_gTP": 141.87143564500084
+  },
+  "qwen+qmem": {
+   "capA": 0.39957327126369896,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.46658907962370283,
+   "cap_union_if_indep": 0.6177090995874488,
+   "OR_marginal": 22.810710806593303,
+   "OR_given_Z": 14.989862351570192,
+   "OR_MH_relation": 16.139545374351716,
+   "OR_given_Z_gTP": 14.156555530209472
+  },
+  "qwen+ltext": {
+   "capA": 0.39957327126369896,
+   "capB": 0.36223450683735814,
+   "cap_union": 0.443022015323441,
+   "cap_union_if_indep": 0.6170685512394611,
+   "OR_marginal": 50.50964723443271,
+   "OR_given_Z": 17.355913026467757,
+   "OR_MH_relation": 36.161069093199295,
+   "OR_given_Z_gTP": 18.036679737272507
+  },
+  "qwen+lmem": {
+   "capA": 0.39957327126369896,
+   "capB": 0.5618271748617981,
+   "cap_union": 0.6270972747551159,
+   "cap_union_if_indep": 0.7369093239811262,
+   "OR_marginal": 8.388782452691787,
+   "OR_given_Z": 4.5747963018082265,
+   "OR_MH_relation": 6.283204672279117,
+   "OR_given_Z_gTP": 4.505836928186272
+  },
+  "llama+qtext": {
+   "capA": 0.5899524779361847,
+   "capB": 0.3258655804480652,
+   "cap_union": 0.598196101251091,
+   "cap_union_if_indep": 0.7235728517248007,
+   "OR_marginal": 56.5202929286304,
+   "OR_given_Z": 23.995861120186404,
+   "OR_MH_relation": 41.937301419778876,
+   "OR_given_Z_gTP": 23.39254150699481
+  },
+  "llama+qmem": {
+   "capA": 0.5899524779361847,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.6213752303365337,
+   "cap_union_if_indep": 0.7389232875231357,
+   "OR_marginal": 15.472757261493065,
+   "OR_given_Z": 7.3563659040863865,
+   "OR_MH_relation": 11.121583294285166,
+   "OR_given_Z_gTP": 7.310968753770938
+  },
+  "llama+ltext": {
+   "capA": 0.5899524779361847,
+   "capB": 0.36223450683735814,
+   "cap_union": 0.5954805547473572,
+   "cap_union_if_indep": 0.7384858398708516,
+   "OR_marginal": 110.94041914814781,
+   "OR_given_Z": 54.59834861153807,
+   "OR_MH_relation": 79.61542940837631,
+   "OR_given_Z_gTP": 57.302055714260646
+  },
+  "llama+lmem": {
+   "capA": 0.5899524779361847,
+   "capB": 0.5618271748617981,
+   "cap_union": 0.6759771118223257,
+   "cap_union_if_indep": 0.8203283188163788,
+   "OR_marginal": 15.688592805239077,
+   "OR_given_Z": 11.034220383202332,
+   "OR_MH_relation": 13.121735884214981,
+   "OR_given_Z_gTP": 10.075855029678973
+  },
+  "qtext+qmem": {
+   "capA": 0.3258655804480652,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.455435942197653,
+   "cap_union_if_indep": 0.5707795107789302,
+   "OR_marginal": 10.655515940278345,
+   "OR_given_Z": 5.018815757655551,
+   "OR_MH_relation": 8.064003549165665,
+   "OR_given_Z_gTP": 4.992676571035092
+  },
+  "qtext+ltext": {
+   "capA": 0.3258655804480652,
+   "capB": 0.36223450683735814,
+   "cap_union": 0.394239162059936,
+   "cap_union_if_indep": 0.5700603294565489,
+   "OR_marginal": 81.18626289441829,
+   "OR_given_Z": 24.230240032082758,
+   "OR_MH_relation": 53.08883428020971,
+   "OR_given_Z_gTP": 24.236318984347974
+  },
+  "qtext+lmem": {
+   "capA": 0.3258655804480652,
+   "capB": 0.5618271748617981,
+   "cap_union": 0.6158471535253612,
+   "cap_union_if_indep": 0.7046126168620268,
+   "OR_marginal": 6.661492484047016,
+   "OR_given_Z": 2.8141206962421257,
+   "OR_MH_relation": 4.998278406876835,
+   "OR_given_Z_gTP": 2.821627791571826
+  },
+  "qmem+ltext": {
+   "capA": 0.36330132867811077,
+   "capB": 0.36223450683735814,
+   "cap_union": 0.4837552128794491,
+   "cap_union_if_indep": 0.5939355578883965,
+   "OR_marginal": 8.522870610178824,
+   "OR_given_Z": 3.300773832965185,
+   "OR_MH_relation": 6.395348352583001,
+   "OR_given_Z_gTP": 3.1706892825176376
+  },
+  "qmem+lmem": {
+   "capA": 0.36330132867811077,
+   "capB": 0.5618271748617981,
+   "cap_union": 0.5962564251769954,
+   "cap_union_if_indep": 0.7210159444251484,
+   "OR_marginal": 16.532837190514453,
+   "OR_given_Z": 10.354995381446859,
+   "OR_MH_relation": 12.675377502140618,
+   "OR_given_Z_gTP": 9.64211861676419
+  },
+  "ltext+lmem": {
+   "capA": 0.36223450683735814,
+   "capB": 0.5618271748617981,
+   "cap_union": 0.621278246532829,
+   "cap_union_if_indep": 0.7205484920852666,
+   "OR_marginal": 7.440623741107385,
+   "OR_given_Z": 3.8263849544838027,
+   "OR_MH_relation": 5.837413473800558,
+   "OR_given_Z_gTP": 3.439467719877732
+  }
+ },
+ "linking_audit": {
+  "qwen": {
+   "missed_true": 6191,
+   "sampled": 400,
+   "output_empty": 0.31,
+   "tail_named_verbatim": 0.0625,
+   "tail_named_fuzzy": 0.0275,
+   "examples": [
+    [
+     "Philippe Jaccottet",
+     "languages spoken, written, or signed",
+     "German",
+     "French\nSwiss German"
+    ],
+    [
+     "Bob Cooper",
+     "occupation",
+     "musician",
+     "jazz musician\ntenor saxophonist\noboe player"
+    ],
+    [
+     "G\u00f6khan \u00d6zen",
+     "occupation",
+     "singer",
+     "Turkish singer\nsongwriter"
+    ],
+    [
+     "Dulce Mar\u00eda",
+     "occupation",
+     "singer-songwriter",
+     "singer\nsongwriter\nactress\nauthor"
+    ],
+    [
+     "Julius Fr\u00f6bel",
+     "occupation",
+     "geologist",
+     "German geologist\nGerman mineralogist\njournalist\ndemocratic revolutionary"
+    ],
+    [
+     "Die Hard 2",
+     "genre",
+     "thriller film",
+     "action thriller\nNONE"
+    ]
+   ]
+  },
+  "llama": {
+   "missed_true": 4228,
+   "sampled": 400,
+   "output_empty": 0.0,
+   "tail_named_verbatim": 0.0575,
+   "tail_named_fuzzy": 0.0325,
+   "examples": [
+    [
+     "Elle Macpherson",
+     "occupation",
+     "television producer",
+     "Model\nActress\nBusinesswoman\nTelevision host\nPhilanthropist\nLingerie designer\nSkin care product developer\nExecutive producer\nHost\nRecurring television role actress\nSupporting film actress\nLead film act"
+    ],
+    [
+     "Jada Pinkett Smith",
+     "occupation",
+     "singer",
+     "Actress \nSinger-songwriter \nScreenwriter \nBusinesswoman \nMother \nWife \nStepmother \nMusician \nHeavy metal singer \nHeavy metal songwriter \nAuthor \nChildren's book author \nProducer \nProduction company ow"
+    ],
+    [
+     "Samuel Beckett",
+     "occupation",
+     "translator",
+     "Novelist\nPlaywright\nShort story writer\nTheatre director\nPoet\nLiterary translator\nWriter\nAuthor\nNovelist-playwright\nDramatist\nLiterary critic\nLiterary translator\nTheatre director\nNovelist and playwrigh"
+    ],
+    [
+     "Del Shannon",
+     "genre",
+     "rock music",
+     "Rock and roll\nCountry\nSinger-songwriter\nMusician"
+    ],
+    [
+     "Machete",
+     "genre",
+     "adventure film",
+     "Action film\nExploitation film\nB movie\nThriller film\nAction thriller\nCrime film\nMartial arts film\nAction comedy\nExploitation action\nSpy film\nAction-adventure film\nThriller\nCrime thriller\nAction\nExploit"
+    ],
+    [
+     "Yury Dombrovsky",
+     "genre",
+     "novel",
+     "Novelist\nWriter\nAuthor\nSoviet writer\nRussian writer\nDissident writer\nPrisoner writer\nExile writer\nLiterary fiction writer\nSocialist realism writer\nRealist writer\nProse writer\nShort story writer\nNovel "
+    ]
+   ]
+  },
+  "qtext": {
+   "missed_true": 6951,
+   "sampled": 400,
+   "output_empty": 0.4675,
+   "tail_named_verbatim": 0.03,
+   "tail_named_fuzzy": 0.0275,
+   "examples": [
+    [
+     "The Temptations",
+     "location of formation",
+     "Detroit",
+     "Detroit, Michigan"
+    ],
+    [
+     "Lee DeWyze",
+     "occupation",
+     "singer",
+     "singer-songwriter\nwinner of American Idol"
+    ],
+    [
+     "Jason Mewes",
+     "occupation",
+     "film actor",
+     "television and film actor\nfilm producer\ninternet radio show host"
+    ],
+    [
+     "Herwarth Walden",
+     "place of death",
+     "Saratov",
+     "Saratov, Russia"
+    ],
+    [
+     "Greg Grunberg",
+     "occupation",
+     "film actor",
+     "television and film actor\nnone"
+    ],
+    [
+     "Norbert Rillieux",
+     "occupation",
+     "engineer",
+     "inventor\nchemical engineer"
+    ]
+   ]
+  },
+  "qmem": {
+   "missed_true": 6565,
+   "sampled": 400,
+   "output_empty": 0.215,
+   "tail_named_verbatim": 0.0425,
+   "tail_named_fuzzy": 0.0375,
+   "examples": [
+    [
+     "Romare Bearden",
+     "occupation",
+     "artist",
+     "Visual artist\nCollage maker\nPainter\nAfrican American artist"
+    ],
+    [
+     "Matt Noveskey",
+     "occupation",
+     "musician",
+     "American musician\nSinger\nSongwriter"
+    ],
+    [
+     "Jann Arden",
+     "occupation",
+     "singer-songwriter",
+     "singer\nsongwriter"
+    ],
+    [
+     "Katey Sagal",
+     "occupation",
+     "singer",
+     "Actress\nSinger-Songwriter"
+    ],
+    [
+     "Wonder Boys",
+     "genre",
+     "drama film",
+     "comedy-drama\nromance"
+    ],
+    [
+     "Ross Bagdasarian Sr.",
+     "employer",
+     "Warner Bros.",
+     "RCA Records\nKing Records\nWarner Bros. Records\nABC Television\nCBS Television\nMGM Records\nRCA Victor"
+    ]
+   ]
+  },
+  "ltext": {
+   "missed_true": 6576,
+   "sampled": 400,
+   "output_empty": 0.105,
+   "tail_named_verbatim": 0.085,
+   "tail_named_fuzzy": 0.05,
+   "examples": [
+    [
+     "Val Lewton",
+     "occupation",
+     "producer",
+     "novelist\nfilm producer\nscreenwriter"
+    ],
+    [
+     "Mary Costa",
+     "occupation",
+     "singer",
+     "American opera singer \nActress \nOperatic soprano"
+    ],
+    [
+     "Binyamin Ben-Eliezer",
+     "occupation",
+     "politician",
+     "Israeli politician\nIsraeli general\nMember of the Knesset\nMinister of Industry, Trade and Labour\nMinister of Defense\nDeputy Prime Minister"
+    ],
+    [
+     "Philip Roth",
+     "occupation",
+     "screenwriter",
+     "novelist\nshort-story writer"
+    ],
+    [
+     "The Big Lebowski",
+     "genre",
+     "comedy film",
+     "Crime\nComedy\nFilm"
+    ],
+    [
+     "Gal Gadot",
+     "occupation",
+     "actor",
+     "Israeli actress\nModel\nProducer\nFitness/combat readiness instructor\nLaw student\nInternational relations student"
+    ]
+   ]
+  },
+  "lmem": {
+   "missed_true": 4518,
+   "sampled": 400,
+   "output_empty": 0.0,
+   "tail_named_verbatim": 0.0525,
+   "tail_named_fuzzy": 0.025,
+   "examples": [
+    [
+     "J. K. Rowling",
+     "residence",
+     "Kensington",
+     "Edinburgh, Scotland \nLondon, England \nPerth, Scotland \nYate, England \nCompton Porton, England \nLondon flat, England \nHogwarts School of Witchcraft and Wizardry, fictional \nGodric's Hollow, fictional \n"
+    ],
+    [
+     "Dolly Parton",
+     "occupation",
+     "singer-songwriter",
+     "Singer \nSongwriter \nActress \nMusician \nBusinesswoman \nPhilanthropist \nAuthor \nEntrepreneur \nRecord producer \nMusic producer \nFilm producer \nTelevision producer \nRadio personality \nMusician (guitarist)"
+    ],
+    [
+     "Loreena McKennitt",
+     "instrument",
+     "harp",
+     "Loreena McKennitt\n\nHarpsichord\nPiano\nCello\nViolin\nGuitar\nLute\nOud\nSaz\nKemen\u00e7e\nSantur\nDulcimer\nCittern\nCittern\nCeltic harp\nIrish harp\nPennywhistle\nFlute\nRecorder\nBagpipes\nCittern\nCittern \nCeltic fiddle"
+    ],
+    [
+     "Buster Keaton",
+     "time period",
+     "20th century",
+     "Silent film era\n1920s\n1920s-1930s\nEarly 20th century\n1920s-1940s\nThe Roaring Twenties\nGolden Age of silent film\n1920s-1929\n1920s-1930\n1920s-1931\n1920s-1932\n1920s-1933\n1920s-1934\n1920s-1935\n1920s-1936\n"
+    ],
+    [
+     "Dierks Bentley",
+     "record label",
+     "Capitol Records",
+     "Capitol Records Nashville \nWarner Music Group \nRiver House Artists \nWarner Music Nashville \nSony Music Nashville \nUniversal Music Group \nWarner Bros. Records \nColumbia Nashville \nRCA Records Nashville"
+    ],
+    [
+     "Engelbert Dollfuss",
+     "occupation",
+     "politician",
+     "Austrian politician \nFederal Chancellor of Austria \nChairman of the Federal State Council \nChairman of the Christian Social Party \nMember of the Austrian Parliament \nMinister of Finance \nMinister of C"
+    ]
+   ]
+  }
+ },
+ "per_relation_missed": {
+  "P106": {
+   "K": 3635,
+   "cap_any": 0.718,
+   "missed": 1024,
+   "share_of_missed": 0.391,
+   "label": "occupation"
+  },
+  "P463": {
+   "K": 583,
+   "cap_any": 0.554,
+   "missed": 260,
+   "share_of_missed": 0.099,
+   "label": "member of"
+  },
+  "P69": {
+   "K": 498,
+   "cap_any": 0.6,
+   "missed": 199,
+   "share_of_missed": 0.076,
+   "label": "educated at"
+  },
+  "P136": {
+   "K": 591,
+   "cap_any": 0.717,
+   "missed": 167,
+   "share_of_missed": 0.064,
+   "label": "genre"
+  },
+  "P161": {
+   "K": 448,
+   "cap_any": 0.672,
+   "missed": 147,
+   "share_of_missed": 0.056,
+   "label": "cast member"
+  },
+  "P108": {
+   "K": 259,
+   "cap_any": 0.575,
+   "missed": 110,
+   "share_of_missed": 0.042,
+   "label": "employer"
+  },
+  "P19": {
+   "K": 339,
+   "cap_any": 0.74,
+   "missed": 88,
+   "share_of_missed": 0.034,
+   "label": "place of birth"
+  },
+  "P509": {
+   "K": 148,
+   "cap_any": 0.486,
+   "missed": 76,
+   "share_of_missed": 0.029,
+   "label": "cause of death"
+  },
+  "P1303": {
+   "K": 297,
+   "cap_any": 0.785,
+   "missed": 64,
+   "share_of_missed": 0.024,
+   "label": "instrument"
+  },
+  "P20": {
+   "K": 260,
+   "cap_any": 0.777,
+   "missed": 58,
+   "share_of_missed": 0.022,
+   "label": "place of death"
+  },
+  "P264": {
+   "K": 169,
+   "cap_any": 0.692,
+   "missed": 52,
+   "share_of_missed": 0.02,
+   "label": "record label"
+  },
+  "P27": {
+   "K": 829,
+   "cap_any": 0.94,
+   "missed": 50,
+   "share_of_missed": 0.019,
+   "label": "country of citizenship"
+  }
+ },
+ "capture_any_by_tail_in_intro": {
+  "0": {
+   "size": 6525,
+   "mean": 0.616
+  },
+  "1": {
+   "size": 3786,
+   "mean": 0.97
+  }
+ },
+ "capture_any_overall": 0.745902434293473
+}

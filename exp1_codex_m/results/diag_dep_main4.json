@@ -1,0 +1,337 @@
+{
+ "pairs": {
+  "qwen+llama": {
+   "capA": 0.39957327126369896,
+   "capB": 0.5899524779361847,
+   "cap_union": 0.6063427407622927,
+   "cap_union_if_indep": 0.7537965077007971,
+   "OR_marginal": 44.37882400135562,
+   "OR_given_Z": 20.311698012499953,
+   "OR_MH_relation": 32.63244632365452
+  },
+  "qwen+qtext": {
+   "capA": 0.39957327126369896,
+   "capB": 0.3258655804480652,
+   "cap_union": 0.40742895936378626,
+   "cap_union_if_indep": 0.5952316757398868,
+   "OR_marginal": 292.19491559404946,
+   "OR_given_Z": 158.75272639409383,
+   "OR_MH_relation": 235.52671260652576
+  },
+  "qwen+qmem": {
+   "capA": 0.39957327126369896,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.46658907962370283,
+   "cap_union_if_indep": 0.6177090995874488,
+   "OR_marginal": 22.810710806593303,
+   "OR_given_Z": 14.989862351570192,
+   "OR_MH_relation": 16.139545374351716
+  },
+  "llama+qtext": {
+   "capA": 0.5899524779361847,
+   "capB": 0.3258655804480652,
+   "cap_union": 0.598196101251091,
+   "cap_union_if_indep": 0.7235728517248007,
+   "OR_marginal": 56.5202929286304,
+   "OR_given_Z": 23.995861120186404,
+   "OR_MH_relation": 41.937301419778876
+  },
+  "llama+qmem": {
+   "capA": 0.5899524779361847,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.6213752303365337,
+   "cap_union_if_indep": 0.7389232875231357,
+   "OR_marginal": 15.472757261493065,
+   "OR_given_Z": 7.3563659040863865,
+   "OR_MH_relation": 11.121583294285166
+  },
+  "qtext+qmem": {
+   "capA": 0.3258655804480652,
+   "capB": 0.36330132867811077,
+   "cap_union": 0.455435942197653,
+   "cap_union_if_indep": 0.5707795107789302,
+   "OR_marginal": 10.655515940278345,
+   "OR_given_Z": 5.018815757655551,
+   "OR_MH_relation": 8.064003549165665
+  }
+ },
+ "linking_audit": {
+  "qwen": {
+   "missed_true": 6191,
+   "sampled": 400,
+   "output_empty": 0.31,
+   "tail_named_verbatim": 0.0625,
+   "tail_named_fuzzy": 0.0275,
+   "examples": [
+    [
+     "Philippe Jaccottet",
+     "languages spoken, written, or signed",
+     "German",
+     "French\nSwiss German"
+    ],
+    [
+     "Bob Cooper",
+     "occupation",
+     "musician",
+     "jazz musician\ntenor saxophonist\noboe player"
+    ],
+    [
+     "G\u00f6khan \u00d6zen",
+     "occupation",
+     "singer",
+     "Turkish singer\nsongwriter"
+    ],
+    [
+     "Dulce Mar\u00eda",
+     "occupation",
+     "singer-songwriter",
+     "singer\nsongwriter\nactress\nauthor"
+    ],
+    [
+     "Julius Fr\u00f6bel",
+     "occupation",
+     "geologist",
+     "German geologist\nGerman mineralogist\njournalist\ndemocratic revolutionary"
+    ],
+    [
+     "Die Hard 2",
+     "genre",
+     "thriller film",
+     "action thriller\nNONE"
+    ]
+   ]
+  },
+  "llama": {
+   "missed_true": 4228,
+   "sampled": 400,
+   "output_empty": 0.0,
+   "tail_named_verbatim": 0.0575,
+   "tail_named_fuzzy": 0.0325,
+   "examples": [
+    [
+     "Elle Macpherson",
+     "occupation",
+     "television producer",
+     "Model\nActress\nBusinesswoman\nTelevision host\nPhilanthropist\nLingerie designer\nSkin care product developer\nExecutive producer\nHost\nRecurring television role actress\nSupporting film actress\nLead film act"
+    ],
+    [
+     "Jada Pinkett Smith",
+     "occupation",
+     "singer",
+     "Actress \nSinger-songwriter \nScreenwriter \nBusinesswoman \nMother \nWife \nStepmother \nMusician \nHeavy metal singer \nHeavy metal songwriter \nAuthor \nChildren's book author \nProducer \nProduction company ow"
+    ],
+    [
+     "Samuel Beckett",
+     "occupation",
+     "translator",
+     "Novelist\nPlaywright\nShort story writer\nTheatre director\nPoet\nLiterary translator\nWriter\nAuthor\nNovelist-playwright\nDramatist\nLiterary critic\nLiterary translator\nTheatre director\nNovelist and playwrigh"
+    ],
+    [
+     "Del Shannon",
+     "genre",
+     "rock music",
+     "Rock and roll\nCountry\nSinger-songwriter\nMusician"
+    ],
+    [
+     "Machete",
+     "genre",
+     "adventure film",
+     "Action film\nExploitation film\nB movie\nThriller film\nAction thriller\nCrime film\nMartial arts film\nAction comedy\nExploitation action\nSpy film\nAction-adventure film\nThriller\nCrime thriller\nAction\nExploit"
+    ],
+    [
+     "Yury Dombrovsky",
+     "genre",
+     "novel",
+     "Novelist\nWriter\nAuthor\nSoviet writer\nRussian writer\nDissident writer\nPrisoner writer\nExile writer\nLiterary fiction writer\nSocialist realism writer\nRealist writer\nProse writer\nShort story writer\nNovel "
+    ]
+   ]
+  },
+  "qtext": {
+   "missed_true": 6951,
+   "sampled": 400,
+   "output_empty": 0.4675,
+   "tail_named_verbatim": 0.03,
+   "tail_named_fuzzy": 0.0275,
+   "examples": [
+    [
+     "The Temptations",
+     "location of formation",
+     "Detroit",
+     "Detroit, Michigan"
+    ],
+    [
+     "Lee DeWyze",
+     "occupation",
+     "singer",
+     "singer-songwriter\nwinner of American Idol"
+    ],
+    [
+     "Jason Mewes",
+     "occupation",
+     "film actor",
+     "television and film actor\nfilm producer\ninternet radio show host"
+    ],
+    [
+     "Herwarth Walden",
+     "place of death",
+     "Saratov",
+     "Saratov, Russia"
+    ],
+    [
+     "Greg Grunberg",
+     "occupation",
+     "film actor",
+     "television and film actor\nnone"
+    ],
+    [
+     "Norbert Rillieux",
+     "occupation",
+     "engineer",
+     "inventor\nchemical engineer"
+    ]
+   ]
+  },
+  "qmem": {
+   "missed_true": 6565,
+   "sampled": 400,
+   "output_empty": 0.215,
+   "tail_named_verbatim": 0.0425,
+   "tail_named_fuzzy": 0.0375,
+   "examples": [
+    [
+     "Romare Bearden",
+     "occupation",
+     "artist",
+     "Visual artist\nCollage maker\nPainter\nAfrican American artist"
+    ],
+    [
+     "Matt Noveskey",
+     "occupation",
+     "musician",
+     "American musician\nSinger\nSongwriter"
+    ],
+    [
+     "Jann Arden",
+     "occupation",
+     "singer-songwriter",
+     "singer\nsongwriter"
+    ],
+    [
+     "Katey Sagal",
+     "occupation",
+     "singer",
+     "Actress\nSinger-Songwriter"
+    ],
+    [
+     "Wonder Boys",
+     "genre",
+     "drama film",
+     "comedy-drama\nromance"
+    ],
+    [
+     "Ross Bagdasarian Sr.",
+     "employer",
+     "Warner Bros.",
+     "RCA Records\nKing Records\nWarner Bros. Records\nABC Television\nCBS Television\nMGM Records\nRCA Victor"
+    ]
+   ]
+  }
+ },
+ "per_relation_missed": {
+  "P106": {
+   "K": 3635,
+   "cap_any": 0.603,
+   "missed": 1442,
+   "share_of_missed": 0.376,
+   "label": "occupation"
+  },
+  "P463": {
+   "K": 583,
+   "cap_any": 0.221,
+   "missed": 454,
+   "share_of_missed": 0.118,
+   "label": "member of"
+  },
+  "P69": {
+   "K": 498,
+   "cap_any": 0.504,
+   "missed": 247,
+   "share_of_missed": 0.064,
+   "label": "educated at"
+  },
+  "P136": {
+   "K": 591,
+   "cap_any": 0.66,
+   "missed": 201,
+   "share_of_missed": 0.052,
+   "label": "genre"
+  },
+  "P161": {
+   "K": 448,
+   "cap_any": 0.607,
+   "missed": 176,
+   "share_of_missed": 0.046,
+   "label": "cast member"
+  },
+  "P530": {
+   "K": 297,
+   "cap_any": 0.485,
+   "missed": 153,
+   "share_of_missed": 0.04,
+   "label": "diplomatic relation"
+  },
+  "P108": {
+   "K": 259,
+   "cap_any": 0.444,
+   "missed": 144,
+   "share_of_missed": 0.038,
+   "label": "employer"
+  },
+  "P19": {
+   "K": 339,
+   "cap_any": 0.625,
+   "missed": 127,
+   "share_of_missed": 0.033,
+   "label": "place of birth"
+  },
+  "P509": {
+   "K": 148,
+   "cap_any": 0.385,
+   "missed": 91,
+   "share_of_missed": 0.024,
+   "label": "cause of death"
+  },
+  "P27": {
+   "K": 829,
+   "cap_any": 0.894,
+   "missed": 88,
+   "share_of_missed": 0.023,
+   "label": "country of citizenship"
+  },
+  "P20": {
+   "K": 260,
+   "cap_any": 0.696,
+   "missed": 79,
+   "share_of_missed": 0.021,
+   "label": "place of death"
+  },
+  "P1303": {
+   "K": 297,
+   "cap_any": 0.747,
+   "missed": 75,
+   "share_of_missed": 0.02,
+   "label": "instrument"
+  }
+ },
+ "capture_any_by_tail_in_intro": {
+  "0": {
+   "size": 6525,
+   "mean": 0.447
+  },
+  "1": {
+   "size": 3786,
+   "mean": 0.941
+  }
+ },
+ "capture_any_overall": 0.6281640965958685
+}

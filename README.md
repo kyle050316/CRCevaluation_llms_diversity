@@ -1,4 +1,21 @@
-# Idea-overlap capture–recapture pilot
+# Capture–recapture evaluation of knowledge-graph models and of LLM idea diversity
+
+This repository holds the code, results and figures of the three experiments in the write-up "Transferable Model
+Evaluation". Each experiment evaluates models without complete labels: two or more verified lists find some of the
+true items, and capture–recapture (CRC) estimates what all lists missed.
+
+| Experiment | Folder | Question | Main result |
+|---|---|---|---|
+| 1. CoDEx-M triple classification | [`exp1_codex_m/`](exp1_codex_m/) | Can one capture-probability model, fitted once from two verified lists, evaluate many KG models? | Eight models: mean absolute error 0.9 points in precision, all 8 intervals cover, exact ranking |
+| 2. PrimeKG drug indications | [`exp2_primekg/`](exp2_primekg/) | Can CRC correct the precision of LLMs and of RotatE, which finds pairs no list contains? | LLMs within 0.5 points; RotatE still 22.5% low with the best covariates |
+| 3. Distinct ideas of language models | this folder (below) | How many distinct ideas does a model produce, how many more would more calls add, and how much do two models overlap? | Many-list CRC predicts distinct ideas in 2B calls within 3%; GPT-6.2-sol 766 vs Claude Opus 5.5 308 types in 600 calls |
+
+**Detailed report: [`REPORT.md`](REPORT.md).** Experiments 1 and 2 have their own README files. The rest of this
+page describes Experiment 3.
+
+---
+
+# Experiment 3: idea-overlap capture–recapture
 
 How many distinct semantic ideas can a language model produce for an open-ended question, and how much do two
 models overlap? This repository applies capture–recapture (CRC) to that question. Each model call is a "capture"
@@ -40,8 +57,10 @@ data/          generated items, type mappings, features and analysis outputs (JS
   diversity_probe/  small OpenAI probe of which settings give the most diverse ideas
 figures/       all figures (figures/old_without_replacement: superseded evaluation, kept for the record)
 docs/          method notes: multilist_method.md (K-list estimator), extrapolation_target.md (D(tB) as a target parameter),
-               overlap_target.md (two-model overlap at a common budget)
-REPORT_list_design.md   detailed write-up of the list-design and Z experiments (in Chinese)
+               overlap_target.md (two-model overlap at a common budget), overlap_results.md (its results)
+REPORT_list_design.md   detailed write-up of the list-design and Z experiments (translated from Chinese)
+REPORT_claude_vs_gpt.md gpt-6.2-sol vs claude-opus-5-5 on Q1: ideas, overlap and differences
+figures/paper/          the Experiment 3 figures of the write-up (scripts/paper_idea_figs.py)
 requirements.txt        exact package versions (Python 3.11, uv)
 ```
 
@@ -108,7 +127,7 @@ All numbers are the median estimate / truth over 50 sub-runs.
    - With one random item per type, the canonical-sentence log-prob gives the same result as Chapman.
    - Only mode similarity (and, on Q1, the core-sentence log-prob) keeps a little signal.
    - Cross-fitting the softmax changes almost nothing.
-   - See `scripts/diagnose_crossfit.py` and section 4.1 of the report.
+   - See `scripts/diagnose_crossfit.py` and section 4.1 of `REPORT_list_design.md`.
 4. **GPT-6.2-sol ($2.55) agrees with Qwen.** See `figures/gpt_mech.png`.
 5. **Multiple lists help.** Method: [docs/multilist_method.md](docs/multilist_method.md); code:
    `scripts/diagnose_multilist.py`; figures: `figures/multilist_{N,D}_thr{08,12}.png`.
@@ -128,7 +147,7 @@ All numbers are the median estimate / truth over 50 sub-runs.
 6. **GPT-6.2-sol extrapolation check** (`scripts/diagnose_gpt_extrap.py`, `figures/gpt_extrap.png`): same picture as
    Qwen. D(2B) is about 1 for every method. At t = 4 and 11, the 10-list estimate is lower but tighter, and KnowSum's
    spread grows with the budget. The 200-call pool truncates the tail at p = 1/200, which favours Chao-type methods.
-7. **Total N from whole pools** (`scripts/estimate_total.py`, `figures/total_N_growth.png`, report section 8).
+7. **Total N from whole pools** (`scripts/estimate_total.py`, `figures/total_N_growth.png`, `REPORT_list_design.md` section 8).
    - The K-list lower bound is still rising at the full pool size: it grows 30–60% from half the pool to all of it.
      So only lower bounds on N can be reported. Examples at dist < 0.08:
      - Qwen3-4B default: N ≥ 265 on Q1 and N ≥ 1,699 on Q2;
@@ -136,7 +155,7 @@ All numbers are the median estimate / truth over 50 sub-runs.
    - J = 3 and the δ = 1 sensitivity give 1.1–3.5 times the lower bound.
    - D(2M) agrees within 1–7% across S-DRK, Good–Toulmin and KnowSum.
 8. **Two-model overlap** (Q1; method [docs/overlap_target.md](docs/overlap_target.md); `scripts/diagnose_overlap.py`;
-   `figures/overlap_cap.png`, `figures/overlap_J.png`; report section 9).
+   `figures/overlap_cap.png`, `figures/overlap_J.png`; [docs/overlap_results.md](docs/overlap_results.md)).
    - Target: theta^cap_t, the expected number of ideas both models produce when each makes tB calls, with
      J_t = theta^cap_t / theta^cup_t and the coverage C_{n|m,t} = theta^cap_t / theta^m_t.
    - Pairs: gpt-6.2-sol vs gpt-5.4 (600 calls each, 20 ideas per call, Batch API, $4.19), and Qwen3-4B vs Qwen2.5-3B.
@@ -154,7 +173,7 @@ All numbers are the median estimate / truth over 50 sub-runs.
      1.2–10x the truth at cuts 0.08 and 0.12 (worst at small budgets), and two lists reach 21x. The direct estimator, |O_m & O_n| w_t(g_m) w_t(g_n), stays stable
      but low.
    - **Total overlap (t = inf) can only be bounded** (`scripts/diagnose_total_overlap.py`, `figures/total_overlap.png`,
-     report section 9.4). A Chao-type shared-species lower bound, s + A + D + E, is derived for K lists per model. At
+     [docs/overlap_results.md](docs/overlap_results.md) §9.4). A Chao-type shared-species lower bound, s + A + D + E, is derived for K lists per model. At
      t = inf the direct estimator equals (s + A)(s + D)/s, which is the same bound with the doubly-missed term
      replaced by an independence product. Both stay at or below the truth in median at every budget. They are loose
      when B is small relative to the tail: at dist < 0.20 they reach 0.51 of the truth with B = 40 of 600 pool calls,

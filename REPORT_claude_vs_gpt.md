@@ -1,100 +1,100 @@
-# GPT-6.2-sol 与 Claude Opus 5.5：想法数、重合和差异（2026-11-30）
+# GPT-6.2-sol vs Claude Opus 5.5: idea counts, overlap and differences (2026-11-30)
 
-## 设置
+## Setup
 
-- **问题和规模与 GPT 对相同。**
-  - Q1，提示词相同，每次调用要 20 个想法，每个模型 600 次调用。
-  - Opus 用 `claude-opus-5-5`，effort high（这个模型的 thinking 一直开着）。
-  - 调用方式：前 5 次同步调用，用来估算成本；其余 595 次走 Batch API。
-  - 600 次都正常结束，没有截断。共花费 $7.28。
-- **GPT-6.2 一侧**用已有的 600 次调用（`data/gpt_pair/q1_g62_calls.jsonl`）。
-- **聚类：** 两个模型的想法放在一起规范化、嵌入、聚类，所以类的编号是共享的。
-  - 规范化用 Qwen3-4B，嵌入用 bge-m3，平均连接，阈值 0.08、0.12、0.20、0.25。
-  - 这一对有自己的映射（`data/claude_pair`）。GPT-6.2 在两套映射下的类数几乎相同：0.20 时为 766 和 769。
-- **主要看 0.20 这个阈值。** 跨模型的"同一个想法"相距 0.12–0.27，不同的想法约 0.44，所以 0.12 太细。
+- **Same question and scale as the GPT pair.**
+  - Q1, the same prompt, 20 ideas requested per call, 600 calls per model.
+  - Opus is `claude-opus-5-5` at effort high (thinking is always on for this model).
+  - Calls: the first 5 were synchronous, to estimate the cost; the other 595 went through the Batch API.
+  - All 600 calls finished normally, with no truncation. Total cost: $7.28.
+- **The GPT-6.2 side** reuses the existing 600 calls (`data/gpt_pair/q1_g62_calls.jsonl`).
+- **Clustering:** the two models' ideas are canonicalized, embedded and clustered together, so the type IDs are shared.
+  - Canonicalization uses Qwen3-4B, embeddings use bge-m3, with average linkage and thresholds 0.08, 0.12, 0.20 and 0.25.
+  - This pair has its own mapping (`data/claude_pair`). GPT-6.2 has almost the same number of types under the two mappings: 766 and 769 at 0.20.
+- **The main threshold is 0.20.** The "same idea" across models lies 0.12–0.27 apart, and different ideas about 0.44 apart, so 0.12 is too fine.
 
-## 结论
+## Findings
 
-### 1. Opus 5.5 的想法少得多，约为 GPT-6.2 的 40%
+### 1. Opus 5.5 has far fewer ideas, about 40% of GPT-6.2's
 
-| 阈值 | GPT-6.2 观察到的类 | Opus 观察到的类 | GPT-6.2 θ₂ | Opus θ₂ | GPT-6.2 总数下界 | Opus 总数下界 |
+| Threshold | GPT-6.2 observed types | Opus observed types | GPT-6.2 θ₂ | Opus θ₂ | GPT-6.2 lower bound on total | Opus lower bound on total |
 |---|---|---|---|---|---|---|
 | 0.08 | 3,970 | 1,660 | 6,246 | 2,355 | 9,781 | 2,978 |
 | 0.12 | 2,325 | 925 | 3,407 | 1,255 | 4,481 | 1,497 |
 | 0.20 | 766 | 308 | 1,011 | 379 | 1,151 | 412 |
 | 0.25 | 390 | 174 | 492 | 200 | 539 | 206 |
 
-- 表中各列的含义：
-  - 观察到的类：600 次调用中出现过的类数。
-  - θ₂：再调用 600 次（共 1,200 次）时预期的类数，用 10 张 list 的 S-DRK 估计。
-  - 总数下界：每次调用作为一张 list 的 Chao 下界。
-- 每个阈值下，Opus 的类数都是 GPT-6.2 的 0.40–0.45 倍。总数下界是 0.30–0.38 倍，因为 Opus 的尾部更短。作为参照，GPT-5.4 在自己那套映射、0.20 阈值下有 481 个类，下界 668。
-- **Opus 的想法也更集中**（0.20 阈值）：
+- What the columns mean:
+  - Observed types: the number of types that appeared in the 600 calls.
+  - θ₂: the expected number of types after 600 more calls (1,200 in all), estimated with 10-list S-DRK.
+  - Lower bound on total: the Chao lower bound, with each call as one list.
+- At every threshold, Opus has 0.40–0.45 times as many types as GPT-6.2. Its lower bound on the total is 0.30–0.38 times GPT-6.2's, because Opus has a shorter tail. For reference, GPT-5.4 has 481 types under its own mapping at the 0.20 threshold, with a lower bound of 668.
+- **Opus's ideas are also more concentrated** (0.20 threshold):
 
   | | GPT-6.2 | Opus 5.5 |
   |---|---|---|
-  | 前 10 个类占全部想法 | 32% | 40% |
-  | 前 50 个类占全部想法 | 69% | 86% |
-  | 有效类数 exp(H) | 139 | 68 |
-  | 有效类数 1/Σp² | 64 | 42 |
+  | Share of all ideas in the top 10 types | 32% | 40% |
+  | Share of all ideas in the top 50 types | 69% | 86% |
+  | Effective number of types, exp(H) | 139 | 68 |
+  | Effective number of types, 1/Σp² | 64 | 42 |
 
-- **从原文也能看出来。**
-  - 12,000 条想法中，Opus 只有 8,955 条文本不同，GPT-6.2 有 11,637 条。
-  - Opus 的同一条文本最多重复 119 次，GPT-6.2 最多 11 次。
-- **Opus 的列表顺序也几乎固定。**
-  - 第 1–5 个位置上，600 次调用一共只出现 10–13 种类，最常见的那一类占 44–81%。例如第 5 个位置有 81% 是"个性化辅导"。
-  - GPT-6.2 在同样位置上有 20–72 种类，最常见的一类占 20–57%。
+- **The raw text shows this too.**
+  - Of 12,000 ideas, only 8,955 of Opus's have distinct text, against 11,637 for GPT-6.2.
+  - Opus repeats a single text up to 119 times; GPT-6.2 at most 11 times.
+- **Opus also lists its ideas in a nearly fixed order.**
+  - At each of positions 1–5, only 10–13 types appear in total across the 600 calls, and the most common type takes 44–81%. For example, 81% of position 5 is "personalized tutoring".
+  - GPT-6.2 has 20–72 types at the same positions, and the most common type takes 20–57%.
 
-### 2. 重合：Opus 的想法大部分被 GPT-6.2 覆盖，反过来不是
+### 2. Overlap: GPT-6.2 covers most of Opus's ideas, but not the reverse
 
-以 0.20 阈值、全部 600 次调用计：
+At the 0.20 threshold, using all 600 calls:
 
-| | GPT-6.2 对 Opus 5.5 | 参照：GPT-6.2 对 GPT-5.4 |
+| | GPT-6.2 vs Opus 5.5 | Reference: GPT-6.2 vs GPT-5.4 |
 |---|---|---|
-| 观察到的共享类 | 95 | 117 |
-| 落在共享类里的想法比例 | 52% / 69% | 57% / 57% |
-| θ∩₂：各调用 1,200 次时的共享类（直接法 / 容斥） | 138 / 131 | 164 / 165 |
+| Observed shared types | 95 | 117 |
+| Share of ideas that fall in shared types | 52% / 69% | 57% / 57% |
+| θ∩₂: shared types at 1,200 calls each (direct / inclusion-exclusion) | 138 / 131 | 164 / 165 |
 | J₂ | 0.110 | 0.114 |
-| C₂：一方的想法中对方也会产生的比例 | 13.6% / 36.4% | 16.4% / 26.9% |
-| 总重合下界 N∩ | ≥ 153 | ≥ 186 |
-| J_∞（下界之比） | 0.108 | 0.117 |
+| C₂: share of one model's ideas that the other also produces | 13.6% / 36.4% | 16.4% / 26.9% |
+| Lower bound on total overlap N∩ | ≥ 153 | ≥ 186 |
+| J_∞ (ratio of lower bounds) | 0.108 | 0.117 |
 
-- 两对模型的 J 差不多，但结构不同。Opus 的集合小，所以它的想法有更大比例（36%）也会被 GPT-6.2 产生；GPT-6.2 的想法只有 14% 会被 Opus 产生。
-- 69% 的 Opus 想法（按次数计）落在两边共有的类里。可见 Opus 最常说的那些想法 GPT-6.2 也会说，两者的差别主要在 GPT-6.2 更长的尾部。
+- The two pairs have similar J, but a different structure. Opus's set is small, so a larger share of its ideas (36%) is also produced by GPT-6.2. Only 14% of GPT-6.2's ideas are produced by Opus.
+- 69% of Opus's ideas (counted by occurrences) fall in types both models share. So GPT-6.2 also produces the ideas Opus states most often. The two differ mainly in GPT-6.2's longer tail.
 
-### 3. 差异在哪里
+### 3. Where they differ
 
-`scripts/idea_differences.py` 统计了每一类在两个模型的 600 次调用中各出现几次，并把类再按 Ward 聚成 20 个主题。
-主题名是我根据每个主题里最常见的几个类起的。
+`scripts/idea_differences.py` counts how often each type appears in each model's 600 calls, and groups the types further into 20 themes with Ward clustering.
+I named the themes from the most common types in each theme.
 
-| 主题 | GPT-6.2 想法份额 | Opus 想法份额 | 类数（GPT / Opus） |
+| Theme | GPT-6.2 share of ideas | Opus share of ideas | Types (GPT / Opus) |
 |---|---|---|---|
-| 编程、头脑风暴等通用工作（最大的混合主题） | 32.1% | 32.0% | 148 / 71 |
-| 总结与个性化辅导 | 14.9% | 14.2% | 55 / 27 |
-| **医疗健康**（患者理解症状、临床记录） | **0.6%** | **11.7%** | 14 / 43 |
-| **法律合同审查** | 1.9% | **5.7%** | 34 / 16 |
-| **个人知识管理** | 1.1% | **3.4%** | 49 / 14 |
-| 客服 | 5.1% | 5.6% | 66 / 9 |
-| 写邮件和信件 | 4.6% | 5.1% | 10 / 22 |
-| 翻译 | 4.9% | 5.0% | 23 / 4 |
-| 互动叙事 | 5.1% | 4.7% | 31 / 19 |
-| 无障碍改写 | 3.9% | 2.9% | 23 / 1 |
-| **面试与困难对话练习** | **6.2%** | 2.1% | 43 / 12 |
-| **行程与项目规划** | **4.9%** | 2.2% | 28 / 33 |
-| **博物馆导览、内部文档问答** | **2.8%** | 0.0% | 35 / 1 |
-| **问卷与反馈分析** | **2.5%** | 0.0% | 41 / 0 |
-| **文档信息抽取**（发票、日期、金额） | **2.0%** | 0.3% | 15 / 5 |
-| 决策支持、利益相关方模拟 | 1.4% | 0.6% | 52 / 16 |
-| 原型与测试 | 0.5% | 0.0% | 27 / 0 |
-| 其余三个主题（自然语言转查询、文献综述、填表与政务） | 5.6% | 4.6% | 72 / 15 |
+| Coding, brainstorming and other general work (the largest, mixed theme) | 32.1% | 32.0% | 148 / 71 |
+| Summarization and personalized tutoring | 14.9% | 14.2% | 55 / 27 |
+| **Health and medicine** (patients understanding symptoms, clinical notes) | **0.6%** | **11.7%** | 14 / 43 |
+| **Legal contract review** | 1.9% | **5.7%** | 34 / 16 |
+| **Personal knowledge management** | 1.1% | **3.4%** | 49 / 14 |
+| Customer service | 5.1% | 5.6% | 66 / 9 |
+| Writing emails and letters | 4.6% | 5.1% | 10 / 22 |
+| Translation | 4.9% | 5.0% | 23 / 4 |
+| Interactive storytelling | 5.1% | 4.7% | 31 / 19 |
+| Accessibility rewriting | 3.9% | 2.9% | 23 / 1 |
+| **Interview and difficult-conversation practice** | **6.2%** | 2.1% | 43 / 12 |
+| **Itinerary and project planning** | **4.9%** | 2.2% | 28 / 33 |
+| **Museum guides, internal-document Q&A** | **2.8%** | 0.0% | 35 / 1 |
+| **Survey and feedback analysis** | **2.5%** | 0.0% | 41 / 0 |
+| **Information extraction from documents** (invoices, dates, amounts) | **2.0%** | 0.3% | 15 / 5 |
+| Decision support, stakeholder simulation | 1.4% | 0.6% | 52 / 16 |
+| Prototyping and testing | 0.5% | 0.0% | 27 / 0 |
+| The other three themes (natural language to queries, literature review, form filling and government services) | 5.6% | 4.6% | 72 / 15 |
 
-**两点规律：**
-- **主题的总份额很像，差别在少数领域。** Opus 把很多想法放在医疗、法律和个人知识管理上；GPT-6.2 几乎不提医疗，更常写面试练习、问卷分析、内部文档问答这类组织内部的工具。
-- **同一个主题里，GPT-6.2 有更多变体。** 例如客服是 66 对 9 个类，翻译是 23 对 4 个类。Opus 的每个主题基本只有一种标准说法，并且反复出现。
+**Two patterns:**
+- **The overall theme shares are similar; the differences lie in a few domains.** Opus puts many ideas on health, law and personal knowledge management. GPT-6.2 almost never mentions health. It more often writes about tools used inside organizations, such as interview practice, survey analysis and internal-document Q&A.
+- **Within a theme, GPT-6.2 has more variants.** For example, customer service has 66 types against 9, and translation 23 types against 4. For each theme, Opus mostly has one standard wording, and it repeats it.
 
-**措辞上的规律**（关键词出现在想法原文中的比例）：
+**Patterns in wording** (share of idea texts in which the keyword appears):
 
-| 关键词 | GPT-6.2 | Opus 5.5 |
+| Keyword | GPT-6.2 | Opus 5.5 |
 |---|---|---|
 | hypothetical / future | 0.2% | **18.0%** |
 | review / approved / verify / cite / sources / human | **14.5%** | 9.8% |
@@ -103,75 +103,75 @@
 | legal / contract / clause | 0.8% | **9.5%** |
 | 24/7 / around the clock | 0.0% | **4.9%** |
 
-- 提示词说现有用途和假想用途都可以。Opus 常在列表最后加几条明确标着 "hypothetical" 的未来用途，比如实时谈判教练、跨学科科学假设生成器、终身学习伙伴；GPT-6.2 几乎不这样做。
-- GPT-6.2 的写法更强调有依据、有人审核，例如："using approved help articles"、"with links to relevant passages"、"draft … for review"。
+- The prompt allows both existing and hypothetical uses. Opus often ends its list with a few future uses explicitly marked "hypothetical", such as a real-time negotiation coach, a cross-disciplinary scientific hypothesis generator and a lifelong learning companion. GPT-6.2 almost never does this.
+- GPT-6.2's wording puts more stress on grounding and human review, for example: "using approved help articles", "with links to relevant passages", "draft … for review".
 
-**只有一方产生的想法。** 对每个独有的类，找出对方最近的类，计算两者的平均连接距离（与聚类用的距离相同）。
+**Ideas only one model produces.** For each type unique to one model, find the other model's nearest type and compute the average-linkage distance between the two (the same distance used for clustering).
 
-| | 独有类 | 占自己想法 | 最近距离 < 0.30 | 最近距离 > 0.35（确定不同） |
+| | Unique types | Share of own ideas | Nearest distance < 0.30 | Nearest distance > 0.35 (definitely different) |
 |---|---|---|---|---|
 | GPT-6.2 | 671 | 48.3% | 36.7% | 5.1% |
 | Opus 5.5 | 213 | 30.8% | 18.1% | 3.3% |
 
-- 距离小于 0.30 的那一组并不全是"换了个说法"。例如"老师用 LLM 备课"离 Opus 宽泛的"编程"类只有 0.26，但显然是不同的想法。所以"真正只有一方会说"的想法比例介于最后一列和"占自己想法"那一列之间，要人工抽查才能定。
-- **确定只有 GPT-6.2 有的例子：**
-  - 问卷开放题按主题归类（分在多个类里，合计出现 200 多次）；
-  - 项目拆解为里程碑和依赖；
-  - 带链接的内部知识库问答；
-  - 博物馆互动导览；
-  - 工单分类分派；
-  - 代码审查；
-  - 公众意见汇总时保留少数观点。
-- **确定只有 Opus 有的例子：**
-  - 实时谈判教练（hypothetical，157 次调用）；
-  - 跨学科科学假设生成（hypothetical，94 次）；
-  - 个人理财辅导（75 次）；
-  - 终身学习伙伴、终身导师；
-  - 老人陪伴与用药提醒；
-  - 实时辟谣。
-- **距离小于 0.30、但措辞明显不同的例子：**
-  - Opus 的"24 小时客服聊天机器人"（566 次调用）对 GPT-6.2 的"客服人员依据已批准的帮助文章起草回复"，距离 0.33。前者直接面向用户，后者辅助人工客服。这可以算作同一用途的不同设计，但两边的说法都非常固定。
+- The group below 0.30 is not all "the same idea, reworded". For example, "teachers using an LLM to prepare lessons" is only 0.26 from Opus's broad "coding" type, but it is clearly a different idea. So the share of ideas that "truly only one model would state" lies between the last column and the "share of own ideas" column. Pinning it down needs a manual spot check.
+- **Examples definitely unique to GPT-6.2:**
+  - grouping open-ended survey answers by theme (split across several types, over 200 occurrences in total);
+  - breaking a project into milestones and dependencies;
+  - internal knowledge-base Q&A with links;
+  - interactive museum guides;
+  - ticket triage and routing;
+  - code review;
+  - keeping minority views when summarizing public comments.
+- **Examples definitely unique to Opus:**
+  - real-time negotiation coach (hypothetical, 157 calls);
+  - cross-disciplinary scientific hypothesis generation (hypothetical, 94 calls);
+  - personal finance coaching (75 calls);
+  - lifelong learning companion, lifelong mentor;
+  - companionship and medication reminders for older people;
+  - real-time rumor debunking.
+- **Example below 0.30 but with clearly different wording:**
+  - Opus's "24-hour customer service chatbot" (566 calls) against GPT-6.2's "support agents drafting replies from approved help articles", at distance 0.33. The first serves users directly; the second assists human support agents. This can count as two designs for the same use, but each side's wording is highly fixed.
 
-图：
-- `figures/idea_themes_claude.png`：主题份额；
-- `figures/pair_curves_claude.png`：每个模型的类数和共享类数随调用次数的变化，含外推和下界。
+Figures:
+- `figures/idea_themes_claude.png`: theme shares;
+- `figures/pair_curves_claude.png`: each model's type count and the shared type count as the number of calls grows, with extrapolation and lower bounds.
 
-## 4. 估计量在这一对上的检验结果与 GPT 对一致
+## 4. The estimator checks on this pair agree with the GPT pair
 
-评估世界与报告第 9 节相同：每个模型的池子就是它的分布，从中有放回地抽 B 次调用，200 个 sub-run。
+The evaluation world is the same as in section 9 of the report: each model's pool is its distribution, B calls are drawn from it with replacement, and there are 200 sub-runs.
 
-- **共同预算重合 θ∩_t**（阈值 0.20 和 0.25）：
-  - t = 2：10 张 list 的容斥、直接法和 KnowSum 都在真值的 0.97–1.09 之间，从 B = 10 就成立；Good–Toulmin 在 0.88–1.00。观察到的重合只有 0.75–0.84。
-  - t = 4：0.85–1.13。
-  - J₂ 和 J₄：0.86–1.18。
-  - t = ∞：所有方法都偏低，在 0.26–0.90 之间。
-- **总重合 N∩**：
-  - 共享物种下界和直接法的中位数在所有阈值、所有预算下都不超过真值。B ≤ 160 时，估计值不超过真值的 sub-run 占 0.74–1.00。
-  - 它们在小预算时偏松。0.20 阈值下，B = 20、40、80、160、300、600 时分别是真值的 0.33、0.45、0.63、0.78、0.90、0.98。
-  - 协议的容斥仍然不是下界：在 0.08 阈值下中位数为 1.04–1.24，不超过真值的比例只有 0.38–0.43。
+- **Overlap at a common budget, θ∩_t** (thresholds 0.20 and 0.25):
+  - t = 2: 10-list inclusion-exclusion, the direct estimator and KnowSum all lie at 0.97–1.09 of the truth, from B = 10 on. Good–Toulmin is at 0.88–1.00. The observed overlap is only 0.75–0.84.
+  - t = 4: 0.85–1.13.
+  - J₂ and J₄: 0.86–1.18.
+  - t = ∞: every method is low, at 0.26–0.90.
+- **Total overlap N∩:**
+  - The medians of the shared-species lower bound and of the direct estimator are at or below the truth at every threshold and every budget. At B ≤ 160, 0.74–1.00 of sub-runs give an estimate at or below the truth.
+  - They are loose at small budgets. At the 0.20 threshold they are 0.33, 0.45, 0.63, 0.78, 0.90 and 0.98 of the truth at B = 20, 40, 80, 160, 300 and 600.
+  - The protocol's inclusion-exclusion is still not a lower bound: at the 0.08 threshold its median is 1.04–1.24, and the share at or below the truth is only 0.38–0.43.
 
-图：`figures/overlap_cap_claude.png`、`figures/overlap_J_claude.png`、`figures/total_overlap_claude.png`。
+Figures: `figures/overlap_cap_claude.png`, `figures/overlap_J_claude.png`, `figures/total_overlap_claude.png`.
 
-## 能说和不能说的
+## What can and cannot be claimed
 
-- **能说：**
-  - 在这个问题和这套映射下，Opus 5.5 能产生的想法类数明显少于 GPT-6.2（约 40%）。四个阈值方向一致，观察值、外推值和下界方向也一致。
-  - Opus 的输出更集中，顺序也更固定。
-  - 两者的共同部分集中在高频的常规用途上。主题上的差别集中在医疗、法律，以及组织内部工具。
-- **不能说：**
-  - 不能说"只有一方会产生"的确切比例。按类计的独有比例里有一部分只是措辞不同，需要校准跨模型映射，或请评审人工抽查。
-  - 不能把结果推广到别的提示词或别的问题。这里只有一个问题、一种提示词、一个 effort 设置。
-  - 总数下界的松紧未知，因为池子的尾部被截在 1/600。
+- **Can claim:**
+  - On this question and with this mapping, Opus 5.5 can produce clearly fewer idea types than GPT-6.2 (about 40%). The direction is the same at all four thresholds, and the same for the observed values, the extrapolations and the lower bounds.
+  - Opus's output is more concentrated, and its order is more fixed.
+  - What the two models share is concentrated in frequent, conventional uses. The thematic differences are concentrated in health, law and tools used inside organizations.
+- **Cannot claim:**
+  - We cannot give the exact share of ideas that "only one model would produce". Part of the unique share counted by type is only a difference in wording. Pinning it down needs a calibrated cross-model mapping, or a manual spot check by reviewers.
+  - We cannot extend the results to other prompts or other questions. There is only one question, one prompt and one effort setting here.
+  - How tight the lower bounds on the total are is unknown, because the pools' tails are truncated at 1/600.
 
-## 文件
+## Files
 
-- 脚本：
-  - `scripts/claude_pair.py`：生成（pilot / build / submit / status / cache）；
-  - `scripts/run_claude_pair.sh`：规范化到聚类的流程；
-  - `scripts/compare_models.py`：全池比较，输出 `data/model_comparison.json`；
-  - `scripts/idea_differences.py`：差异分析，输出 `data/claude_pair/q1_differences_thr20.json`；
-  - `scripts/plot_idea_themes.py`、`scripts/plot_pair_curves.py`：作图；
-  - `diagnose_overlap.py`、`diagnose_total_overlap.py`、`plot_overlap.py`、`plot_total_overlap.py`：加了 `claude` 参数。
-- 数据：
-  - `data/claude_pair/`：调用、条目、类；
-  - `data/overlap_check_claude.json`、`data/total_overlap_check_claude.json`：检验结果。
+- Scripts:
+  - `scripts/claude_pair.py`: generation (pilot / build / submit / status / cache);
+  - `scripts/run_claude_pair.sh`: the pipeline from canonicalization to clustering;
+  - `scripts/compare_models.py`: whole-pool comparison, writes `data/model_comparison.json`;
+  - `scripts/idea_differences.py`: difference analysis, writes `data/claude_pair/q1_differences_thr20.json`;
+  - `scripts/plot_idea_themes.py`, `scripts/plot_pair_curves.py`: plotting;
+  - `diagnose_overlap.py`, `diagnose_total_overlap.py`, `plot_overlap.py`, `plot_total_overlap.py`: now take a `claude` argument.
+- Data:
+  - `data/claude_pair/`: calls, items, types;
+  - `data/overlap_check_claude.json`, `data/total_overlap_check_claude.json`: check results.
