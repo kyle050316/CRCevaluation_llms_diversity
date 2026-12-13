@@ -8,6 +8,12 @@ covariates does it need?
 Results and their interpretation are in the main report, [`../REPORT.md`](../REPORT.md) (section 3). This file
 describes the setup, the code and the history of the design.
 
+**Stage 4 (December 2026).** The lists and the capture model were revised after two further rounds of experiments.
+List 2 is now an LLM memory list (OpenAI ∪ Qwen-7B) instead of an LLM reading abstracts, and q is recalibrated and
+refitted for a model when an observable test asks for it. RotatE's precision error falls from -28 to -30% (naive) to
+-12 to -14%, and the number of true pairs is 9.6% low. Configuration, results, figure and a self-contained data table
+are in [`stage4/`](stage4/README.md). The sections below describe stages 1 to 3.
+
 **Numbering.** This experiment was first called "Experiment 3", so several script docstrings, `REPORT.md` and the
 protocols still say "Exp 3". It is Experiment 2 in the paper and in this repository.
 
@@ -43,13 +49,14 @@ protocols still say "Exp 3". It is Experiment 2 in the paper and in this reposit
 
 ## History of the design
 
-The experiment went through three stages. All of them are kept, because each answers a different question.
+The experiment went through four stages. All of them are kept, because each answers a different question.
 
 | Stage | Lists | Question | Where |
 |---|---|---|---|
 | 1 | PubTator before 2004 (`BXold`) + one of LR, MR, QM, BX3 | Which list pairs work? Do LLM probes in Z help? | `REPORT.md` §1–3; `results/main_*`, `nop_*`, `loo_*`; figures 1–4 |
 | 2 | A random part of PubTator + LR, plus a third list (QM or MR) | Does a third list or the other half of the literature in Z fix RotatE? | `REPORT.md` §7, `PROTOCOL_3list.md`; `results/three_*`, `lit_*`; figures 5–7 |
-| 3 (final) | PubTator on 1/4 or 1/8 of PubMed + LR | Paper version, with an ablation of Z | `results/two_final_*` (v1), `results/two_v2_*` (v2, latest); `figures/` |
+| 3 (paper draft) | PubTator on 1/4 or 1/8 of PubMed + LR | Paper version, with an ablation of Z | `results/two_final_*` (v1), `results/two_v2_*` (v2, latest); `figures/` |
+| 4 (current) | PubTator on 1/4 of PubMed, all 8 choices of the quarter + OpenAI ∪ Qwen-7B memory | Which lists and which q give accurate precision and recall for both kinds of models? | [`stage4/`](stage4/README.md) |
 
 **v1 → v2.** Two preprocessing fixes were made after the paper draft. They change the paper's table by at most
 0.6 points, except the full-weight rows; `scripts/compare_v1_v2.py` compares the two versions.
@@ -72,6 +79,7 @@ Each script's docstring states what it reads and writes. Paths are relative to t
 | Stage 1 estimates | `run_crc.py` |
 | Stage 2: three lists (Dulce Rubio & Kennedy, 2024) | `run_crc3.py`, `compare_three.py`, `compare_boot.py`, `compare_ablation.py` |
 | Stage 3: final two-list estimates | `run_two.py`, `paper_tables.py`, `compare_v1_v2.py` |
+| Stage 4: memory lists, revised capture model | `stage4/` (own README; `run.py` and `figure.py` need only `stage4/data/`) |
 | Validation only (use T) | `diag_*.py`, `fig_data.py`, `check_trials_pilot.py` |
 | Question set fixed by the lists ("design B") | `question_crc.py` |
 | Rejected third list (trial registry) | `fetch_trials.py`, `build_trials_list.py` |

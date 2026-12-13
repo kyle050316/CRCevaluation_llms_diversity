@@ -1,0 +1,61 @@
+method,label,model,quantity,truth,estimate,rel_err,boot_bias,boot_sd,boot_rmse,lo,hi
+naive,Naive: union of the two lists,Q14,precision,69.974,69.502,-0.673,-0.677,0.197,0.705,-1.089,-0.363
+naive,Naive: union of the two lists,Q14,recall,25.855,34.299,32.657,32.606,1.965,32.665,29.366,37.137
+naive,Naive: union of the two lists,Q14W,precision,62.585,61.939,-1.033,-1.004,0.287,1.044,-1.718,-0.475
+naive,Naive: union of the two lists,Q14W,recall,28.104,37.147,32.178,32.167,1.807,32.218,29.266,36.177
+naive,Naive: union of the two lists,L8M,precision,64.17,63.393,-1.212,-1.215,0.265,1.243,-1.777,-0.772
+naive,Naive: union of the two lists,L8M,recall,31.513,41.577,31.939,31.886,1.868,31.941,28.716,35.943
+naive,Naive: union of the two lists,KR5,precision,8.302,5.787,-30.293,-29.898,5.599,30.415,-41.299,-20.091
+naive,Naive: union of the two lists,KR5,recall,14.08,13.384,-4.944,-4.207,7.859,8.897,-19.378,10.833
+naive,Naive: union of the two lists,KR10,precision,6.462,4.594,-28.906,-28.456,5.266,28.937,-40.003,-19.183
+naive,Naive: union of the two lists,KR10,recall,19.54,18.944,-3.051,-2.248,7.275,7.597,-16.575,10.495
+naive,Naive: union of the two lists,KR25,precision,4.416,3.201,-27.512,-27.228,4.003,27.519,-34.785,-20.883
+naive,Naive: union of the two lists,KR25,recall,29.67,29.329,-1.149,-0.583,5.294,5.312,-10.276,8.929
+popularity,"CRC, popularity",Q14,precision,69.974,69.733,-0.344,-0.282,0.242,0.371,-0.746,0.192
+popularity,"CRC, popularity",Q14,recall,25.855,32.304,24.942,24.876,2.066,24.961,20.82,29.44
+popularity,"CRC, popularity",Q14W,precision,62.585,62.188,-0.635,-0.527,0.312,0.612,-1.132,0.028
+popularity,"CRC, popularity",Q14W,recall,28.104,34.869,24.074,24.03,2.006,24.113,20.31,27.926
+popularity,"CRC, popularity",L8M,precision,64.17,63.632,-0.839,-0.764,0.298,0.819,-1.303,-0.229
+popularity,"CRC, popularity",L8M,recall,31.513,38.918,23.5,23.412,2.029,23.499,19.555,27.778
+popularity,"CRC, popularity",KR5,precision,8.302,6.095,-26.582,-25.802,6.325,26.562,-38.22,-14.215
+popularity,"CRC, popularity",KR5,recall,14.08,13.469,-4.34,-3.314,8.253,8.874,-18.564,11.708
+popularity,"CRC, popularity",KR10,precision,6.462,4.8,-25.716,-24.865,5.738,25.515,-36.861,-15.537
+popularity,"CRC, popularity",KR10,recall,19.54,18.913,-3.212,-2.116,7.407,7.686,-16.977,13.244
+popularity,"CRC, popularity",KR25,precision,4.416,3.334,-24.491,-23.949,4.233,24.318,-32.985,-16.981
+popularity,"CRC, popularity",KR25,recall,29.67,29.191,-1.614,-0.91,5.412,5.475,-10.434,10.003
+pop_lit,"CRC, + literature count",Q14,precision,69.974,70.517,0.776,0.923,0.64,1.122,-0.101,2.44
+pop_lit,"CRC, + literature count",Q14,recall,25.855,29.17,12.82,12.838,4.005,13.446,5.258,21.255
+pop_lit,"CRC, + literature count",Q14W,precision,62.585,63.014,0.686,0.927,0.724,1.175,-0.195,2.556
+pop_lit,"CRC, + literature count",Q14W,recall,28.104,31.614,12.49,12.654,3.929,13.246,5.484,20.802
+pop_lit,"CRC, + literature count",L8M,precision,64.17,64.154,-0.025,0.194,0.549,0.581,-0.763,1.104
+pop_lit,"CRC, + literature count",L8M,recall,31.513,35.216,11.752,11.792,3.993,12.446,3.993,20.092
+pop_lit,"CRC, + literature count",KR5,precision,8.302,7.079,-14.731,-13.763,9.208,16.546,-30.062,5.184
+pop_lit,"CRC, + literature count",KR5,recall,14.08,14.188,0.762,1.799,9.948,10.084,-16.0,23.317
+pop_lit,"CRC, + literature count",KR10,precision,6.462,5.529,-14.442,-13.674,8.196,15.931,-29.206,1.692
+pop_lit,"CRC, + literature count",KR10,recall,19.54,19.755,1.101,1.933,8.656,8.848,-12.27,21.04
+pop_lit,"CRC, + literature count",KR25,precision,4.416,3.86,-12.577,-12.044,6.677,13.763,-23.96,1.008
+pop_lit,"CRC, + literature count",KR25,recall,29.67,30.652,3.31,3.839,6.031,7.136,-7.165,16.362
+final,"CRC, + disease-term facts (kept)",Q14,precision,69.974,70.516,0.775,0.924,0.66,1.135,-0.071,2.522
+final,"CRC, + disease-term facts (kept)",Q14,recall,25.855,28.99,12.125,12.17,4.209,12.874,4.268,20.743
+final,"CRC, + disease-term facts (kept)",Q14W,precision,62.585,63.005,0.672,0.904,0.73,1.161,-0.215,2.766
+final,"CRC, + disease-term facts (kept)",Q14W,recall,28.104,31.409,11.761,11.915,4.151,12.614,3.661,20.189
+final,"CRC, + disease-term facts (kept)",L8M,precision,64.17,64.148,-0.035,0.186,0.537,0.567,-0.744,1.184
+final,"CRC, + disease-term facts (kept)",L8M,recall,31.513,35.041,11.195,11.217,4.165,11.962,2.633,19.951
+final,"CRC, + disease-term facts (kept)",KR5,precision,8.302,7.148,-13.9,-12.86,9.87,16.196,-29.935,9.038
+final,"CRC, + disease-term facts (kept)",KR5,recall,14.08,14.136,0.398,1.478,10.539,10.616,-17.062,23.388
+final,"CRC, + disease-term facts (kept)",KR10,precision,6.462,5.564,-13.907,-13.153,8.4,15.595,-29.011,2.704
+final,"CRC, + disease-term facts (kept)",KR10,recall,19.54,19.616,0.389,1.192,8.724,8.783,-14.254,19.941
+final,"CRC, + disease-term facts (kept)",KR25,precision,4.416,3.902,-11.631,-11.045,7.043,13.09,-23.7,2.102
+final,"CRC, + disease-term facts (kept)",KR25,recall,29.67,30.573,3.045,3.608,6.02,7.006,-7.681,16.664
+final_shared,"kept features, one q for all models",Q14,precision,69.974,72.12,3.067,3.124,1.053,3.296,1.355,5.249
+final_shared,"kept features, one q for all models",Q14,recall,25.855,29.493,14.068,14.185,4.062,14.752,6.233,21.927
+final_shared,"kept features, one q for all models",Q14W,precision,62.585,64.183,2.554,2.738,1.086,2.944,0.929,5.279
+final_shared,"kept features, one q for all models",Q14W,recall,28.104,31.898,13.502,13.758,4.081,14.347,6.112,21.858
+final_shared,"kept features, one q for all models",L8M,precision,64.17,65.684,2.359,2.49,0.925,2.655,0.976,4.371
+final_shared,"kept features, one q for all models",L8M,recall,31.513,35.7,13.286,13.49,4.194,14.124,5.555,21.641
+final_shared,"kept features, one q for all models",KR5,precision,8.302,7.148,-13.9,-13.093,9.425,16.119,-29.935,5.764
+final_shared,"kept features, one q for all models",KR5,recall,14.08,14.136,0.398,1.239,9.97,10.022,-17.062,22.471
+final_shared,"kept features, one q for all models",KR10,precision,6.462,5.564,-13.907,-13.082,8.334,15.5,-29.011,2.704
+final_shared,"kept features, one q for all models",KR10,recall,19.54,19.616,0.389,1.256,8.647,8.717,-14.254,19.866
+final_shared,"kept features, one q for all models",KR25,precision,4.416,3.902,-11.631,-10.976,7.015,13.017,-23.7,2.102
+final_shared,"kept features, one q for all models",KR25,recall,29.67,30.573,3.045,3.665,5.988,7.007,-6.967,16.664

@@ -1,0 +1,6 @@
+method,label,N_rel_err,N_boot_bias,N_boot_sd,rmse_P_LLM,rmse_R_LLM,rmse_P_KR,rmse_R_KR,score
+naive,Naive: union of the two lists,-25.125,-25.083,1.113,0.998,32.274,28.957,7.269,17.374
+popularity,"CRC, popularity",-21.253,-21.168,1.32,0.601,24.191,25.465,7.345,14.401
+pop_lit,"CRC, + literature count",-10.319,-10.268,3.425,0.959,13.046,15.413,8.69,9.527
+final,"CRC, + disease-term facts (kept)",-9.596,-9.559,3.706,0.954,12.483,14.96,8.802,9.3
+final_shared,"kept features, one q for all models",-9.596,-9.559,3.706,2.965,14.408,14.878,8.582,10.208

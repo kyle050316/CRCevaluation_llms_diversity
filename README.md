@@ -7,7 +7,7 @@ true items, and capture–recapture (CRC) estimates what all lists missed.
 | Experiment | Folder | Question | Main result |
 |---|---|---|---|
 | 1. CoDEx-M triple classification | [`exp1_codex_m/`](exp1_codex_m/) | Can one capture-probability model, fitted once from two verified lists, evaluate many KG models? | Eight models: mean absolute error 0.9 points in precision, all 8 intervals cover, exact ranking |
-| 2. PrimeKG drug indications | [`exp2_primekg/`](exp2_primekg/) | Can CRC correct the precision of LLMs and of RotatE, which finds pairs no list contains? | LLMs within 0.5 points; RotatE still 22.5% low with the best covariates |
+| 2. PrimeKG drug indications | [`exp2_primekg/`](exp2_primekg/) | Can CRC correct the precision of LLMs and of RotatE, which finds pairs no list contains? | LLMs within 0.5 points; RotatE still 22.5% low with the best covariates. With the revised lists and capture model of [stage 4](exp2_primekg/stage4/README.md): 12 to 14% low |
 | 3. Distinct ideas of language models | this folder (below) | How many distinct ideas does a model produce, how many more would more calls add, and how much do two models overlap? | Many-list CRC predicts distinct ideas in 2B calls within 3%; GPT-6.2-sol 766 vs Claude Opus 5.5 308 types in 600 calls |
 
 **Detailed report: [`REPORT.md`](REPORT.md).** Experiments 1 and 2 have their own README files. The rest of this
